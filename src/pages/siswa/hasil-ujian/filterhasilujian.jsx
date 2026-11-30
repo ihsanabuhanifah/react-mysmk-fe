@@ -1,7 +1,8 @@
 import { Formik } from 'formik'
 import React, { useEffect, useState } from 'react'
-import { Button, Icon, Select, Form, Input } from 'semantic-ui-react'
+import { Select, Form } from 'semantic-ui-react'
 import { getOptionsText } from '../../../utils/format'
+import PanelFilterSiswa from '../../../components/PanelFilterSiswa'
 
 const FilterHasilUjian = ({ params, setParams, setVisible, dataMapel }) => {
 	let [mp, setMp] = useState('Semua Mapel')
@@ -35,34 +36,21 @@ const FilterHasilUjian = ({ params, setParams, setVisible, dataMapel }) => {
 		<Formik initialValues={params} enableReinitialize onSubmit={onSubmit}>
 			{({ handleSubmit, setFieldValue }) => (
 				<Form onSubmit={handleSubmit}>
-					<section className="p-5 bg-gray-50 border shadow-2xl h-screen space-y-5 relative">
-						<div className="flex items-center justify-between">
-							<button
-								type="b"
-								onClick={() => {
-									setVisible(false)
-								}}
-								className="text-lg"
-							>
-								Tutup
-							</button>
-							<button
-								type="button"
-								onClick={() => {
-									setParams({
-										nama_mapel: null,
-										ta_id: null,
-										tanggal: null,
-									})
+					<PanelFilterSiswa
+						keterangan="Saring hasil ujian berdasarkan mapel & kelas"
+						onTutup={() => setVisible(false)}
+						onReset={() => {
+									setParams((prev) => ({
+										...prev,
+										nama_mapel: '',
+										kelas: '',
+										page: 1,
+									}))
 									setMp('Semua Mapel')
 									setKls('Semua Kelas')
 									setVisible(false)
 								}}
-								className="text-lg"
-							>
-								Reset
-							</button>
-						</div>
+					>
 
 						<div className="text-left">
 							<Form.Field
@@ -94,10 +82,7 @@ const FilterHasilUjian = ({ params, setParams, setVisible, dataMapel }) => {
 								value={kls}
 							/>
 						</div>
-						<div className="absolute bottom-2 xl:bottom-12 right-2 left-2">
-							<Button icon={() => <Icon name="filter" />} type="submit" content="Terapkan" fluid color="teal" />
-						</div>
-					</section>
+					</PanelFilterSiswa>
 				</Form>
 			)}
 		</Formik>

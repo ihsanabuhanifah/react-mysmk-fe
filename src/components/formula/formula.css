@@ -6,6 +6,6 @@
   transition: background-color 0.15s;
 }
 .edit-rumus .ql-editor .ql-formula:hover {
-  background-color: #e6f9f9;
-  outline: 1px dashed #00bfbf;
+  background-color: #e8f6ee;
+  outline: 1px dashed #18a558;
 }

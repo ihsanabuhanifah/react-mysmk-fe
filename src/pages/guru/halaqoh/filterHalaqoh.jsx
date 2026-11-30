@@ -39,7 +39,7 @@ import {
       <Formik initialValues={filter} enableReinitialize onSubmit={onSubmit}>
         {({ values, setValues, resetForm, handleSubmit, setFieldValue }) => (
           <Form onSubmit={handleSubmit}>
-            <section className="p-5 bg-gray-50 border shadow-2xl h-screen space-y-5 relative">
+            <section className="panel-filter p-5 bg-gray-50 border shadow-2xl h-screen space-y-5 relative">
               <div className="flex items-center justify-between">
                 <button
                   type="b"

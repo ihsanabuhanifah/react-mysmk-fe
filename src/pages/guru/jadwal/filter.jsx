@@ -31,7 +31,7 @@ export default function FilterRekap({ filter, setFilter, setVisible }) {
     <Formik initialValues={filter} enableReinitialize onSubmit={onSubmit}>
       {({ values, setValues, resetForm, handleSubmit, setFieldValue }) => (
         <Form onSubmit={handleSubmit}>
-          <section className="relative h-screen space-y-5 border bg-gray-50 p-5 shadow-2xl">
+          <section className="panel-filter relative h-screen space-y-5 border bg-gray-50 p-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <button
                 type="b"

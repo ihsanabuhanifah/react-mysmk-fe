@@ -6,7 +6,7 @@ import React from "react";
  */
 export default function TabSwitch({ tabs, active, onChange }) {
   return (
-    <div className="inline-flex w-full flex-wrap gap-1 rounded-xl border border-[#80DFDF] bg-[#E6F9F9] p-1 md:w-auto">
+    <div className="inline-flex w-full flex-wrap gap-1 rounded-xl border border-[#a3dbb9] bg-[#e8f6ee] p-1 md:w-auto">
       {tabs.map((t) => {
         const isActive = t.key === active;
         return (
@@ -16,8 +16,8 @@ export default function TabSwitch({ tabs, active, onChange }) {
             onClick={() => onChange(t.key)}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-base font-semibold transition md:flex-none ${
               isActive
-                ? "bg-[#00BFBF] text-white shadow-md"
-                : "text-[#008080] hover:bg-[#CCF2F2]"
+                ? "bg-[#18a558] text-white shadow-md"
+                : "text-[#128043] hover:bg-[#CCF2F2]"
             }`}
           >
             {t.label}

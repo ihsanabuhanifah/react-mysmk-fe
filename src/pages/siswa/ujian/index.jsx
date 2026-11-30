@@ -4,18 +4,16 @@ import Card from "./Card";
 import React, { useState } from "react";
 import ExamPage from "./ExamPage";
 import {
-  Input,
-  Button,
   Icon,
-  Loader,
   Menu,
   Sidebar,
   Pagination,
   Dropdown,
-  Grid,
 } from "semantic-ui-react";
 import useToast from "../../../hook/useToast";
 import FilterUjian from "./filterUjian";
+import LoadingKonten from "../../../components/LoadingKonten";
+import { MdSearch, MdFilterList, MdRefresh, MdEventAvailable } from "react-icons/md";
 
 export default function UjianSiswa() {
   const [examActive, setExamActive] = useState(null);
@@ -42,49 +40,42 @@ export default function UjianSiswa() {
 
   return (
     <LayoutSiswa title="Ujian">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Filter and Search Section */}
-        <div className="mb-6 rounded-lg bg-white p-4 shadow-sm">
-          <Grid stackable>
-            <Grid.Row columns={3}>
-              <Grid.Column width={10}>
-                <Input
-                  fluid
-                  loading={isFetching}
-                  icon="search"
-                  onChange={(e) => {
-                    setParams((prev) => ({
-                      ...prev,
-                      judul_ujian: e.target.value,
-                      page: 1,
-                    }));
-                  }}
-                  value={params.judul_ujian}
-                  iconPosition="left"
-                  placeholder="Cari judul ujian..."
-                />
-              </Grid.Column>
-              <Grid.Column width={3}>
-                <Button
-                  fluid
-                  icon="filter"
-                  content="Filter"
-                  color="teal"
-                  onClick={() => setVisible(!visible)}
-                />
-              </Grid.Column>
-              <Grid.Column width={3}>
-                <Button
-                  fluid
-                  icon="refresh"
-                  content="Refresh"
-                  color="blue"
-                  onClick={refetch}
-                  loading={isFetching}
-                />
-              </Grid.Column>
-            </Grid.Row>
-          </Grid>
+      <div className="w-full">
+        {/* Cari, filter & refresh */}
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm sm:flex-row sm:items-center">
+          <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 focus-within:border-[#18a558] focus-within:bg-white">
+            <MdSearch className="shrink-0 text-gray-400" size={20} />
+            <input
+              type="search"
+              className="w-full border-0 bg-transparent text-sm text-gray-700 outline-none placeholder-gray-400"
+              onChange={(e) => {
+                setParams((prev) => ({
+                  ...prev,
+                  judul_ujian: e.target.value,
+                  page: 1,
+                }));
+              }}
+              value={params.judul_ujian}
+              placeholder="Cari judul ujian..."
+            />
+          </label>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setVisible(!visible)}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#a3dbb9] bg-[#e8f6ee] px-4 py-2.5 text-sm font-semibold text-[#128043] hover:bg-[#d1eedd] sm:flex-none"
+            >
+              <MdFilterList size={18} /> Filter
+            </button>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#18a558] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#128043] disabled:opacity-70 sm:flex-none"
+            >
+              <MdRefresh size={18} className={isFetching ? "animate-spin" : ""} /> Refresh
+            </button>
+          </div>
         </div>
 
         {/* Filter Sidebar */}
@@ -112,21 +103,16 @@ export default function UjianSiswa() {
         ) : (
           <>
             {/* Exam Cards Grid */}
-            <div className="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {isFetching ? (
-                <div className="col-span-full flex justify-center py-10">
-                  <Loader active inline="centered" size="large" />
-                </div>
+                <LoadingKonten className="col-span-full" />
               ) : data?.data.rows.length === 0 ? (
-                <div className="col-span-full rounded-lg bg-white py-10 text-center shadow-sm">
-                  <Icon
-                    name="file outline"
-                    size="huge"
-                    className="!text-gray-400"
-                  />
-                  <p className="mt-4 text-lg font-medium text-gray-600">
-                    Tidak ada ujian yang tersedia
-                  </p>
+                <div className="col-span-full flex flex-col items-center gap-2 rounded-2xl border border-dashed border-gray-200 bg-white py-14 text-center">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f6ee] text-[#18a558]">
+                    <MdEventAvailable size={28} />
+                  </span>
+                  <p className="m-0 text-base font-semibold text-gray-700">Tidak ada ujian yang tersedia</p>
+                  <p className="m-0 text-sm text-gray-500">Ujian dari guru akan muncul di sini.</p>
                 </div>
               ) : (
                 data?.data.rows.map((item, index) => (
@@ -164,9 +150,9 @@ export default function UjianSiswa() {
 
             {/* Pagination Controls */}
             {data?.data.rows.length > 0 && (
-              <div className="flex flex-col items-center justify-between rounded-lg bg-white p-4 shadow-sm sm:flex-row">
+              <div className="flex flex-col items-center justify-between rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:flex-row">
                 <div className="mb-4 flex items-center sm:mb-0">
-                  <span className="mr-2 text-sm text-gray-600">
+                  <span className="mr-2 text-sm text-gray-700">
                     Items per page:
                   </span>
                   <Dropdown
@@ -193,7 +179,7 @@ export default function UjianSiswa() {
                   siblingRange={1}
                 />
 
-                <div className="mt-4 text-sm text-gray-600 sm:mt-0">
+                <div className="mt-4 text-sm text-gray-700 sm:mt-0">
                   Menampilkan {(params.page - 1) * params.pageSize + 1} -{" "}
                   {Math.min(params.page * params.pageSize, data?.data.count)}{" "}
                   dari {data?.data.count} ujian

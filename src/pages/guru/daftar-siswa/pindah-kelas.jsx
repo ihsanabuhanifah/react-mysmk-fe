@@ -261,7 +261,7 @@ export default function PindahKelas() {
               onClick={() => i < step && setStep(i)}
               className={`flex items-center gap-2 rounded-full px-3 py-1 ${
                 i === step
-                  ? "bg-[#00BFBF] text-white"
+                  ? "bg-[#18a558] text-white"
                   : i < step
                   ? "bg-teal-50 text-[#00A0A0] hover:bg-teal-100"
                   : "bg-gray-100 text-gray-400"
@@ -362,7 +362,7 @@ export default function PindahKelas() {
                     }}
                     className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs transition ${
                       active
-                        ? "border-[#00BFBF] bg-[#00BFBF] text-white"
+                        ? "border-[#18a558] bg-[#18a558] text-white"
                         : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
                     }`}
                   >
@@ -767,10 +767,10 @@ function KelasGrid({ items, onPick, disabledIf }) {
             className={`flex items-start gap-3 rounded-lg border p-4 text-left transition ${
               disabled
                 ? "cursor-not-allowed border-gray-100 bg-gray-50 text-gray-400"
-                : "border-gray-200 bg-white hover:border-[#00BFBF] hover:shadow-md"
+                : "border-gray-200 bg-white hover:border-[#18a558] hover:shadow-md"
             }`}
           >
-            <MdClass className={`mt-0.5 h-6 w-6 flex-shrink-0 ${disabled ? "" : "text-[#00BFBF]"}`} />
+            <MdClass className={`mt-0.5 h-6 w-6 flex-shrink-0 ${disabled ? "" : "text-[#18a558]"}`} />
             <div>
               <div className="font-semibold">{k.nama_kelas}</div>
               <div className="mt-1 text-sm text-gray-500">
@@ -796,11 +796,11 @@ function ChoiceCard({ active, title, desc, onClick }) {
       type="button"
       onClick={onClick}
       className={`flex items-start gap-3 rounded-lg border-2 p-4 text-left transition ${
-        active ? "border-[#00BFBF] bg-teal-50" : "border-gray-200 bg-white hover:border-gray-300"
+        active ? "border-[#18a558] bg-teal-50" : "border-gray-200 bg-white hover:border-gray-300"
       }`}
     >
       <MdCheckCircle
-        className={`mt-0.5 h-5 w-5 flex-shrink-0 ${active ? "text-[#00BFBF]" : "text-gray-300"}`}
+        className={`mt-0.5 h-5 w-5 flex-shrink-0 ${active ? "text-[#18a558]" : "text-gray-300"}`}
       />
       <div>
         <div className="font-semibold text-gray-800">{title}</div>

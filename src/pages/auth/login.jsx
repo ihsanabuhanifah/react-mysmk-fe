@@ -10,6 +10,7 @@ import LoginImage from "../../image/login.png";
 import { Form, Button, Image, Input, Select, Message } from "semantic-ui-react";
 import Layout from "./Layout";
 import { VERSION_TEXT } from "../../utils/appVersion";
+import LogoMySMK from "../../components/LogoMySMK";
 
 const LoginSchema = Yup.object().shape({
   email: Yup.string().email().required("Wajib di isi"),
@@ -94,6 +95,7 @@ export default function Login() {
                         <Image src={SMKMQ} />
                       </div>
                     </div> */}
+            <LogoMySMK ukuran={64} className="mb-10" />
             <div className="mb-5 space-y-5">
               <h1 className="text-3xl font-black">Login</h1>
               <p>Silahkan Login mengguankan akun yang sudah diberikan</p>

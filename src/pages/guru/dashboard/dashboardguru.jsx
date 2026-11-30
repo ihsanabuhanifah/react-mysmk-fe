@@ -75,7 +75,7 @@ export default function DashboardGuru() {
       )}
 
       {/* Sapaan */}
-      <section className="mb-5 rounded-2xl bg-gradient-to-r from-[#00BFBF] to-teal-600 p-5 text-white shadow-sm lg:p-6">
+      <section className="mb-5 rounded-2xl bg-gradient-to-r from-[#18a558] to-teal-600 p-5 text-white shadow-sm lg:p-6">
         {isLoading ? (
           <Skeleton className="h-14 w-2/3 bg-white/30" />
         ) : (
@@ -225,7 +225,7 @@ function StatCard({ icon, label, value, color = "teal", onClick, loading }) {
       type={onClick ? "button" : undefined}
       onClick={onClick}
       className={`flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 text-left shadow-sm ${
-        onClick ? "transition hover:border-[#00BFBF] hover:shadow-md" : ""
+        onClick ? "transition hover:border-[#18a558] hover:shadow-md" : ""
       }`}
     >
       <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-xl ${COLORS[color]}`}>
@@ -312,7 +312,7 @@ function TrenKehadiran({ data }) {
             <span className="text-xs font-medium text-gray-600">{d.persen}%</span>
             <div className="flex w-full flex-1 items-end rounded-md bg-gray-100">
               <div
-                className={`w-full rounded-md ${d.persen >= 90 ? "bg-[#00BFBF]" : d.persen >= 75 ? "bg-amber-400" : "bg-red-400"}`}
+                className={`w-full rounded-md ${d.persen >= 90 ? "bg-[#18a558]" : d.persen >= 75 ? "bg-amber-400" : "bg-red-400"}`}
                 style={{ height: `${Math.max(d.persen, 4)}%` }}
                 title={`${d.hadir} dari ${d.total} hadir`}
               />
@@ -336,7 +336,7 @@ function SiswaPerKelas({ data }) {
             <span className="ml-2 font-semibold text-gray-800">{k.jumlah}</span>
           </div>
           <div className="h-2 rounded-full bg-gray-100">
-            <div className="h-2 rounded-full bg-[#00BFBF]" style={{ width: `${(k.jumlah / max) * 100}%` }} />
+            <div className="h-2 rounded-full bg-[#18a558]" style={{ width: `${(k.jumlah / max) * 100}%` }} />
           </div>
         </li>
       ))}

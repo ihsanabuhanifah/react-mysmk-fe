@@ -15,7 +15,7 @@ import {
   IoMegaphoneOutline,
   IoPersonOutline,
 } from "react-icons/io5";
-import LogoMySMK from "../image/MySMK.png";
+import LogoMySMK from "../components/LogoMySMK";
 import { ModalLogout } from "../components";
 import { useProfileWali } from "../api/wali";
 import { useInstallPrompt, useOnline } from "../pwa";
@@ -49,7 +49,7 @@ function SidebarWali({ onNavigate, onLogout }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-20 items-center px-5">
-        <img src={LogoMySMK} alt="MySMK" className="max-h-10" />
+        <LogoMySMK ukuran={40} />
       </div>
 
       <div className="mx-3 mb-4 rounded-lg bg-[#18a558] p-3 text-white">
@@ -201,7 +201,7 @@ export default function LayoutWali() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex-shrink-0 border-b bg-white xl:hidden" style={SAFE_TOP}>
           <div className="flex h-14 items-center justify-between px-4">
-            <img src={LogoMySMK} alt="MySMK" className="max-h-8" />
+            <LogoMySMK ukuran={30} ringkas />
             <span className="text-xs font-semibold text-gray-400">Wali Santri</span>
           </div>
         </header>

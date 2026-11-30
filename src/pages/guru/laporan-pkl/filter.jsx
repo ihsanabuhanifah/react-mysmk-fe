@@ -122,7 +122,7 @@ export default function FilterLaporanPkl({ filter, setFilter, setVisible }) {
         >
             {({ values, setValues, resetForm, handleSubmit, setFieldValue }) => (
                 <Form onSubmit={handleSubmit}>
-                    <section className="p-5 bg-gray-50 border shadow-2xl h-screen relative">
+                    <section className="panel-filter p-5 bg-gray-50 border shadow-2xl h-screen relative">
                         <div className="flex items-center justify-between">
                             <Button
                                 primary
@@ -446,7 +446,7 @@ export default function FilterLaporanPkl({ filter, setFilter, setVisible }) {
 //         >
 //             {({ values, setValues, resetForm, handleSubmit, setFieldValue }) => (
 //                 <Form onSubmit={handleSubmit}>
-//                     <section className="p-5 bg-gray-50 border shadow-2xl h-screen relative">
+//                     <section className="panel-filter p-5 bg-gray-50 border shadow-2xl h-screen relative">
 //                         <div className="flex items-center justify-between">
 //                             <Button
 //                                 primary

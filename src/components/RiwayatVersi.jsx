@@ -33,7 +33,7 @@ export default function RiwayatVersi({ open, onClose }) {
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h3 className="m-0 text-lg font-bold text-gray-800">v{rilis.versi}</h3>
                 {rilis.versi === APP_VERSION && (
-                  <span className="rounded-full bg-[#00BFBF] px-2 py-0.5 text-xs font-semibold text-white">
+                  <span className="rounded-full bg-[#18a558] px-2 py-0.5 text-xs font-semibold text-white">
                     Versi ini
                   </span>
                 )}

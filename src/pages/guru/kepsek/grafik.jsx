@@ -48,7 +48,7 @@ export function GrafikKelas({ kelas }) {
 }
 
 /** Batang mendatar: rata-rata nilai per mapel; garis putus-putus = KKM. */
-export function GrafikMapel({ rows, kkm }) {
+export function GrafikMapel({ rows, kkm, lebarNama = 260 }) {
   const data = rows.map((m) => ({ nama: m.mapel, "Rata-rata": m.rata_rata }));
   return (
     <div>
@@ -64,12 +64,12 @@ export function GrafikMapel({ rows, kkm }) {
           <YAxis
             type="category"
             dataKey="nama"
-            width={260}
+            width={lebarNama}
             axisLine={false}
             tickLine={false}
             tick={({ x, y, payload }) => (
               <text x={x - 4} y={y} dy={4} textAnchor="end" fontSize={12} fill={C.teks}>
-                {pendek(payload.value)}
+                {pendek(payload.value, lebarNama >= 260 ? 38 : Math.floor(lebarNama / 8))}
               </text>
             )}
           />

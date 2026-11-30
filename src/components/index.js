@@ -14,6 +14,7 @@ import ModalAlert from "./ModalAlert";
 import ModalFilter from "./Modal";
 import ModalLogout from "./ModalLogout";
 import LoadingPage from "./LoadingPage";
+import LoadingKonten from "./LoadingKonten";
 import PaginationTable from "./PaginationTable";
 export {
   Input,
@@ -32,6 +33,7 @@ export {
   ModalAlert,
   ModalLogout,
   LoadingPage,
+  LoadingKonten,
   PaginationTable,
   AddButton,
   AksiButton,

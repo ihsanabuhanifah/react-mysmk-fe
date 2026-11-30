@@ -54,8 +54,8 @@ export default function AnalisisPage({ view }) {
                       // });
                     }}
                   >
-                    <FiEdit className="text-[#00BFBF]" />
-                    <span className="font-semibold text-[#00BFBF]">
+                    <FiEdit className="text-[#18a558]" />
+                    <span className="font-semibold text-[#18a558]">
                       Perbaharui
                     </span>
                   </button>

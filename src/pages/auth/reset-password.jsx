@@ -7,6 +7,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Form, Button, Input, Message } from "semantic-ui-react";
 import { toast } from "react-toastify";
 import Layout from "./Layout";
+import LogoMySMK from "../../components/LogoMySMK";
 
 const TOKEN_LENGTH = 6;
 const RESEND_COOLDOWN = 60; // detik
@@ -111,6 +112,7 @@ export default function ResetPassword() {
           isSubmitting,
         }) => (
           <Form onSubmit={handleSubmit}>
+            <LogoMySMK ukuran={64} className="mb-10" />
             <div className="mb-5 space-y-3">
               <h1 className="text-3xl font-black">Reset Password</h1>
               <p className="text-gray-600">

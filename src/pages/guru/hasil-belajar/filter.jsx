@@ -16,7 +16,7 @@ export default function Filter({
   const { dataKelas, dataMapel, dataTa } = useList();
   const mutate = useGenerateReport();
   return (
-    <section className="p-5 bg-gray-50 border shadow-2xl h-screen space-y-5 relative">
+    <section className="panel-filter p-5 bg-gray-50 border shadow-2xl h-screen space-y-5 relative">
       <section className="flex items-center justify-between">
       <button
         type="b"

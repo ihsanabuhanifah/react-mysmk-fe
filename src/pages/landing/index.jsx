@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FiCheckCircle } from "react-icons/fi";
-import LogoMySMK from "../../image/MySMK.png";
+import LogoMySMK from "../../components/LogoMySMK";
 import HeroImage from "../../image/login.png";
 
 const ROLES = [
@@ -22,7 +22,7 @@ export default function Landing() {
       <header className="border-b border-gray-100">
         <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <img src={LogoMySMK} alt="MySMK" className="h-9 w-auto" />
+            <LogoMySMK ukuran={40} />
           </Link>
           <Link
             to="/login"

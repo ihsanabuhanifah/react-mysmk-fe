@@ -433,7 +433,7 @@ function RoleModal({ guru, roleStaf, onClose, onDone }) {
             <label
               key={r.id}
               className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 ${
-                pilih.includes(r.id) ? "border-[#00BFBF] bg-teal-50" : "border-gray-200"
+                pilih.includes(r.id) ? "border-[#18a558] bg-teal-50" : "border-gray-200"
               }`}
             >
               <Checkbox checked={pilih.includes(r.id)} onChange={() => toggle(r.id)} />
@@ -522,7 +522,7 @@ function Chip({ active, label, jumlah, onClick, small }) {
         small ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-sm"
       } ${
         active
-          ? "border-[#00BFBF] bg-[#00BFBF] text-white"
+          ? "border-[#18a558] bg-[#18a558] text-white"
           : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
       }`}
     >

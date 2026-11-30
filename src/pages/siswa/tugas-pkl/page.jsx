@@ -11,6 +11,7 @@ import LayoutPage from "../../../module/layoutPage";
 import { format, parseISO } from "date-fns";
 import Pagination from "../../../components/Pagination";
 import TugasPklTable from "./Table";
+import LoadingKonten from "../../../components/LoadingKonten";
 
 const bulan = [
   "Januari",
@@ -57,7 +58,7 @@ const TugasPklPage = () => {
     <LayoutPage title={"Tugas"} isLoading={isLoading}>
       <div className="">
         {isLoading ? (
-          <p className="text-center">Loading...</p> // Tampilkan loading
+          <LoadingKonten />
         ) : data.data && data.data.length > 0 ? (
           <TugasPklTable
            

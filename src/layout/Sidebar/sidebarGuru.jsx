@@ -42,7 +42,7 @@ import {
 } from "react-icons/md";
 import { checkRole } from "../../utils";
 import { bolehLihatDashboardKepsek } from "../../utils/aksesKepsek";
-import LogoMySMK from "../../image/MySMK.png";
+import LogoMySMK from "../../components/LogoMySMK";
 import useList from "../../hook/useList";
 
 // collapsed = hanya ikon (desktop, saat tidak di-hover & tidak dikunci)
@@ -158,7 +158,7 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
 
       {/* Mobile Header */}
       <div className="flex items-center justify-between border-b p-4 lg:hidden">
-        <img className="h-10 object-contain" src={LogoMySMK} alt="MySMK Logo" />
+        <LogoMySMK ukuran={36} />
         <button
           onClick={handleSidebar}
           className="rounded-full p-2 text-gray-600 hover:bg-gray-100"
@@ -170,18 +170,16 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
       {/* Desktop Logo + pengunci */}
       <div className="relative hidden h-[88px] items-center justify-center border-b p-4 xl:flex">
         {collapsed ? (
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#00BFBF] text-sm font-bold text-white">
-            MS
-          </span>
+          <LogoMySMK varian="ikon" ukuran={40} />
         ) : (
           <>
-            <img className="h-14 object-contain" src={LogoMySMK} alt="MySMK Logo" />
+            <LogoMySMK ukuran={42} />
             <button
               type="button"
               onClick={onTogglePin}
               title={pinned ? "Lepas kunci (sidebar menutup otomatis)" : "Kunci sidebar agar tetap terbuka"}
               className={`absolute right-2 top-2 rounded-full p-1.5 ${
-                pinned ? "bg-[#00BFBF] text-white" : "text-gray-500 hover:bg-[#E6F9F9] hover:text-[#008080]"
+                pinned ? "bg-[#18a558] text-white" : "text-gray-500 hover:bg-[#e8f6ee] hover:text-[#128043]"
               }`}
             >
               {pinned ? <MdPushPin className="h-4 w-4" /> : <MdOutlinePushPin className="h-4 w-4" />}
@@ -224,7 +222,8 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
   );
 }
 
-function NavButton({ to, path, title, icon, handleSidebar, isActive, collapsed }) {
+// warnaAktif: kelas latar menu aktif (guru teal; siswa memakai hijau logo)
+export function NavButton({ to, path, title, icon, handleSidebar, isActive, collapsed, warnaAktif = "bg-[#18a558]" }) {
   const navigate = useNavigate();
 
   const handleClick = () => {
@@ -240,7 +239,7 @@ function NavButton({ to, path, title, icon, handleSidebar, isActive, collapsed }
         collapsed ? "xl:justify-center xl:px-0" : ""
       } ${
         isActive
-          ? "bg-[#00BFBF] text-white font-medium"
+          ? `${warnaAktif} text-white font-medium`
           : "text-gray-600 hover:bg-gray-50"
       }`}
     >

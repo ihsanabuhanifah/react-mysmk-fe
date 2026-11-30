@@ -78,8 +78,8 @@ export function CreateJadwal() {
   return (
     <LayoutPage title={"Tambah Jadwal"}>
       <Form onSubmit={onSubmit}>
-        <section className="rounded-lg border border-[#80DFDF] bg-[#E6F9F9] p-5 mb-5">
-          <p className="mb-3 font-semibold text-[#008080]">
+        <section className="rounded-lg border border-[#a3dbb9] bg-[#e8f6ee] p-5 mb-5">
+          <p className="mb-3 font-semibold text-[#128043]">
             Buatlah jadwal per kelas per hari
           </p>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-x-5 gap-y-2">

@@ -81,13 +81,13 @@ function TypeButton({ type, active, onClick }) {
       onClick={onClick}
       className={`w-full flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition-colors ${
         active
-          ? "border-[#00BFBF] bg-[#00BFBF] text-white"
+          ? "border-[#18a558] bg-[#18a558] text-white"
           : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
       }`}
     >
       <span
         className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-          active ? "bg-white text-[#00BFBF]" : "bg-gray-100 text-gray-600"
+          active ? "bg-white text-[#18a558]" : "bg-gray-100 text-gray-600"
         }`}
       >
         {type.step}
@@ -229,12 +229,12 @@ function ImportForm({ type }) {
         <Form onSubmit={handleUpload}>
           <label
             className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
-              file ? "border-[#00BFBF] bg-teal-50" : "border-gray-300 hover:bg-gray-50"
+              file ? "border-[#18a558] bg-teal-50" : "border-gray-300 hover:bg-gray-50"
             }`}
           >
             {file ? (
               <>
-                <MdInsertDriveFile className="h-8 w-8 text-[#00BFBF]" />
+                <MdInsertDriveFile className="h-8 w-8 text-[#18a558]" />
                 <span className="mt-2 font-medium text-gray-700">{file.name}</span>
                 <span className="text-xs text-gray-500">Klik untuk mengganti file</span>
               </>

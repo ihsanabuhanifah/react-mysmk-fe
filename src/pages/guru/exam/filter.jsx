@@ -17,7 +17,7 @@ export default function Filter({
   const { dataKelas, dataMapel, dataTa, dataGuru } = useList();
 
   return (
-    <section className="relative h-screen space-y-5 border bg-gray-50 p-5 shadow-2xl">
+    <section className="panel-filter relative h-screen space-y-5 border bg-gray-50 p-5 shadow-2xl">
       <section className="flex items-center justify-between">
         <button
           type="b"

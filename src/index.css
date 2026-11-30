@@ -1,5 +1,7 @@
 /* ./src/index.css */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;1,500&display=swap");
+/* khusus wordmark logo MySMK (components/LogoMySMK.jsx) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&display=swap");
 
 
 @tailwind base;

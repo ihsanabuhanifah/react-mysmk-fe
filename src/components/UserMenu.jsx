@@ -16,7 +16,14 @@ const inisial = (nama = "") =>
  * Menu pengguna di kanan atas: nama + role, klik untuk melihat detail & logout.
  * compact = hanya avatar (dipakai di header mobile).
  */
-export default function UserMenu({ compact = false }) {
+// Warna aksen: guru = teal (default), siswa = hijau logo
+const TEMA = {
+  teal: { tepi: "border-[#a3dbb9]", hover: "hover:bg-[#e8f6ee]", isi: "bg-[#18a558]", teks: "text-[#128043]", chip: "border-[#a3dbb9] bg-[#e8f6ee]" },
+  hijau: { tepi: "border-[#a3dbb9]", hover: "hover:bg-[#e8f6ee]", isi: "bg-[#18a558]", teks: "text-[#128043]", chip: "border-[#a3dbb9] bg-[#e8f6ee]" },
+};
+
+export default function UserMenu({ compact = false, tema = "teal" }) {
+  const T = TEMA[tema] || TEMA.teal;
   const { roles } = useList();
   const [open, setOpen] = React.useState(false);
   const [logout, setLogout] = React.useState(false);
@@ -38,15 +45,15 @@ export default function UserMenu({ compact = false }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-3 rounded-full border border-[#80DFDF] bg-white py-1 pl-1 pr-3 text-left shadow-sm hover:bg-[#E6F9F9]"
+        className={`flex items-center gap-3 rounded-full border ${T.tepi} bg-white py-1 pl-1 pr-3 text-left shadow-sm ${T.hover}`}
       >
-        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#00BFBF] text-sm font-bold text-white">
+        <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full ${T.isi} text-sm font-bold text-white`}>
           {inisial(nama)}
         </span>
         {!compact && (
           <span className="hidden max-w-[220px] flex-col leading-tight sm:flex">
             <span className="truncate text-sm font-semibold text-gray-800">{nama}</span>
-            <span className="truncate text-xs text-[#008080]">{semuaRole.join(" · ")}</span>
+            <span className={`truncate text-xs ${T.teks}`}>{semuaRole.join(" · ")}</span>
           </span>
         )}
         <MdKeyboardArrowDown className="h-5 w-5 text-gray-500" />
@@ -55,7 +62,7 @@ export default function UserMenu({ compact = false }) {
       {open && (
         <div className="absolute right-0 z-50 mt-2 w-72 rounded-xl border border-gray-200 bg-white p-4 text-gray-700 shadow-xl">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#00BFBF] text-lg font-bold text-white">
+            <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full ${T.isi} text-lg font-bold text-white`}>
               {inisial(nama)}
             </span>
             <div className="min-w-0">
@@ -71,7 +78,7 @@ export default function UserMenu({ compact = false }) {
             {semuaRole.map((r) => (
               <span
                 key={r}
-                className="rounded-full border border-[#80DFDF] bg-[#E6F9F9] px-3 py-1 text-xs font-semibold text-[#008080]"
+                className={`rounded-full border ${T.chip} px-3 py-1 text-xs font-semibold ${T.teks}`}
               >
                 {r}
               </span>

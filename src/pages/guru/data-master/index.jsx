@@ -142,7 +142,7 @@ export default function DataMaster() {
               onClick={() => setTab(t.key)}
               className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition ${
                 active
-                  ? "border-[#00BFBF] text-[#00A0A0]"
+                  ? "border-[#18a558] text-[#00A0A0]"
                   : "border-transparent text-gray-500 hover:text-gray-700"
               }`}
             >

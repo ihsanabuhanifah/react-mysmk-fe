@@ -71,6 +71,17 @@ export const useLaporanPklList = () => {
     params,
   };
 };
+// Laporan hari ini (tidak terpengaruh filter/halaman daftar). Kunci diawali KEY list
+// supaya ikut dimuat ulang setelah laporan dibuat/diubah.
+export const useLaporanHariIni = () => {
+  const today = dayjs().format("YYYY-MM-DD");
+  return useQuery(
+    ["/santri/laporan-harian-pkl/list", "hari-ini", today],
+    () => getLaporanPkl({ page: 1, pageSize: 1, dariTanggal: today, sampaiTanggal: today }),
+    { select: (r) => r.data?.data?.[0] || null, refetchOnWindowFocus: false, staleTime: 60 * 1000 },
+  );
+};
+
 export const useTugasPklList = () => {
   let defParams = {
     page: 1,
@@ -212,7 +223,7 @@ export const useDownloadPdf = () => {
   const { successToast, warningToast } = useToast();
   const defParams = {
     bulan: null,
-    tahun: 2024,
+    tahun: dayjs().year(), // sebelumnya terkunci 2024
   };
 
   const { filterParams, setParams, params } = usePagination(defParams);

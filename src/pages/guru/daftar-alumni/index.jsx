@@ -132,7 +132,7 @@ function TahunChip({ active, label, jumlah, onClick }) {
       onClick={onClick}
       className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition ${
         active
-          ? "border-[#00BFBF] bg-[#00BFBF] text-white"
+          ? "border-[#18a558] bg-[#18a558] text-white"
           : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
       }`}
     >

@@ -10,9 +10,9 @@
   --tbl-head-bg: #f8fafc;
   --tbl-head-text: #64748b;
   --tbl-text: #334155;
-  --tbl-hover: #f0fdfa;
-  --tbl-active: #ccfbf1;
-  --tbl-accent: #00bfbf;
+  --tbl-hover: #f1faf5;
+  --tbl-active: #d1eedd;
+  --tbl-accent: #18a558;
   --tbl-radius: 12px;
 }
 
@@ -167,4 +167,138 @@ body .ui.pagination.menu .active.item {
   body .ui.table tbody tr {
     border-bottom: 1px solid var(--tbl-row-border);
   }
+}
+
+/* ---------- Halaman siswa: aksen hijau logo (class di layout/siswa.jsx) ---------- */
+.tema-siswa {
+  --tbl-accent: #18a558;
+  --tbl-hover: #f1faf5;
+  --tbl-active: #d1eedd;
+  /* teks lebih tegas agar mudah dibaca siswa */
+  --tbl-head-text: #475569;
+  --tbl-text: #1f2937;
+}
+body .tema-siswa .ui.table {
+  font-size: 14px;
+}
+
+/* ---------- Tema hijau logo untuk tombol & label Semantic UI (guru & siswa) ----------
+   Tombol color="teal" / color="green" dipakai di banyak halaman; warnanya disamakan
+   dengan hijau logo (#18a558) di sini agar tidak perlu mengubah tiap halaman. */
+body .ui.teal.button,
+body .ui.teal.buttons .button,
+body .ui.green.button,
+body .ui.green.buttons .button,
+body .ui.positive.button {
+  background-color: #18a558;
+  color: #fff;
+}
+body .ui.teal.button:hover,
+body .ui.teal.button:focus,
+body .ui.teal.buttons .button:hover,
+body .ui.green.button:hover,
+body .ui.green.button:focus,
+body .ui.green.buttons .button:hover,
+body .ui.positive.button:hover {
+  background-color: #128043;
+  color: #fff;
+}
+body .ui.teal.button:active,
+body .ui.green.button:active,
+body .ui.teal.active.button,
+body .ui.green.active.button {
+  background-color: #0f6b38;
+  color: #fff;
+}
+body .ui.basic.teal.button,
+body .ui.basic.green.button {
+  background: transparent;
+  box-shadow: 0 0 0 1px #18a558 inset;
+  color: #18a558;
+}
+body .ui.basic.teal.button:hover,
+body .ui.basic.green.button:hover {
+  box-shadow: 0 0 0 1px #128043 inset;
+  color: #128043;
+}
+body .ui.teal.label,
+body .ui.green.label {
+  background-color: #18a558;
+  border-color: #18a558;
+  color: #fff;
+}
+body .ui.teal.checkbox input:checked ~ label:before,
+body .ui.toggle.checkbox input:checked ~ label:before {
+  background-color: #18a558;
+}
+
+/* ---------- Panel filter guru (class "panel-filter" di file filter halaman guru) ----------
+   Disamakan dengan PanelFilterSiswa: latar putih, judul "Filter", Reset hijau, Tutup sebagai ✕. */
+.panel-filter {
+  background: #fff !important;
+  border: 0 !important;
+  color: #1f2937;
+}
+.panel-filter > :first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -20px -20px 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.panel-filter > :first-child::before {
+  content: "Filter";
+  order: 1;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+/* tombol pertama = Tutup -> ✕ di kanan */
+.panel-filter > :first-child > button:first-child {
+  order: 3;
+  font-size: 0 !important;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  color: #6b7280;
+}
+.panel-filter > :first-child > button:first-child::before {
+  content: "\2715";
+  font-size: 18px;
+}
+.panel-filter > :first-child > button:first-child:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+/* tombol terakhir = Reset / Clear -> teks hijau */
+.panel-filter > :first-child > button:last-child:not(:first-child) {
+  order: 2;
+  margin-left: auto;
+  font-size: 14px !important;
+  font-weight: 600;
+  color: #128043;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+.panel-filter > :first-child > button:last-child:not(:first-child):hover {
+  background: #e8f6ee;
+}
+.panel-filter .ui.form .field > label,
+.panel-filter label {
+  font-weight: 700 !important;
+  color: #1f2937 !important;
+}
+.panel-filter .ui.selection.dropdown,
+.panel-filter .ui.input > input,
+.panel-filter .ui.form input:not([type]),
+.panel-filter .ui.form input[type="text"],
+.panel-filter .ui.form input[type="date"] {
+  border-radius: 12px !important;
+}
+.panel-filter .ui.button {
+  border-radius: 12px;
+  font-weight: 700;
+  padding-top: 0.9em;
+  padding-bottom: 0.9em;
 }

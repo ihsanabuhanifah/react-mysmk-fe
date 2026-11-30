@@ -1,7 +1,8 @@
 import { Formik } from 'formik'
 import React, { useState } from 'react'
-import { Button, Icon, Select, Form, Input } from 'semantic-ui-react'
+import { Select, Form, Input } from 'semantic-ui-react'
 import { getOptionsText } from '../../../utils/format'
+import PanelFilterSiswa from '../../../components/PanelFilterSiswa'
 
 const FilterHasilBelajar = ({ params, setParams, setVisible, dataTa, dataKelas }) => {
 	let [th, setTh] = useState('')
@@ -25,35 +26,22 @@ const FilterHasilBelajar = ({ params, setParams, setVisible, dataTa, dataKelas }
 		<Formik initialValues={params} enableReinitialize onSubmit={onSubmit}>
 			{({ handleSubmit, setFieldValue }) => (
 				<Form onSubmit={handleSubmit}>
-					<section className="p-5 bg-gray-50 border shadow-2xl h-screen space-y-5 relative">
-						<div className="flex items-center justify-between">
-							<button
-								type="b"
-								onClick={() => {
-									setVisible(false)
-								}}
-								className="text-lg"
-							>
-								Tutup
-							</button>
-							<button
-								type="button"
-								onClick={() => {
-									setParams({
-										nama_mapel: null,
-										ta_id: null,
-										tanggal: null,
-									})
+					<PanelFilterSiswa
+						keterangan="Saring rapor berdasarkan tahun, kelas & tanggal"
+						onTutup={() => setVisible(false)}
+						onReset={() => {
+									setParams((prev) => ({
+										...prev,
+										ta_id: '',
+										tanggal: '',
+										nama_kelas: '',
+									}))
 									setTh('')
 									setTg('')
 									setKls('')
 									setVisible(false)
 								}}
-								className="text-lg"
-							>
-								Reset
-							</button>
-						</div>
+					>
 
 						<div className="text-left">
 							<Form.Field
@@ -98,10 +86,7 @@ const FilterHasilBelajar = ({ params, setParams, setVisible, dataTa, dataKelas }
                 onChange={(e) => setTg(e.target.value)}
               />
 						</div>
-						<div className="absolute bottom-2 xl:bottom-12 right-2 left-2">
-							<Button icon={() => <Icon name="filter" />} type="submit" content="Terapkan" fluid color="teal" />
-						</div>
-					</section>
+					</PanelFilterSiswa>
 				</Form>
 			)}
 		</Formik>

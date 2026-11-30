@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Notifikasi from "../module/notifikasi";
-import LogoMySMK from "../image/MySMK.png";
+import LogoMySMK from "../components/LogoMySMK";
 import SidebarGuru from "./Sidebar/sidebarGuru";
 import { MdMenu, MdClose } from "react-icons/md";
 import { IoIosNotifications, IoIosPeople, IoIosEye } from "react-icons/io";
@@ -14,31 +14,8 @@ import { useRoomHandling } from "../hook/useRoomHandling";
 import RoomCatatan from "./monitoring";
 import MessagePopup from "../pages/guru/MessagePopup";
 import UserMenu from "../components/UserMenu";
-import { APP_VERSION, BUILD_LABEL } from "../utils/appVersion";
-import RiwayatVersi from "../components/RiwayatVersi";
+import VersionBadge from "../components/VersionBadge";
 
-// Label versi di bar atas, mis. "v1.0.1". Kode commit hanya di tooltip, dan hanya
-// untuk build hasil deploy (build lokal/dev tidak menampilkan apa pun selain versi).
-const ADA_COMMIT = !["lokal", "dev"].includes(BUILD_LABEL);
-function VersionBadge() {
-  const [open, setOpen] = React.useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        title={
-          (ADA_COMMIT ? `Versi ${APP_VERSION} (build ${BUILD_LABEL})` : `Versi ${APP_VERSION}`) +
-          " — klik untuk melihat riwayat versi"
-        }
-        className="select-none rounded-full border border-gray-300 bg-gray-50 px-3 py-1 text-sm font-semibold text-gray-600 hover:border-[#00BFBF] hover:bg-[#E6F9F9] hover:text-[#008080]"
-      >
-        v{APP_VERSION}
-      </button>
-      {open && <RiwayatVersi open={open} onClose={() => setOpen(false)} />}
-    </>
-  );
-}
 export const roomId = "SMKMQ-ROOM";
 
 export default function Guru() {
@@ -102,12 +79,7 @@ export default function Guru() {
     <div className="h-screen overflow-hidden text-gray-700 antialiased">
       <header className="w-fullx grid h-[8%] grid-cols-10 items-center gap-x-5 border lg:h-1/12 xl:hidden xl:h-1/12">
         <div className="relative col-span-4 flex h-full w-full items-center pl-5 lg:pl-2 xl:col-span-2 xl:pl-5 2xl:pl-10">
-          <img
-            className="absolute"
-            style={{ maxWidth: "60%", maxHeight: "60%" }}
-            src={LogoMySMK}
-            alt={LogoMySMK}
-          />
+          <LogoMySMK ukuran={32} ringkas />
         </div>
 
         <div className="relative col-span-6 flex h-full w-full items-center justify-end space-x-5 xl:col-span-2">
@@ -173,7 +145,7 @@ export default function Guru() {
             onClick={() => setNotifOpen((o) => !o)}
             title="Notifikasi"
             className={`absolute right-5 top-2 z-30 hidden rounded-full p-2 xl:block ${
-              notifOpen ? "bg-[#00BFBF] text-white" : "hover:bg-[#E6F9F9]"
+              notifOpen ? "bg-[#18a558] text-white" : "hover:bg-[#e8f6ee]"
             }`}
           >
             <IoIosNotifications className="h-8 w-8" />
@@ -216,7 +188,7 @@ export default function Guru() {
           </div>
           <div className="flex border-b">
             <button
-              className={`flex-1 py-2 ${showPanel === "notifications" ? "bg-[#00BFBF] text-white" : "bg-gray-100"}`}
+              className={`flex-1 py-2 ${showPanel === "notifications" ? "bg-[#18a558] text-white" : "bg-gray-100"}`}
               onClick={() => setShowPanel("notifications")}
             >
               <div className="flex items-center justify-center gap-2">
@@ -230,7 +202,7 @@ export default function Guru() {
               </div>
             </button>
             <button
-              className={`flex-1 py-2 ${showPanel === "members" ? "bg-[#00BFBF] text-white" : "bg-gray-100"}`}
+              className={`flex-1 py-2 ${showPanel === "members" ? "bg-[#18a558] text-white" : "bg-gray-100"}`}
               onClick={() => setShowPanel("members")}
             >
               <div className="flex items-center justify-center gap-2">
@@ -239,7 +211,7 @@ export default function Guru() {
               </div>
             </button>
             <button
-              className={`flex-1 py-2 ${showPanel === "monitoring" ? "bg-[#00BFBF] text-white" : "bg-gray-100"}`}
+              className={`flex-1 py-2 ${showPanel === "monitoring" ? "bg-[#18a558] text-white" : "bg-gray-100"}`}
               onClick={() => setShowPanel("monitoring")}
             >
               <div className="flex items-center justify-center gap-2">

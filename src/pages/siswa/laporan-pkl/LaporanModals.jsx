@@ -108,7 +108,7 @@ export function FormLaporanModal({ mode, id, onClose }) {
 
   return (
     <Modal open onClose={() => !loading && onClose()} size="small" closeIcon>
-      <Modal.Header>{edit ? "Edit Laporan PKL" : "Buat Laporan PKL"}</Modal.Header>
+      <Modal.Header>{edit ? "Edit Jurnal PKL" : "Isi Jurnal PKL Hari Ini"}</Modal.Header>
       <Modal.Content scrolling>
         {isError ? (
           <Message negative content="Gagal mengambil data laporan" />
@@ -118,29 +118,37 @@ export function FormLaporanModal({ mode, id, onClose }) {
           </div>
         ) : (
           <>
-            <div className="mb-4 rounded bg-gray-50 p-3 text-sm">
+            <div className="mb-4 rounded-xl bg-[#e8f6ee] p-3 text-sm text-[#128043]">
               Tanggal: <b>{formatTanggalIndo(edit ? data?.tanggal : dayjs().format("YYYY-MM-DD"))}</b>
             </div>
             <Form>
               {!edit && (
                 <Form.Field>
                   <label>Kehadiran</label>
-                  <Button.Group fluid>
-                    <Button
-                      type="button"
-                      positive={!izin}
-                      onClick={() => setForm((f) => ({ ...f, status: "hadir" }))}
-                      content="Hadir"
-                      icon="calendar check outline"
-                    />
-                    <Button
-                      type="button"
-                      negative={izin}
-                      onClick={() => setForm((f) => ({ ...f, status: "izin" }))}
-                      content="Izin"
-                      icon="calendar times outline"
-                    />
-                  </Button.Group>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      ["hadir", "Hadir", "Saya masuk PKL hari ini", "calendar check outline"],
+                      ["izin", "Izin", "Berhalangan hadir", "calendar times outline"],
+                    ].map(([v, t, ket, ikon]) => (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={() => setForm((f) => ({ ...f, status: v }))}
+                        className={`rounded-xl border-2 p-3 text-left transition ${
+                          form.status === v
+                            ? v === "izin"
+                              ? "border-yellow-400 bg-yellow-50"
+                              : "border-[#18a558] bg-[#e8f6ee]"
+                            : "border-gray-200 bg-white hover:bg-gray-50"
+                        }`}
+                      >
+                        <span className="flex items-center gap-1.5 text-base font-bold text-gray-900">
+                          <Icon name={ikon} /> {t}
+                        </span>
+                        <span className="text-xs text-gray-600">{ket}</span>
+                      </button>
+                    ))}
+                  </div>
                 </Form.Field>
               )}
               <Form.Input
@@ -181,7 +189,7 @@ export function FormLaporanModal({ mode, id, onClose }) {
                     />
                   </div>
                 ) : (
-                  <DropzoneFile handleDrop={(url) => setForm((f) => ({ ...f, foto: url }))} />
+                  <DropzoneFile jenis="foto" handleDrop={(url) => setForm((f) => ({ ...f, foto: url }))} />
                 )}
                 {err("foto", label.foto) && (
                   <div className="ui pointing red basic label">{err("foto", label.foto)}</div>
@@ -194,7 +202,7 @@ export function FormLaporanModal({ mode, id, onClose }) {
       </Modal.Content>
       <Modal.Actions>
         <Button onClick={onClose} disabled={loading} content="Batal" />
-        <Button color="green" loading={loading} disabled={loading || !siap} onClick={simpan} content="Simpan" />
+        <Button loading={loading} disabled={loading || !siap} onClick={simpan} content="Simpan Jurnal" icon="check" className="!bg-[#18a558] !text-white hover:!bg-[#128043]" />
       </Modal.Actions>
     </Modal>
   );
@@ -305,7 +313,7 @@ export function DiniyyahModal({ laporan, onClose }) {
           </div>
         ) : (
           <>
-            <div className="mb-4 rounded bg-gray-50 p-3 text-sm">
+            <div className="mb-4 rounded-xl bg-[#e8f6ee] p-3 text-sm text-[#128043]">
               Tanggal: <b>{formatTanggalIndo(laporan.tanggal)}</b>
               {data?.id && <span className="ml-2 text-gray-500">(sudah pernah diisi, bisa diperbarui)</span>}
             </div>
@@ -357,7 +365,7 @@ export function DiniyyahModal({ laporan, onClose }) {
       </Modal.Content>
       <Modal.Actions>
         <Button onClick={onClose} disabled={loading} content="Batal" />
-        <Button color="green" loading={loading} disabled={loading || isLoading} onClick={simpan} content="Simpan" />
+        <Button loading={loading} disabled={loading || isLoading} onClick={simpan} content="Simpan Diniyyah" icon="check" className="!bg-[#18a558] !text-white hover:!bg-[#128043]" />
       </Modal.Actions>
     </Modal>
   );

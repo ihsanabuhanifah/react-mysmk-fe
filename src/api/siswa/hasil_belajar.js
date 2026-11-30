@@ -49,16 +49,16 @@ export function useGetHasilBelajarDetail(id, ta_id) {
   syncToken();
 
   const { data, isLoading } = useQuery(
-    ["/santri/hasil-belajar-detail"],
+    // kunci memuat mapel & TA: tanpa ini detail mapel lain menampilkan data cache mapel sebelumnya
+    ["/santri/hasil-belajar-detail", id, ta_id],
     () =>
       axios
         .get(`/santri/hasil-belajar-detail/${id}/${ta_id}`)
         .then((res) => res.data),
     {
+      enabled: !!id && !!ta_id,
       refetchOnWindowFocus: false,
-      staleTime: 1000 * 60 * 60 * 5,
-      onSuccess: (res) => {},
-      onError: (res) => {},
+      staleTime: 1000 * 60 * 5,
     },
   );
 
