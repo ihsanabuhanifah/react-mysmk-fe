@@ -437,3 +437,9 @@ export const useListUjianHariIni = () => {
     refetch
   };
 };
+
+// Ujian PAS/PTS/US semua guru dalam satu periode (menu Jadwal Asesmen)
+export function listUjianPeriode(params) {
+  syncToken();
+  return axios.get("/guru/ujian/periode", { params });
+}

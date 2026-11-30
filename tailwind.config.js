@@ -1,9 +1,16 @@
+// teal & orange tidak termasuk palet default Tailwind v2, jadi ditambahkan di sini
+const colors = require('tailwindcss/colors')
+
 module.exports = {
   mode : 'jit',
   purge: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
   darkMode: false, // or 'media' or 'class'
   theme: {
     extend: {
+      colors: {
+        teal: colors.teal,
+        orange: colors.orange,
+      },
       height: {
         "1/12": "8.3%",
         "2/12": "16.6%",

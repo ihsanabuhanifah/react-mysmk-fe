@@ -168,7 +168,11 @@ export default function Filter({
           type="submit"
           content="Filter"
           fluid
-          onClick={onClick}
+          onClick={() => {
+            onClick();
+            // tutup panel filter setelah filter diterapkan
+            setVisible(false);
+          }}
           color="teal"
         />
       </div>

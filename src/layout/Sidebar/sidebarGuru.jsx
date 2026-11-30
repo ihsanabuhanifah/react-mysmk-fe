@@ -18,6 +18,13 @@ import {
   MdToday,
   MdTimer,
   MdInsights,
+  MdSpaceDashboard,
+  MdEventNote,
+  MdFactCheck,
+  MdPendingActions,
+  MdBarChart,
+  MdPersonSearch,
+  MdWorkspacePremium,
   MdMosque,
   MdGavel,
   MdEmojiEvents,
@@ -34,6 +41,7 @@ import {
   MdCalendarMonth,
 } from "react-icons/md";
 import { checkRole } from "../../utils";
+import { bolehLihatDashboardKepsek } from "../../utils/aksesKepsek";
 import LogoMySMK from "../../image/MySMK.png";
 import useList from "../../hook/useList";
 
@@ -43,6 +51,8 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
   const { roles } = useList();
   const { pathname } = useLocation();
   const url = pathname.split("/")[2];
+  // path lengkap setelah /guru/ (mis. "kepsek/hasil") untuk menu bertingkat
+  const subPath = pathname.split("/").slice(2).filter(Boolean).join("/");
 
   const handleSidebar = () => setSidebar(false);
 
@@ -56,6 +66,18 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
       category: "Utama",
       items: [
         { to: "dashboard", path: "dashboard", title: "Dashboard", icon: <MdOutlineDashboard className={ic} />, roles: GURU },
+      ],
+    },
+    {
+      // Menu khusus Kepala Sekolah (+ akun pratinjau di utils/aksesKepsek.js)
+      category: "Kepala Sekolah",
+      items: [
+        { to: "kepsek", path: "kepsek", title: "Ringkasan", icon: <MdSpaceDashboard className={ic} />, kepsek: true, exact: true },
+        { to: "kepsek/kesiapan", path: "kepsek/kesiapan", title: "Kesiapan Ujian", icon: <MdFactCheck className={ic} />, kepsek: true, exact: true },
+        { to: "kepsek/pelaksanaan", path: "kepsek/pelaksanaan", title: "Pelaksanaan Ujian", icon: <MdPendingActions className={ic} />, kepsek: true, exact: true },
+        { to: "kepsek/hasil", path: "kepsek/hasil", title: "Hasil Asesmen", icon: <MdBarChart className={ic} />, kepsek: true, exact: true },
+        { to: "kepsek/siswa", path: "kepsek/siswa", title: "Nilai Siswa", icon: <MdPersonSearch className={ic} />, kepsek: true, exact: true },
+        { to: "kepsek/guru", path: "kepsek/guru", title: "Kinerja Guru", icon: <MdWorkspacePremium className={ic} />, kepsek: true, exact: true },
       ],
     },
     {
@@ -82,6 +104,8 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
         { to: "exam", path: "exam", title: "Assesmen", icon: <MdAssignment className={ic} />, roles: GURU },
         { to: "ujian-hari-ini", path: "ujian-hari-ini", title: "Ujian Hari Ini", icon: <MdToday className={ic} />, roles: GURU },
         { to: "ujian-berjalan", path: "ujian-berjalan", title: "Ujian Berjalan", icon: <MdTimer className={ic} />, roles: GURU },
+        // Disembunyikan sementara (halaman /guru/jadwal-asesmen tetap ada). Hapus komentar untuk menampilkan lagi.
+        // { to: "jadwal-asesmen", path: "jadwal-asesmen", title: "Jadwal Asesmen", icon: <MdEventNote className={ic} />, roles: GURU },
         { to: "hasil-belajar", path: "hasil-belajar", title: "Hasil Belajar", icon: <MdInsights className={ic} />, roles: GURU },
       ],
     },
@@ -122,7 +146,8 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
     },
   ];
 
-  const canSee = (item) => item.roles.some((r) => checkRole(roles, r));
+  const canSee = (item) =>
+    item.kepsek ? bolehLihatDashboardKepsek(roles) : item.roles.some((r) => checkRole(roles, r));
   const visibleSections = navigationItems
     .map((section) => ({ ...section, items: section.items.filter(canSee) }))
     .filter((section) => section.items.length > 0);
@@ -185,7 +210,7 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
                     title={item.title}
                     icon={item.icon}
                     handleSidebar={handleSidebar}
-                    isActive={url === item.path}
+                    isActive={item.exact ? subPath === item.path : url === item.path}
                     collapsed={collapsed}
                   />
                 ))}

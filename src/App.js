@@ -63,6 +63,13 @@ import ProtectLogin from "./routers/ProtectLogin";
 import Kehadiran from "./pages/guru/kehadiran";
 import PenilaianPage from "./pages/guru/exam/PenilaianPage";
 import DashboardGuru from "./pages/guru/dashboard/dashboardguru";
+import KepsekRingkasan from "./pages/guru/kepsek/Ringkasan";
+import JadwalAsesmen from "./pages/guru/exam/JadwalAsesmen";
+import KepsekKesiapan from "./pages/guru/kepsek/Kesiapan";
+import KepsekPelaksanaan from "./pages/guru/kepsek/Pelaksanaan";
+import KepsekHasil from "./pages/guru/kepsek/Hasil";
+import KepsekSiswa from "./pages/guru/kepsek/Siswa";
+import KepsekKinerjaGuru from "./pages/guru/kepsek/KinerjaGuru";
 import DashboardSiswa from "./pages/siswa/dashboard/dashboardsiswa";
 import Profile from "./pages/siswa/profile";
 import ProfileEdit from "./pages/siswa/profile-edit/profile-edit";
@@ -151,6 +158,15 @@ function App() {
             }
           >
             <Route path="dashboard" element={<DashboardGuru />} />
+            {/* Menu Kepala Sekolah (akses dicek di backend; menu tampil lewat aksesKepsek) */}
+            <Route path="jadwal-asesmen" element={<JadwalAsesmen />} />
+            <Route path="kepsek" element={<KepsekRingkasan />} />
+            <Route path="kepsek/kesiapan" element={<KepsekKesiapan />} />
+            <Route path="kepsek/pelaksanaan" element={<KepsekPelaksanaan />} />
+            <Route path="kepsek/hasil" element={<KepsekHasil />} />
+            <Route path="kepsek/siswa" element={<KepsekSiswa />} />
+            <Route path="kepsek/guru" element={<KepsekKinerjaGuru />} />
+            <Route path="dashboard-kepsek" element={<Navigate to="/guru/kepsek" replace />} />
            
             <Route path="materi" element={<Materi />} />
             <Route path="kehadiran-guru" element={<Kehadiran />} />

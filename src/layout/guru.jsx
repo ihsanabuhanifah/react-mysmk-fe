@@ -14,6 +14,31 @@ import { useRoomHandling } from "../hook/useRoomHandling";
 import RoomCatatan from "./monitoring";
 import MessagePopup from "../pages/guru/MessagePopup";
 import UserMenu from "../components/UserMenu";
+import { APP_VERSION, BUILD_LABEL } from "../utils/appVersion";
+import RiwayatVersi from "../components/RiwayatVersi";
+
+// Label versi di bar atas, mis. "v1.0.1". Kode commit hanya di tooltip, dan hanya
+// untuk build hasil deploy (build lokal/dev tidak menampilkan apa pun selain versi).
+const ADA_COMMIT = !["lokal", "dev"].includes(BUILD_LABEL);
+function VersionBadge() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        title={
+          (ADA_COMMIT ? `Versi ${APP_VERSION} (build ${BUILD_LABEL})` : `Versi ${APP_VERSION}`) +
+          " — klik untuk melihat riwayat versi"
+        }
+        className="select-none rounded-full border border-gray-300 bg-gray-50 px-3 py-1 text-sm font-semibold text-gray-600 hover:border-[#00BFBF] hover:bg-[#E6F9F9] hover:text-[#008080]"
+      >
+        v{APP_VERSION}
+      </button>
+      {open && <RiwayatVersi open={open} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
 export const roomId = "SMKMQ-ROOM";
 
 export default function Guru() {
@@ -100,6 +125,7 @@ export default function Guru() {
               </div>
             )}
           </button>
+          <VersionBadge />
           <UserMenu compact />
           <div className="block h-10 w-10 xl:hidden xl:h-12 xl:w-12">
             <button
@@ -139,7 +165,8 @@ export default function Guru() {
         </div>
 
         <div className="content relative h-full min-w-0 flex-1 overflow-auto xl:overflow-hidden">
-          <div className="absolute right-20 top-2 z-30 hidden xl:block">
+          <div className="absolute right-20 top-2 z-30 hidden items-center gap-3 xl:flex">
+            <VersionBadge />
             <UserMenu />
           </div>
           <button
