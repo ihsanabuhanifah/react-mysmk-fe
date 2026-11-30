@@ -33,51 +33,96 @@ jobs:
         run: npm run build
 
   deploy:
-    name: CD (docker compose lewat self-hosted runner)
+    name: CD (build di GitHub, kirim ke VPS)
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    # dijalankan oleh runner yang terpasang di VPS
-    runs-on: self-hosted
+    # runner milik GitHub; VPS tidak perlu Node/Docker/runner untuk frontend.
+    # Apache di VPS menyajikan langsung folder $FE_APP_DIR/build (DocumentRoot).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     concurrency:
       group: deploy-frontend
       cancel-in-progress: false
     env:
-      # Atur di GitHub: Settings > Secrets and variables > Actions > Variables
-      # folder clone repo frontend di server (berisi .env & docker-compose.yml)
-      FE_APP_DIR: ${{ vars.FE_APP_DIR }}
+      # Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_KNOWN_HOSTS, VPS_PORT (opsional)
+      #          FE_ENV_FILE  -> isi lengkap file .env frontend (REACT_APP_*)
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+      FE_APP_DIR: ${{ vars.FE_APP_DIR || '/var/www/html/react-mysmk-fe' }}
     steps:
-      - name: Pastikan FE_APP_DIR & .env ada
-        run: |
-          if [ -z "$FE_APP_DIR" ]; then
-            echo "::error::Variable FE_APP_DIR belum diisi (folder repo frontend di server, mis. /home/student/react-mysmk-fe)"
-            exit 1
-          fi
-          if [ ! -f "$FE_APP_DIR/.env" ]; then echo "::error::$FE_APP_DIR/.env tidak ditemukan"; exit 1; fi
+      - uses: actions/checkout@v4
 
-      - name: Tarik kode terbaru
-        working-directory: ${{ vars.FE_APP_DIR }}
-        run: |
-          git fetch origin main
-          git checkout main
-          git pull --ff-only origin main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
 
-      - name: Build & jalankan container
-        working-directory: ${{ vars.FE_APP_DIR }}
+      - name: Install dependency
+        run: npm ci
+
+      - name: Tulis .env produksi
         env:
+          FE_ENV_FILE: ${{ secrets.FE_ENV_FILE }}
+        run: |
+          if [ -z "$FE_ENV_FILE" ]; then echo "::error::Secret FE_ENV_FILE belum diisi"; exit 1; fi
+          printf '%s\n' "$FE_ENV_FILE" > .env
+
+      - name: Build produksi
+        env:
+          CI: false
           # ditampilkan di aplikasi sebagai kode build (mis. "Versi 1.0.0 (abc1234)")
           GITHUB_SHA: ${{ github.sha }}
-        run: docker compose up -d --build --remove-orphans
-
-      - name: Cek container berjalan
-        working-directory: ${{ vars.FE_APP_DIR }}
         run: |
-          sleep 3
-          docker compose ps
-          if [ "$(docker inspect -f '{{.State.Running}}' mysmk-web)" != "true" ]; then
-            docker compose logs --tail=100 web
-            echo "::error::Container mysmk-web tidak berjalan"
+          npm run build
+          test -f build/index.html
+          rm -f .env
+
+      - name: Siapkan kunci SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          for v in VPS_HOST VPS_USER VPS_SSH_KEY VPS_KNOWN_HOSTS; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v belum diisi di GitHub"; exit 1; fi
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Kirim build ke VPS & tukar folder
+        run: |
+          SSH="ssh -i $HOME/.ssh/id_deploy -p $VPS_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes -o ServerAliveInterval=30"
+          D=$(printf '%q' "$FE_APP_DIR")
+
+          # 1. upload ke build_new (situs lama tetap jalan selama upload)
+          tar -C build -czf - . | $SSH "$VPS_USER@$VPS_HOST" \
+            "set -e; cd $D; rm -rf build_new; mkdir build_new; tar -xzf - -C build_new"
+
+          # 2. tukar folder dalam sekejap (mv), simpan 1 versi sebelumnya untuk rollback
+          $SSH "$VPS_USER@$VPS_HOST" "FE_APP_DIR=$D bash -s" <<'SCRIPT'
+          set -euo pipefail
+          cd "$FE_APP_DIR"
+          test -f build_new/index.html
+          if [ -d build ] && [ ! -w build ]; then
+            echo "Folder build tidak bisa ditulis user $(whoami). Jalankan sekali di VPS:"
+            echo "  sudo chown -R $(whoami):$(whoami) $FE_APP_DIR/build"
             exit 1
           fi
+          rm -rf build_prev
+          if [ -d build ]; then mv build build_prev; fi
+          mv build_new build
+          echo "Build aktif:"; cat build/version.json 2>/dev/null || true
+          SCRIPT
 
-      - name: Bersihkan image lama
-        run: docker image prune -f
+      - name: Cek situs
+        run: |
+          sleep 2
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://mysmk.smkmadinatulquran.sch.id/)
+          echo "HTTP $code"
+          [ "$code" = "200" ] || { echo "::error::Situs tidak merespons 200"; exit 1; }
+
+      - name: Hapus kunci SSH
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
