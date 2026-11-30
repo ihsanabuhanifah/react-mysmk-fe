@@ -77,7 +77,7 @@ export default function ListExam() {
   });
 
   return (
-    <LayoutPage title="List Assesmen" isLoading={isFetching}>
+    <LayoutPage title="List Assesmen" isLoading={isLoading}>
       {analisiOpen && (
         <ModalPage open={analisiOpen} setOpen={setAnalisisOpen}>
           <AnalisisPage view={view} />
@@ -165,6 +165,8 @@ export default function ListExam() {
               icon={() => <Icon name="refresh" />}
               size="medium"
               color="facebook"
+              loading={isFetching}
+              disabled={isFetching}
               onClick={() => {
                 refetch();
               }}
@@ -206,7 +208,7 @@ export default function ListExam() {
             <Table.Body>
               <TableLoading
                 count={20}
-                isLoading={isLoading}
+                isLoading={isFetching}
                 data={data?.data?.rows}
                 messageEmpty={"Data Tidak Ditemukan"}
               >

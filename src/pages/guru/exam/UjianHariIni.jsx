@@ -68,7 +68,7 @@ export default function UjianHariIni() {
     },
   });
   return (
-    <LayoutPage title="List Ujian Hari Ini" isLoading={isFetching}>
+    <LayoutPage title="List Ujian Hari Ini" isLoading={isLoading}>
       {analisiOpen && (
         <ModalPage open={analisiOpen} setOpen={setAnalisisOpen}>
           <AnalisisPage view={view} />
@@ -146,6 +146,8 @@ export default function UjianHariIni() {
               icon={() => <Icon name="refresh" />}
               size="medium"
               color="facebook"
+              loading={isFetching}
+              disabled={isFetching}
               onClick={() => {
                 refetch();
               }}
@@ -177,7 +179,7 @@ export default function UjianHariIni() {
             <Table.Body>
               <TableLoading
                 count={20}
-                isLoading={isLoading}
+                isLoading={isFetching}
                 data={data?.data?.rows}
                 messageEmpty={"Data Tidak Ditemukan"}
               >

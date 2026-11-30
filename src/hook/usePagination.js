@@ -16,7 +16,14 @@ export const usePagination = (defaultParams) => {
   };
 
   const handleKeyword = (keyword) => {
-    setFilterParams({ ...params, keyword: keyword, page: 1 });
+    // Jangan ubah filter kalau keyword tidak berubah (mis. saat halaman baru dibuka
+    // keyword masih ""). Dulu ini selalu membuat filterParams baru -> query key berubah
+    // -> data diambil 2x dan halaman berkedip.
+    setFilterParams((prev) =>
+      (prev.keyword ?? "") === keyword
+        ? prev
+        : { ...params, keyword: keyword, page: 1 },
+    );
   };
 
   const handleSearch = (e) => {

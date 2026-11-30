@@ -94,7 +94,7 @@ export default function UjianBerjalan() {
   });
 
   return (
-    <LayoutPage title="List Ujian Berjalan" isLoading={isFetching}>
+    <LayoutPage title="List Ujian Berjalan" isLoading={isLoading}>
       {analisiOpen && (
         <ModalPage open={analisiOpen} setOpen={setAnalisisOpen}>
           <AnalisisPage view={view} />
@@ -172,6 +172,8 @@ export default function UjianBerjalan() {
               icon={() => <Icon name="refresh" />}
               size="medium"
               color="facebook"
+              loading={isFetching}
+              disabled={isFetching}
               onClick={() => {
                 refetch();
               }}
@@ -203,7 +205,7 @@ export default function UjianBerjalan() {
             <Table.Body>
               <TableLoading
                 count={20}
-                isLoading={isLoading}
+                isLoading={isFetching}
                 data={data?.data?.rows}
                 messageEmpty={"Data Tidak Ditemukan"}
               >

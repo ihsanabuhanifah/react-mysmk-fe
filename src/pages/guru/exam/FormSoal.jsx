@@ -614,6 +614,16 @@ export default function FormExam({ id, copy }) {
                         pageSize={pageSize}
                         setPage={setPage}
                         title={"Daftar Soal Tersedia"}
+                        totalHasil={data?.data?.count}
+                        onPilihSemuaHasil={async () => {
+                          // Ambil seluruh soal sesuai filter yang sama (semua halaman)
+                          const res = await listBankSoal({
+                            ...params,
+                            page: 1,
+                            pageSize: data?.data?.count || pageSize,
+                          });
+                          return res?.data?.data?.rows || [];
+                        }}
                       />
                     </div>
 
