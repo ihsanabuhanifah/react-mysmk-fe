@@ -143,8 +143,10 @@ export const usePenilaian = (payload) => {
     {
       keepPreviousData: true,
       select: (response) => response.data,
-      refetchOnWindowFocus: false,
-      staleTime: 1000 * 60 * 60 * 5,
+      // Dulu cache 5 jam & tidak refresh saat kembali ke tab -> jawaban/nilai siswa yang baru
+      // masuk tidak terlihat guru. Sekarang segar tiap 30 detik & saat guru kembali ke tab.
+      refetchOnWindowFocus: true,
+      staleTime: 30 * 1000,
     },
   );
 
@@ -166,8 +168,9 @@ export const useSoal = (id) => {
       enabled: !!id === true,
 
       select: (response) => response.data,
-      refetchOnWindowFocus: false,
-      staleTime: 1000 * 60 * 60 * 5,
+      // detail jawaban siswa (termasuk essay) selalu diambil ulang saat dibuka
+      refetchOnWindowFocus: true,
+      staleTime: 0,
     },
   );
 

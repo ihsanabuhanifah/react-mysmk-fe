@@ -27,6 +27,7 @@ import { usePreventCheating } from "../../../hook/usePreventCheating";
 import { useExamProtection } from "../../../hook/useExamProtection";
 import MultipleChoice from "./MP";
 import MultiTrueFalseStudent from "./MTF";
+import { IkonMySMK } from "../../../components/LogoMySMK";
 
 const roomId = "SMKMQ-ROOM";
 
@@ -183,10 +184,11 @@ export default function ExamPage({ examActive, setExamActive }) {
 
   if (isFetching || data?.data?.soal === undefined) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
-        <Dimmer active inverted>
-          <Loader size="massive">Memuat Soal Ujian</Loader>
-        </Dimmer>
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-gray-50">
+        <IkonMySMK ukuran={56} />
+        <Loader active inline="centered" size="large" />
+        <p className="m-0 text-base font-semibold text-gray-700">Memuat soal ujian...</p>
+        <p className="m-0 text-sm text-gray-500">Jangan tutup atau muat ulang halaman ini.</p>
       </div>
     );
   }
@@ -236,36 +238,45 @@ export default function ExamPage({ examActive, setExamActive }) {
       )}
 
       {/* Header Section */}
-      <div className="flex items-center justify-between bg-green-700 p-4 text-white shadow-md">
-        <div className="flex items-center space-x-4">
-          <div className="text-xl font-bold">
-            {localStorage.getItem("mapel")}
-          </div>
-          {data?.data?.tipe_ujian === "closed" && (
-            <div className="rounded bg-red-500 px-3 py-1 text-sm font-medium">
-              Mode Pengawasan Ketat
+      <div className="bg-gradient-to-r from-[#128043] to-[#18a558] text-white shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <IkonMySMK ukuran={36} className="hidden shrink-0 sm:block" />
+            <div className="min-w-0">
+              <div className="truncate text-lg font-bold md:text-xl">{localStorage.getItem("mapel")}</div>
+              {data?.data?.tipe_ujian === "closed" && (
+                <span className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-red-500 px-2.5 py-0.5 text-xs font-semibold">
+                  <Icon name="lock" className="!m-0" /> Mode Pengawasan Ketat
+                </span>
+              )}
             </div>
-          )}
-        </div>
+          </div>
 
-        <div className="flex items-center space-x-6">
-          <div className="text-right">
-            <div className="text-sm font-medium">Sisa Waktu</div>
-            <Timer
-              data={data}
-              payload={payload}
-              submit={submit}
-              setModalAutoSubmit={setModalAutoSubmit}
-              className="text-2xl font-bold"
-            />
-          </div>
-          <div className="h-10 w-px bg-white opacity-30"></div>
-          <div className="text-right">
-            <div className="text-sm font-medium">Soal Terjawab</div>
-            <div className="text-2xl font-bold">
-              {answeredCount}/{soal.length}
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl bg-white bg-opacity-20 px-3 py-1.5 text-right">
+              <div className="text-xs font-medium text-green-50">Sisa Waktu</div>
+              <Timer
+                data={data}
+                payload={payload}
+                submit={submit}
+                setModalAutoSubmit={setModalAutoSubmit}
+                className="text-lg font-bold md:text-xl"
+              />
+            </div>
+            <div className="rounded-xl bg-white bg-opacity-20 px-3 py-1.5 text-right">
+              <div className="text-xs font-medium text-green-50">Terjawab</div>
+              <div className="text-lg font-bold md:text-xl">
+                {answeredCount}/{soal.length}
+              </div>
             </div>
           </div>
+        </div>
+        {/* progres soal terjawab */}
+        <div className="h-1.5 w-full bg-black bg-opacity-10">
+          <div
+            className="h-1.5 bg-[#f9a825] transition-all duration-300"
+            style={{ width: `${soal.length ? Math.round((answeredCount / soal.length) * 100) : 0}%` }}
+          />
         </div>
       </div>
 
@@ -281,26 +292,26 @@ export default function ExamPage({ examActive, setExamActive }) {
       </div> */}
 
       {/* Main Content */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Question Navigation */}
-        <div className="w-64 border-r bg-white p-4 shadow-sm">
-          <div className="mb-6">
-            <h3 className="mb-3 text-lg font-semibold text-gray-800">
+      <div className="flex flex-1 flex-col overflow-hidden md:flex-row">
+        {/* Question Navigation (HP: baris geser di atas; laptop: kolom kiri) */}
+        <div className="flex w-full shrink-0 flex-col border-b bg-white p-3 shadow-sm md:w-64 md:border-b-0 md:border-r md:p-4">
+          <div className="md:mb-4">
+            <h3 className="mb-2 hidden text-base font-bold text-gray-800 md:block">
               Navigasi Soal
             </h3>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="flex gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-5 md:overflow-visible md:pb-0">
               {soal.map((item, index) => (
                 <button
                   key={index}
                   onClick={() => setActiveSoal(index)}
                   className={clsx(
-                    "flex h-12 w-12 items-center justify-center rounded-lg border-2 text-lg font-medium transition-all",
+                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 text-base font-semibold transition-all md:h-11 md:w-11",
                     {
-                      "border-green-600 bg-blue-100 text-blue-700":
+                      "border-[#18a558] bg-[#18a558] text-white shadow-sm":
                         index === activeSoal,
-                      "border-green-500 bg-green-100 text-green-700":
-                        isQuestionAnswered(item),
-                      "border-gray-300 hover:border-green-300":
+                      "border-[#a3dbb9] bg-[#e8f6ee] text-[#128043]":
+                        isQuestionAnswered(item) && index !== activeSoal,
+                      "border-gray-200 bg-white text-gray-600 hover:border-[#a3dbb9]":
                         !isQuestionAnswered(item) && index !== activeSoal,
                     },
                   )}
@@ -309,12 +320,18 @@ export default function ExamPage({ examActive, setExamActive }) {
                 </button>
               ))}
             </div>
+            <div className="mt-3 hidden flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600 md:flex">
+              <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-[#18a558]" /> Aktif</span>
+              <span className="flex items-center gap-1"><span className="h-3 w-3 rounded border border-[#a3dbb9] bg-[#e8f6ee]" /> Dijawab</span>
+              <span className="flex items-center gap-1"><span className="h-3 w-3 rounded border border-gray-300 bg-white" /> Belum</span>
+            </div>
           </div>
 
-          <div className="mt-auto space-y-3 pt-4">
+          <div className="mt-3 grid grid-cols-2 gap-2 md:mt-auto md:grid-cols-1 md:space-y-0 md:pt-4">
             <Button
               fluid
-              color="teal"
+              basic
+              color="green"
               loading={progess.isLoading}
               disabled={progess.isLoading}
               onClick={() => {
@@ -326,7 +343,7 @@ export default function ExamPage({ examActive, setExamActive }) {
                 });
                 progess.mutate(payload);
               }}
-              className="!flex items-center justify-center !py-3 !text-base"
+              className="!m-0 !flex items-center justify-center !rounded-xl !py-3 !text-sm md:!text-base"
             >
               <Icon name="save" className="!mr-2" />
               Simpan Sementara
@@ -334,11 +351,11 @@ export default function ExamPage({ examActive, setExamActive }) {
 
             <Button
               fluid
-              color="blue"
+              color="green"
               loading={submit.isLoading}
               disabled={submit.isLoading}
               onClick={() => setOpen(true)}
-              className="!flex items-center justify-center !py-3 !text-base"
+              className="!m-0 !flex items-center justify-center !rounded-xl !py-3 !text-sm md:!text-base"
             >
               <Icon name="send" className="!mr-2" />
               Selesai & Kirim
@@ -347,8 +364,8 @@ export default function ExamPage({ examActive, setExamActive }) {
         </div>
 
         {/* Question Content */}
-        <div className="flex-1 overflow-auto p-6">
-          <div className="rounded-lg bg-white p-8 shadow-sm">
+        <div className="flex-1 overflow-auto p-3 md:p-6">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-gray-100 bg-white p-4 shadow-sm md:p-8">
             {soal.map((item, index) => {
               const soals = JSON.parse(item.soal);
 
@@ -357,8 +374,16 @@ export default function ExamPage({ examActive, setExamActive }) {
                   key={index}
                   className={index === activeSoal ? "block" : "hidden"}
                 >
+                  <div className="mb-2 flex items-center justify-between gap-2 text-sm text-gray-500">
+                    <span className="font-semibold text-[#128043]">Soal {index + 1} dari {soal.length}</span>
+                    {isQuestionAnswered(item) && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#e8f6ee] px-2.5 py-0.5 text-xs font-semibold text-[#128043]">
+                        <Icon name="check" className="!m-0" /> Sudah dijawab
+                      </span>
+                    )}
+                  </div>
                   <div className="mb-6 flex items-start">
-                    <div className="mr-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-lg font-bold text-green-700">
+                    <div className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#18a558] text-lg font-bold text-white md:mr-4">
                       {index + 1}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -438,11 +463,12 @@ export default function ExamPage({ examActive, setExamActive }) {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex justify-between border-t pt-6">
+                  <div className="mt-8 flex justify-between gap-2 border-t pt-5">
                     <Button
+                      basic
                       disabled={activeSoal === 0}
                       onClick={() => setActiveSoal(activeSoal - 1)}
-                      className="!px-6 !py-3 !text-base"
+                      className="!m-0 !rounded-xl !px-4 !py-3 !text-sm md:!px-6 md:!text-base"
                     >
                       <Icon name="arrow left" /> Sebelumnya
                     </Button>
@@ -450,8 +476,8 @@ export default function ExamPage({ examActive, setExamActive }) {
                     <Button
                       disabled={activeSoal === soal.length - 1}
                       onClick={() => setActiveSoal(activeSoal + 1)}
-                      className="!px-6 !py-3 !text-base"
-                      color="teal"
+                      className="!m-0 !rounded-xl !px-4 !py-3 !text-sm md:!px-6 md:!text-base"
+                      color="green"
                     >
                       Selanjutnya <Icon name="arrow right" />
                     </Button>
