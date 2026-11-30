@@ -400,6 +400,7 @@ export default function FormSoal({ id = null }) {
                     <FormLabel>Uraian Soal</FormLabel>
                     {memorize ? (
                       <MemoizedEditor
+                        editRumus
                         error={
                           errors?.payload?.[index]?.soal?.soal !== undefined &&
                           errors?.payload?.[index]?.soal?.soal
@@ -416,6 +417,7 @@ export default function FormSoal({ id = null }) {
                       />
                     ) : (
                       <Editor
+                        editRumus
                         error={
                           errors?.payload?.[index]?.soal?.soal !== undefined &&
                           errors?.payload?.[index]?.soal?.soal
@@ -440,6 +442,7 @@ export default function FormSoal({ id = null }) {
                         <FormLabel>Pilihan A</FormLabel>
                         {memorize ? (
                           <MemoizedEditor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.a !== undefined &&
                               errors?.payload?.[index]?.soal?.a
@@ -451,6 +454,7 @@ export default function FormSoal({ id = null }) {
                           />
                         ) : (
                           <Editor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.a !== undefined &&
                               errors?.payload?.[index]?.soal?.a
@@ -466,6 +470,7 @@ export default function FormSoal({ id = null }) {
                         <FormLabel>Pilihan B</FormLabel>
                         {memorize ? (
                           <MemoizedEditor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.b !== undefined &&
                               errors?.payload?.[index]?.soal?.b
@@ -477,6 +482,7 @@ export default function FormSoal({ id = null }) {
                           />
                         ) : (
                           <Editor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.b !== undefined &&
                               errors?.payload?.[index]?.soal?.b
@@ -493,6 +499,7 @@ export default function FormSoal({ id = null }) {
                         <FormLabel>Pilihan C</FormLabel>
                         {memorize ? (
                           <MemoizedEditor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.c !== undefined &&
                               errors?.payload?.[index]?.soal?.c
@@ -504,6 +511,7 @@ export default function FormSoal({ id = null }) {
                           />
                         ) : (
                           <Editor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.c !== undefined &&
                               errors?.payload?.[index]?.soal?.c
@@ -520,6 +528,7 @@ export default function FormSoal({ id = null }) {
                         <FormLabel>Pilihan D</FormLabel>
                         {memorize ? (
                           <MemoizedEditor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.d !== undefined &&
                               errors?.payload?.[index]?.soal?.d
@@ -531,6 +540,7 @@ export default function FormSoal({ id = null }) {
                           />
                         ) : (
                           <Editor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.d !== undefined &&
                               errors?.payload?.[index]?.soal?.d
@@ -547,6 +557,7 @@ export default function FormSoal({ id = null }) {
                         <FormLabel>Pilihan E</FormLabel>
                         {memorize ? (
                           <MemoizedEditor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.e !== undefined &&
                               errors?.payload?.[index]?.soal?.e
@@ -558,6 +569,7 @@ export default function FormSoal({ id = null }) {
                           />
                         ) : (
                           <Editor
+                            editRumus
                             error={
                               errors?.payload?.[index]?.soal?.e !== undefined &&
                               errors?.payload?.[index]?.soal?.e

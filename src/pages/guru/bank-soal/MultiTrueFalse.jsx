@@ -180,6 +180,7 @@ const MultiTrueFalseOptions = ({
             <div className="col-span-8">
               {memorize ? (
                 <MemoizedEditor
+                  editRumus
                   value={value.soal[option.field]}
                   handleChange={(content) => {
                     setFieldValue(
@@ -195,6 +196,7 @@ const MultiTrueFalseOptions = ({
                 />
               ) : (
                 <Editor
+                  editRumus
                   value={value.soal[option.field]}
                   handleChange={(content) => {
                     setFieldValue(

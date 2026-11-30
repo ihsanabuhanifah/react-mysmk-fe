@@ -1,0 +1,11 @@
+/* Rumus di dalam editor bisa diklik untuk diedit */
+.edit-rumus .ql-editor .ql-formula {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 2px;
+  transition: background-color 0.15s;
+}
+.edit-rumus .ql-editor .ql-formula:hover {
+  background-color: #e6f9f9;
+  outline: 1px dashed #00bfbf;
+}

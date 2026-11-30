@@ -4,6 +4,7 @@ import Resizer from 'react-image-file-resizer';
 import { Dimmer, Loader, Message, MessageHeader } from 'semantic-ui-react';
 import 'katex/dist/katex.min.css';
 import katex from 'katex';
+import { useEditFormula, ModalEditFormula } from './formula/EditFormula';
 import clsx from 'clsx';
 import { debounce } from 'lodash';
 import { uploadFile } from '../api/guru/upload';
@@ -11,8 +12,10 @@ import { uploadFile } from '../api/guru/upload';
 // Global KaTeX configuration
 window.katex = katex;
 
-const Editor = memo(({ value, handleChange, error, ...props }) => {
+const Editor = memo(({ value, handleChange, error, editRumus = false, ...props }) => {
   const reactQuillRef = useRef(null);
+  // editRumus: klik rumus LaTeX -> jendela edit (hanya editor guru; lihat components/formula)
+  const formula = useEditFormula(reactQuillRef, editRumus);
   const [localLoading, setLocalLoading] = useState(false);
   const lastValueRef = useRef(value);
   const isMounted = useRef(true);
@@ -148,11 +151,11 @@ const Editor = memo(({ value, handleChange, error, ...props }) => {
         ['link', 'image', 'video', 'formula'],
         ['code-block'],
       ],
-      handlers: { image: imageHandler },
+      handlers: { image: imageHandler, ...(editRumus && { formula: formula.bukaBaru }) },
       clipboard: { matchVisual: false },
     },
     clipboard: { matchVisual: false },
-  }), [imageHandler]);
+  }), [imageHandler, editRumus, formula.bukaBaru]);
 
   return (
     <div className="editor-container">
@@ -164,10 +167,12 @@ const Editor = memo(({ value, handleChange, error, ...props }) => {
         </div>
       )}
       
+      {editRumus && <ModalEditFormula {...formula} />}
       <ReactQuill
         ref={reactQuillRef}
         theme="snow"
         className={clsx('quill-editor', {
+          'edit-rumus': editRumus,
           'border border-[#E0B4B4]': error,
         })}
         placeholder="Start writing..."
@@ -214,8 +219,8 @@ export const resizeFile = (file, rotate = 0) => (
 
 
 
-const MemoizedEditor = React.memo(({ value, onChange }) => (
-  <Editor value={value} handleChange={onChange} />
+const MemoizedEditor = React.memo(({ value, onChange, handleChange, editRumus }) => (
+  <Editor value={value} handleChange={onChange || handleChange} editRumus={editRumus} />
 ), (prev, next) => prev.value === next.value);
 
 export default MemoizedEditor;

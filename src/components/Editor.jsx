@@ -6,6 +6,7 @@ import Resizer from "react-image-file-resizer";
 import { Dimmer, Loader, Message, MessageHeader } from "semantic-ui-react";
 import "katex/dist/katex.min.css";
 import katex from "katex";
+import { useEditFormula, ModalEditFormula } from "./formula/EditFormula";
 import clsx from "clsx";
 import { debounce } from "lodash";
 window.katex = katex;
@@ -13,8 +14,10 @@ window.katex = katex;
 // import uploadToCloudinary from "./upload";
 // import uploadToCloudinary from "./upload";
 
-export default function Editor({ value, handleChange, error, ...props }) {
+export default function Editor({ value, handleChange, error, editRumus = false, ...props }) {
   const reactQuillRef = useRef(null);
+  // editRumus: klik rumus LaTeX -> jendela edit (hanya editor guru; lihat components/formula)
+  const formula = useEditFormula(reactQuillRef, editRumus);
   const [isLoading, setIsLoading] = useState(false);
 
   const imageHandler = useCallback(() => {
@@ -179,10 +182,12 @@ export default function Editor({ value, handleChange, error, ...props }) {
           </div>
         </div>
       )}
+      {editRumus && <ModalEditFormula {...formula} />}
       <ReactQuill
         ref={reactQuillRef}
         theme="snow"
         className={clsx(`quill-editor`, {
+          "edit-rumus": editRumus,
           "border border-[#E0B4B4]": error,
         })}
         placeholder="Start writing..."
@@ -203,6 +208,7 @@ export default function Editor({ value, handleChange, error, ...props }) {
             ],
             handlers: {
               image: imageHandler,
+              ...(editRumus && { formula: formula.bukaBaru }),
             },
             clipboard: {
               // toggle to add extra line breaks when pasting HTML:
