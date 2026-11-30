@@ -94,7 +94,8 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
         { to: "absensi", path: "absensi", title: "Absensi KBM", icon: <MdEventAvailable className={ic} />, roles: GURU },
         { to: `halaqoh/absensi/${formatTahun(date)}`, path: "halaqoh", title: "Absensi Halaqoh", icon: <MdMenuBook className={ic} />, roles: GURU },
         { to: "pengampu/halaqoh/absensi", path: "pengampu", title: "Absensi Pengampu", icon: <MdHowToReg className={ic} />, roles: GURU },
-        { to: "kehadiran-guru", path: "kehadiran-guru", title: "Absensi Guru", icon: <MdFingerprint className={ic} />, roles: GURU },
+        // Disembunyikan: absensi guru sudah pindah ke mesin fingerprint (halaman /guru/kehadiran-guru tetap ada).
+        // { to: "kehadiran-guru", path: "kehadiran-guru", title: "Absensi Guru", icon: <MdFingerprint className={ic} />, roles: GURU },
       ],
     },
     {

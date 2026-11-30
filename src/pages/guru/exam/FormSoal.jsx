@@ -319,11 +319,11 @@ export default function FormExam({ id, copy }) {
       >
         <FormikProvider value={formik}>
           <Form onSubmit={handleSubmit}>
-            {id && values.payload[0].urutan > 1 && (
+            {id && copy !== true && Number(values.payload[0].is_hirarki) === 1 && values.payload[0].urutan > 1 && (
               <Message
-                warning
-                header="You must register before you can do that!"
-                content="Visit our registration page, then try again."
+                info
+                header={`Ujian bertingkat: urutan ke-${values.payload[0].urutan}`}
+                content="Siswa baru bisa mengerjakan ujian ini setelah lulus ujian sebelumnya pada mata pelajaran & kelas yang sama."
               />
             )}
             <section>
@@ -665,6 +665,15 @@ export default function FormExam({ id, copy }) {
             </section>
 
             <div className="mt-5">
+              {id && (
+                <PengaturanBertingkat
+                  values={values}
+                  setFieldValue={setFieldValue}
+                  asal={dataExam}
+                  salin={copy === true}
+                  urutanMaks={urutan}
+                />
+              )}
               {id ? (
                 copy === true ? (
                   <Button
@@ -803,6 +812,70 @@ export default function FormExam({ id, copy }) {
         </FormikProvider>
       </div>
     </LayoutPage>
+  );
+}
+
+// Pilihan "ujian bertingkat" di mode edit & salin (dulu hanya ada saat membuat ujian baru).
+// urutanMaks = urutan terbesar ujian bertingkat untuk mapel+kelas+TA terpilih (dari cek-urutan).
+function PengaturanBertingkat({ values, setFieldValue, asal, salin, urutanMaks }) {
+  const p = values?.payload?.[0] || {};
+  const bertingkat = Number(p.is_hirarki) === 1;
+  // perubahan hanya disimpan backend selama ujian masih draft (urutan disalin ke nilai siswa saat dibuka)
+  const terkunci = !salin && p.status && p.status !== "draft";
+  const samaRangkaian =
+    !salin &&
+    Number(asal?.is_hirarki) === 1 &&
+    String(asal?.mapel_id) === String(p.mapel_id) &&
+    String(asal?.kelas_id) === String(p.kelas_id) &&
+    String(asal?.ta_id) === String(p.ta_id);
+
+  const pilih = (v) => {
+    if (v === 1) {
+      const urutanBaru = samaRangkaian ? Number(asal.urutan) || 1 : (Number(urutanMaks) || 0) + 1;
+      setFieldValue(`payload[0]is_hirarki`, 1);
+      setFieldValue(`payload[0]urutan`, urutanBaru);
+    } else {
+      setFieldValue(`payload[0]is_hirarki`, 0);
+      setFieldValue(`payload[0]urutan`, 1);
+    }
+  };
+
+  // Salinan ujian bertingkat tidak boleh membawa urutan yang sama dengan aslinya
+  useEffect(() => {
+    if (salin && Number(p.is_hirarki) === 1 && p.kelas_id && Number(p.urutan) !== (Number(urutanMaks) || 0) + 1) {
+      setFieldValue(`payload[0]urutan`, (Number(urutanMaks) || 0) + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [salin, urutanMaks, p.kelas_id, p.is_hirarki]);
+
+  return (
+    <section className="mb-5 rounded-lg border p-5 shadow-sm">
+      <h4 className="m-0">Ujian bertingkat</h4>
+      <p className="mb-3 mt-1 text-sm text-gray-500">
+        Bila "Ya", siswa baru bisa mengerjakan ujian ini setelah lulus ujian bertingkat sebelumnya pada mata
+        pelajaran, kelas, dan tahun ajaran yang sama.
+      </p>
+      <Form.Dropdown
+        selection
+        placeholder="Pilih"
+        disabled={terkunci}
+        options={[
+          { key: 1, value: 1, text: "Ya" },
+          { key: 0, value: 0, text: "Tidak" },
+        ]}
+        value={bertingkat ? 1 : 0}
+        onChange={(e, data) => pilih(data.value)}
+      />
+      <p className="mb-0 mt-2 text-sm text-gray-600">
+        {terkunci
+          ? "Ujian sudah dibuka, pengaturan bertingkat tidak bisa diubah lagi."
+          : bertingkat
+          ? Number(p.urutan) > 1
+            ? `Ujian ke-${p.urutan} dalam rangkaian ini.`
+            : "Ujian pertama dalam rangkaian ini."
+          : "Ujian ini bisa dikerjakan tanpa syarat ujian sebelumnya."}
+      </p>
+    </section>
   );
 }
 

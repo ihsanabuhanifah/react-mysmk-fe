@@ -21,6 +21,8 @@ import { TableWrapper } from "../../../components/TableWrap";
 import ModalPenilaian from "./ModalPenilaian";
 import { FormikProvider, useFormik } from "formik";
 import useList from "../../../hook/useList";
+import { toast } from "react-toastify";
+import { KKM, nilaiAkhirTerisi, hitungNilaiAkhir } from "../../../utils/nilaiAkhir";
 
 function PenilaianPage() {
   const { id, mapel } = useParams();
@@ -47,13 +49,20 @@ function PenilaianPage() {
     enableReinitialize: true,
     onSubmit: (values) => {
       const val = values.data.map((item) => {
+        // nilai kosong tidak dikirim; teks diubah ke angka 0-100 dengan 2 desimal
+        const nilai =
+          item.exam_result === "" || item.exam_result === null || item.exam_result === undefined
+            ? null
+            : Math.round(Math.min(100, Math.max(0, Number(item.exam_result))) * 100) / 100;
         if (
           item.is_change === true &&
-          item.exam_result !== Number(item.last_result)
+          nilai !== null &&
+          Number.isFinite(nilai) &&
+          nilai !== Number(item.last_result)
         ) {
           return {
             id: item.id,
-            exam_result: item.exam_result,
+            exam_result: nilai,
             last_result: item.last_result,
             is_lulus: item.is_lulus,
             status: "finish",
@@ -70,6 +79,55 @@ function PenilaianPage() {
   });
 
   const { handleSubmit, setFieldValue, values } = formik;
+
+  // ---- Nilai Akhir ----
+  // Tampil kosong bila belum diisi guru; nilai 0 yang memang disimpan guru tetap tampil 0.
+  const tampilNilaiAkhir = (item) =>
+    item.is_change ? item.exam_result ?? "" : nilaiAkhirTerisi(item) ? Number(item.exam_result) : "";
+
+  // Simpan teks apa adanya selama mengetik (agar "87," / "87.5" bisa diketik); divalidasi saat simpan.
+  const ubahNilaiAkhir = (index, raw) => {
+    const teks = String(raw).replace(",", ".").trim();
+    if (teks !== "" && !/^\d{0,3}(\.\d{0,2})?$/.test(teks)) return;
+    const angka = Number(teks);
+    setFieldValue(`data[${index}]exam_result`, teks);
+    setFieldValue(`data[${index}]is_lulus`, teks === "" ? data?.data[index].is_lulus : angka >= KKM ? 1 : 0);
+    setFieldValue(`data[${index}]last_result`, data?.data[index].exam_result);
+    setFieldValue(`data[${index}]is_change`, true);
+  };
+
+  // Isi Nilai Akhir dari skor ujian: baris yang dicentang (atau semua), hanya yang masih kosong.
+  const ambilNilaiAkhir = () => {
+    const target = payload.length ? new Set(payload) : null;
+    let diisi = 0;
+    const dilewati = {};
+    const lewati = (alasan) => (dilewati[alasan] = (dilewati[alasan] || 0) + 1);
+    const baru = (values?.data || []).map((item, i) => {
+      if (target && !target.has(item.id)) return item;
+      if (item.is_change || nilaiAkhirTerisi(item)) {
+        lewati("sudah diisi");
+        return item;
+      }
+      const h = hitungNilaiAkhir(item);
+      if (h.nilai === undefined) {
+        lewati(h.alasan);
+        return item;
+      }
+      diisi += 1;
+      return {
+        ...item,
+        exam_result: String(h.nilai),
+        is_lulus: h.nilai >= KKM ? 1 : 0,
+        last_result: data?.data[i].exam_result,
+        is_change: true,
+      };
+    });
+    setFieldValue("data", baru);
+    const ket = Object.entries(dilewati).map(([a, n]) => `${n} ${a}`).join(", ");
+    const pesan = `${diisi} nilai akhir diisi${ket ? `. Dilewati: ${ket}` : ""}.`;
+    if (diisi) toast.success(`${pesan} Klik "Perbaharui Nilai" untuk menyimpan.`, { autoClose: 6000 });
+    else toast.info(pesan, { autoClose: 6000 });
+  };
 
   return (
     <LayoutPage title={"Penilaian"}>
@@ -126,6 +184,20 @@ function PenilaianPage() {
             });
           }}
         />
+
+        {values?.data?.[0]?.teacher_id === roles?.teacher_id && (
+          <Button
+            content={payload.length ? `Ambil Nilai Ujian (${payload.length})` : "Ambil Nilai Ujian"}
+            type="button"
+            fluid
+            disabled={isFetching || !values?.data?.length}
+            icon={() => <Icon name="download" />}
+            size="medium"
+            color="violet"
+            title="Isi Nilai Akhir yang masih kosong dari skor ujian (remedial maks. KKM). Belum tersimpan sampai klik Perbaharui Nilai."
+            onClick={ambilNilaiAkhir}
+          />
+        )}
 
         <Button
           content={"Refresh"}
@@ -211,37 +283,11 @@ function PenilaianPage() {
                           {
                             <Input
                               className="min-w-[100px]"
-                              placeholder="0"
-                              onChange={(e) => {
-                                let value = Math.max(
-                                  0,
-                                  Math.min(
-                                    100,
-                                    Number(e.target.value.replace(",", ".")),
-                                  ),
-                                );
-
-                                setFieldValue(
-                                  `data[${index}]exam_result`,
-                                  value,
-                                );
-
-                                if (value > 74) {
-                                  setFieldValue(`data[${index}]is_lulus`, 1);
-                                } else {
-                                  setFieldValue(`data[${index}]is_lulus`, 0);
-                                }
-
-                                setFieldValue(
-                                  `data[${index}]last_result`,
-                                  data?.data[index].exam_result,
-                                );
-                                setFieldValue(`data[${index}]is_change`, true);
-                              }}
-                              value={
-                                item.exam_result < 1 ? "" : item.exam_result
-                              }
-                              type="number"
+                              placeholder="–"
+                              onChange={(e) => ubahNilaiAkhir(index, e.target.value)}
+                              value={tampilNilaiAkhir(item)}
+                              inputMode="decimal"
+                              type="text"
                             />
                           }
                         </Table.Cell>
