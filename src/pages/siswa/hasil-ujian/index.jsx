@@ -187,14 +187,18 @@ export default function HasilUjian() {
                     </Table.Cell>
                     <Table.Cell>{value?.ujian?.durasi} Menit</Table.Cell>
                     <Table.Cell>
-                      {dayjs(value.waktu_mulai)
-                        .subtract(7, "hour")
-                        .format("DD-MM-YY HH:mm:ss")}
+                      {value?.ujian?.waktu_mulai
+                        ? dayjs(value.ujian.waktu_mulai)
+                            .subtract(7, "hour")
+                            .format("DD-MM-YY HH:mm")
+                        : "-"}
                     </Table.Cell>
                     <Table.Cell>
-                      {dayjs(value.waktu_selesai)
-                        .subtract(7, "hour")
-                        .format("DD-MM-YY HH:mm:ss")}
+                      {value?.ujian?.waktu_selesai
+                        ? dayjs(value.ujian.waktu_selesai)
+                            .subtract(7, "hour")
+                            .format("DD-MM-YY HH:mm")
+                        : "-"}
                     </Table.Cell>
                     <Table.Cell>
                       {value.tahun_ajaran.nama_tahun_ajaran}

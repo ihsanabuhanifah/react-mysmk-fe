@@ -4,7 +4,7 @@ import * as Yup from "yup";
 import { useSelector } from "react-redux";
 import { Formik } from "formik";
 import { Button, Form, Input, Loader, TextArea } from "semantic-ui-react";
-import { format, parseISO } from "date-fns";
+import { format, isValid, parseISO } from "date-fns";
 import { useUpdateProfile } from "../../../api/siswa/profile";
 import lodash from "lodash";
 import { LoadingPage } from "../../../components";
@@ -14,6 +14,14 @@ import useUploadFile from "../../../hook/useUpload";
 import ImageWithFallback from "../../../components/ImageWithFallback";
 import { useZUStore } from "../../../zustand/zustore";
 import useList from "../../../hook/useList";
+
+// Tanggal lahir bisa kosong (siswa baru) atau setengah diketik ("2005-01-1");
+// format() melempar error untuk tanggal tidak valid dan membuat halaman blank.
+const tanggalInput = (nilai) => {
+  if (!nilai) return "";
+  const tgl = parseISO(String(nilai));
+  return isValid(tgl) ? format(tgl, "yyyy-MM-dd") : String(nilai);
+};
 
 const profileSchema = Yup.object().shape({
   nama_siswa: Yup.string().nullable().required("Wajib Diisi"),
@@ -45,7 +53,7 @@ export default function ProfileEdit() {
   const { mutate, isLoading } = useUpdateProfile();
 
   const onSubmit = async (values, { setErrors }) => {
-    values.tanggal_lahir = format(parseISO(values.tanggal_lahir), "yyyy-MM-dd");
+    values.tanggal_lahir = tanggalInput(values.tanggal_lahir) || null;
   
     mutate(values);
   };
@@ -161,10 +169,7 @@ export default function ProfileEdit() {
                       name="tanggal_lahir"
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      value={format(
-                        parseISO(values.tanggal_lahir),
-                        "yyyy-MM-dd",
-                      )}
+                      value={tanggalInput(values.tanggal_lahir)}
                       disabled={isSubmitting}
                       fluid
                       error={
