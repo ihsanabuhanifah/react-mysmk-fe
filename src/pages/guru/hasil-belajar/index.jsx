@@ -1,6 +1,11 @@
 import LayoutPage from "../../../module/layoutPage";
 import React from "react";
-import { Button, Form, Icon, Menu, Sidebar, Table } from "semantic-ui-react";
+import { Menu, Sidebar, Table } from "semantic-ui-react";
+import {
+  Toolbar,
+  ToolbarKiri,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
 import { PaginationTable, TableLoading } from "../../../components";
 import { TableWrapper } from "../../../components/TableWrap";
 
@@ -45,23 +50,19 @@ export default function HasilBelajar() {
           onClick={handleFilter}
         />
       </Sidebar>
-      <Form>
-        <section className=" grid grid-cols-6 gap-5 mb-5">
-          <div>
-            <Button
-              content={"Filter"}
-              type="button"
-              fluid
-              icon={() => <Icon name="filter" />}
-              size="medium"
-              color="teal"
-              onClick={() => {
-                setVisible(true);
-              }}
-            />
-          </div>
-        </section>
-      </Form>
+      <Toolbar>
+        <ToolbarKiri>
+          <TombolToolbar
+            varian="lembut"
+            ikon="filter"
+            onClick={() => {
+              setVisible(true);
+            }}
+          >
+            Filter
+          </TombolToolbar>
+        </ToolbarKiri>
+      </Toolbar>
       <TableWrapper>
         <Table>
           <Table.Header>

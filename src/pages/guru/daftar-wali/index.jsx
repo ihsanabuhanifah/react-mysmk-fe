@@ -24,6 +24,7 @@ import {
   ubahWali,
 } from "../../../api/guru/adminWali";
 import ImportWaliModal from "./ImportWaliModal";
+import { Toolbar, ToolbarKiri, ToolbarKanan, CariToolbar, TombolToolbar } from "../../../components/ToolbarHalaman";
 
 const HUBUNGAN = [
   { key: "ayah", value: "ayah", text: "Ayah" },
@@ -81,36 +82,39 @@ function DaftarWaliTable() {
     <LayoutPage title="Daftar Wali Santri">
       <AlurInfo />
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Menu compact size="small">
-          <Menu.Item active={status === ""} onClick={() => setStatus("")}>
-            Semua
-          </Menu.Item>
-          <Menu.Item active={status === "menunggu"} onClick={() => setStatus("menunggu")}>
-            Menunggu dihubungkan
-            {jumlahMenunggu > 0 && (
-              <Label color="orange" size="mini">
-                {jumlahMenunggu}
-              </Label>
-            )}
-          </Menu.Item>
-          <Menu.Item active={status === "terhubung"} onClick={() => setStatus("terhubung")}>
-            Terhubung
-          </Menu.Item>
-        </Menu>
-        <div className="min-w-[240px] flex-1">
-          <Input
-            fluid
-            icon="search"
-            iconPosition="left"
+      <Toolbar>
+        <ToolbarKiri>
+          <Menu compact size="small">
+            <Menu.Item active={status === ""} onClick={() => setStatus("")}>
+              Semua
+            </Menu.Item>
+            <Menu.Item active={status === "menunggu"} onClick={() => setStatus("menunggu")}>
+              Menunggu dihubungkan
+              {jumlahMenunggu > 0 && (
+                <Label color="orange" size="mini">
+                  {jumlahMenunggu}
+                </Label>
+              )}
+            </Menu.Item>
+            <Menu.Item active={status === "terhubung"} onClick={() => setStatus("terhubung")}>
+              Terhubung
+            </Menu.Item>
+          </Menu>
+          <CariToolbar
             placeholder="Cari nama wali, email, nama santri, atau NISN..."
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
           />
-        </div>
-        <Button basic color="green" icon="file excel" content="Impor Excel" onClick={() => setImpor(true)} />
-        <Button color="green" icon="add user" content="Tambah Wali" onClick={() => setTambah(true)} />
-      </div>
+        </ToolbarKiri>
+        <ToolbarKanan>
+          <TombolToolbar varian="sekunder" ikon="file excel" onClick={() => setImpor(true)}>
+            Impor Excel
+          </TombolToolbar>
+          <TombolToolbar varian="utama" ikon="add user" onClick={() => setTambah(true)}>
+            Tambah Wali
+          </TombolToolbar>
+        </ToolbarKanan>
+      </Toolbar>
 
       <div className="overflow-x-auto">
         <Table celled unstackable compact>

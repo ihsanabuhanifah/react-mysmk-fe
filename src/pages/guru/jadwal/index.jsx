@@ -6,7 +6,8 @@ import TabSwitch from "../../../components/TabSwitch";
 import { useNavigate } from "react-router-dom";
 import { belumAbsen, listJadwal } from "../../../api/guru/absensi";
 import LayoutPage from "../../../module/layoutPage";
-import { Table, Button, Form, Select, Icon } from "semantic-ui-react";
+import { Table, Button, Select, Icon } from "semantic-ui-react";
+import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
 import { useQuery, useQueryClient } from "react-query";
 import { TableLoading } from "../../../components";
 import { absensiManualCreate } from "../../../api/guru/absensi";
@@ -103,69 +104,52 @@ export default function Jadwal() {
     <LayoutPage title="jadwal">
       <div className="space-y-5">
         <section  style={{ maxWidth: "100%" }} padded>
-          <section className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-            <div className="col-span-1">
-              <Form>
-                <Form.Field
-                  control={Select}
-                  options={dayOptions}
-                  // label={{
-                  //   children: "Hari",
-                  //   htmlFor: "hari",
-                  //   name: "hari",
-                  // }}
-                  name="hari"
-                  id="hari"
-                  onChange={(event, data) => {
-                    setHari(data.value);
-                  }}
-                  value={hari}
-                  placeholder="Pilih Hari"
-                  search
-                  searchInput={{ id: "hari", name: "hari" }}
-                />
-              </Form>
-            </div>
-            <div >
-              <Button
-                content={"Buat Absensi"}
-                type="submit"
-                fluid
-                icon={() => <Icon name="add" />}
-                loading={loading}
-                size="medium"
-                color="linkedin"
-                disabled={loading}
-                onClick={creeteJadwal}
+          <Toolbar className="!mb-0">
+            <ToolbarKiri>
+              <Select
+                options={dayOptions}
+                name="hari"
+                id="hari"
+                onChange={(event, data) => {
+                  setHari(data.value);
+                }}
+                value={hari}
+                placeholder="Pilih Hari"
+                search
+                searchInput={{ id: "hari", name: "hari" }}
+                className="!min-w-[160px]"
               />
-            </div>
-            <div >
-              <Button
-                content={"Rekap Absensi"}
-                type="button"
-                fluid
-                icon={() => <Icon name="newspaper outline" />}
-                size="medium"
-                color="teal"
+            </ToolbarKiri>
+            <ToolbarKanan>
+              <TombolToolbar
+                varian="sekunder"
+                ikon="newspaper outline"
                 onClick={() => {
                   return navigate("/guru/absensi/rekap-kehadiran");
                 }}
-              />
-            </div>
-            <div >
-              <Button
-                content={"Rekap Agenda"}
-                type="button"
-                fluid
-                icon={() => <Icon name="file alternate outline" />}
-                size="medium"
-                color="teal"
+              >
+                Rekap Absensi
+              </TombolToolbar>
+              <TombolToolbar
+                varian="sekunder"
+                ikon="file alternate outline"
                 onClick={() => {
                   return navigate("/guru/absensi/rekap-agenda");
                 }}
-              />
-            </div>
-          </section>
+              >
+                Rekap Agenda
+              </TombolToolbar>
+              <TombolToolbar
+                type="submit"
+                ikon="add"
+                loading={loading}
+                disabled={loading}
+                onClick={creeteJadwal}
+              >
+                Buat Absensi
+              </TombolToolbar>
+            </ToolbarKanan>
+          </Toolbar>
           <div className="mt-5 mb-3">
             <TabSwitch
               active={tab}

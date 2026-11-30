@@ -8,7 +8,6 @@ import { updateAbsensi } from "../../../api/guru/absensi";
 import { TableLoading } from "../../../components";
 import { compareValues } from "../../../utils/sort";
 import {
-  Input,
   Table,
   Select,
   Form,
@@ -25,6 +24,7 @@ import LayoutPage from "../../../module/layoutPage";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 import useList from "../../../hook/useList";
+import { Toolbar, ToolbarKiri, KolomToolbar, TombolToolbar, kelasInputToolbar } from "../../../components/ToolbarHalaman";
 
 let personalSchema = Yup.object().shape({
   kehadiran: Yup.object().shape({
@@ -201,74 +201,59 @@ export default function Absensi() {
           }) => (
             <Form onSubmit={handleSubmit}>
               <div className="  mb-5 overflow-x-visible w-full ">
-                <section className="grid sm:grid-cols-1 lg:grid-cols-7 gap-5 ">
-                  <div className="col-span-2 ">
-                    <Form.Field
-                      control={Input}
-                      label="Tanggal"
-                      name="email"
-                      onChange={(e) => {
-                        setTanggalActive(e.target.value);
-                      }}
-                      value={tanggalActive}
-                      disabled={isSubmitting}
-                      type="date"
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Form.Field
-                      control={Select}
-                      options={getOptions(dataMapel?.data, "nama_mapel")}
-                      label={{
-                        children: "Mata Pelajaran",
-                        htmlFor: "mapel",
-                        name: "mapel",
-                      }}
-                      onChange={(event, data) => {
-                        setMapel(data.value);
-                      }}
-                      value={parseFloat(mapel)}
-                      placeholder="Mata Pelajaran"
-                      search
-                      searchInput={{ id: "mapel", name: "mapel" }}
-                    />
-                  </div>
-
-                  <div className="col-span-2">
-                    <Form.Field
-                      control={Select}
-                      options={getOptions(dataKelas?.data, "nama_kelas")}
-                      label={{
-                        children: "Kelas",
-                        htmlFor: "kelas",
-                        name: "kelas",
-                      }}
-                      onChange={(event, data) => {
-                        setKelas(data.value);
-                      }}
-                      value={parseFloat(kelas)}
-                      placeholder="Kelas"
-                      search
-                      searchInput={{ id: "kelas", name: "kelas" }}
-                    />
-                  </div>
-
-                  <div className=" col-span-1 flex items-center justify-center pt-4">
-                    <Button
-                      content={"Filter"}
-                      type="button"
-                      fluid
-                      icon={() => <Icon name="filter" />}
-                      size="medium"
-                      color="teal"
+                <Toolbar className="!mb-0">
+                  <ToolbarKiri>
+                    <KolomToolbar label="Tanggal">
+                      <input
+                        type="date"
+                        name="email"
+                        className={kelasInputToolbar}
+                        onChange={(e) => {
+                          setTanggalActive(e.target.value);
+                        }}
+                        value={tanggalActive}
+                        disabled={isSubmitting}
+                      />
+                    </KolomToolbar>
+                    <KolomToolbar label="Mata Pelajaran">
+                      <Select
+                        options={getOptions(dataMapel?.data, "nama_mapel")}
+                        onChange={(event, data) => {
+                          setMapel(data.value);
+                        }}
+                        value={parseFloat(mapel)}
+                        placeholder="Mata Pelajaran"
+                        search
+                        searchInput={{ id: "mapel", name: "mapel" }}
+                        className="!min-w-[160px]"
+                      />
+                    </KolomToolbar>
+                    <KolomToolbar label="Kelas">
+                      <Select
+                        options={getOptions(dataKelas?.data, "nama_kelas")}
+                        onChange={(event, data) => {
+                          setKelas(data.value);
+                        }}
+                        value={parseFloat(kelas)}
+                        placeholder="Kelas"
+                        search
+                        searchInput={{ id: "kelas", name: "kelas" }}
+                        className="!min-w-[160px]"
+                      />
+                    </KolomToolbar>
+                    <TombolToolbar
+                      varian="lembut"
+                      ikon="filter"
                       onClick={() => {
                         return navigate(
                           `/guru/absensi/${kelas}/${mapel}/${tanggalActive}`
                         );
                       }}
-                    />
-                  </div>
-                </section>
+                    >
+                      Filter
+                    </TombolToolbar>
+                  </ToolbarKiri>
+                </Toolbar>
               </div>
 
               <section style={{ overflow: "auto", maxWidth: "100%" }} padded>

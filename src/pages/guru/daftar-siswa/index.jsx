@@ -3,10 +3,8 @@ import React from "react";
 import {
   Table,
   Button,
-  Input,
   Sidebar,
   Menu,
-  Icon,
   Checkbox,
   Modal,
 } from "semantic-ui-react";
@@ -33,6 +31,13 @@ import useDebounce from "../../../hook/useDebounce";
 import useList from "../../../hook/useList";
 import RiwayatKelasModal from "./RiwayatKelasModal";
 import EditSiswaModal from "./EditSiswaModal";
+import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  CariToolbar,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
 
 export default function DaftarSiswa() {
   const [riwayatId, setRiwayatId] = React.useState(null);
@@ -230,74 +235,56 @@ export default function DaftarSiswa() {
           ))}
         </div>
 
-        <section className="grid grid-cols-6 gap-5">
-          <div className="col-span-6 lg:col-span-2 xl:col-span-2">
-            <Input
-              fluid
-              loading={false}
-              icon="search"
+        <Toolbar>
+          <ToolbarKiri>
+            <CariToolbar
               onChange={(e) => {
                 setKeyword(e.target.value);
               }}
-              iconPosition="left"
               placeholder="Cari nama siswa..."
             />
-          </div>
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
-            <Button
-              content={"Filter"}
-              type="button"
-              fluid
-              icon={() => <Icon name="filter" />}
-              size="medium"
-              color="teal"
+            <TombolToolbar
+              varian="lembut"
+              ikon="filter"
               onClick={() => {
                 setVisible(!visible);
               }}
-            />
-          </div>
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
-            <Button
-              content={"Download"}
-              type="button"
-              fluid
-              icon={() => <Icon name="download" />}
+            >
+              Filter
+            </TombolToolbar>
+          </ToolbarKiri>
+          <ToolbarKanan>
+            <TombolToolbar
+              varian="sekunder"
+              ikon="download"
               loading={isLoadingDownload}
-              size="medium"
-              color="linkedin"
               onClick={() => {
                 handleDownload(params);
               }}
-            />
-          </div>
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
+            >
+              Download
+            </TombolToolbar>
             {isAdmin && (
-              <Button
-                content={`Siswa Baru${jumlahSiswaBaru ? ` (${jumlahSiswaBaru})` : ""}`}
-                type="button"
-                fluid
-                icon={() => <Icon name="user plus" />}
-                size="medium"
-                color="orange"
+              <TombolToolbar
+                varian="utama"
+                ikon="user plus"
                 title="Masukkan siswa yang belum punya kelas"
                 onClick={() => navigate("pindah-kelas?asal=baru")}
-              />
+              >
+                {`Siswa Baru${jumlahSiswaBaru ? ` (${jumlahSiswaBaru})` : ""}`}
+              </TombolToolbar>
             )}
-          </div>
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
             {isAdmin && (
-              <Button
-                content={"Pindah Kelas"}
-                type="button"
-                fluid
-                icon={() => <Icon name="exchange" />}
-                size="medium"
-                color="green"
+              <TombolToolbar
+                varian="sekunder"
+                ikon="exchange"
                 onClick={() => navigate("pindah-kelas")}
-              />
+              >
+                Pindah Kelas
+              </TombolToolbar>
             )}
-          </div>
-        </section>
+          </ToolbarKanan>
+        </Toolbar>
 
         {isAdmin && selected.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-orange-200 bg-orange-50 px-4 py-3">

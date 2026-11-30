@@ -4,13 +4,17 @@ import { Formik } from "formik";
 import * as Yup from "yup";
 import LayoutPage from "../../../module/layoutPage";
 import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  CariToolbar,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
+import {
   Table,
   Dropdown,
-  Input,
   
   Menu,
-  Icon,
-  Button,
 } from "semantic-ui-react";
 import { useQuery } from "react-query";
 import useDelete from "../../../hook/useDelete";
@@ -210,32 +214,30 @@ export default function Prestasi() {
             <section>
               <div className="overflow-auto">
               <div className="">
-                  <div className="grid grid-cols-1 lg:grid-cols-7 gap-5">
-                    <div className=" grid-cols-1 lg:col-span-3">
-                      <Input
+                  <Toolbar>
+                    <ToolbarKiri>
+                      <CariToolbar
                         onChange={(e) => {
                           setNama(e.target.value);
                         }}
-                        fluid
                         value={nama}
-                        icon="search"
                         placeholder="Nama Siswa..."
                       />
-                    </div>
-                    <div className="col-span-1 lg:col-span-2">
-                      <Button
-                        type="button"
-                        color="teal"
-                        icon={()=> <Icon name='add'/>}
+                    </ToolbarKiri>
+                    <ToolbarKanan>
+                      <TombolToolbar
+                        varian="utama"
+                        ikon="add"
                         onClick={() => {
                           setIsOpen(true);
                           setMode("add");
                           return window.scrollTo(0, 0);
                         }}
-                        content="Buat Catatan Prestasi"
-                      />
-                    </div>
-                  </div>
+                      >
+                        Buat Catatan Prestasi
+                      </TombolToolbar>
+                    </ToolbarKanan>
+                  </Toolbar>
                   <Table celled selectable>
                     <Table.Header>
                       <Table.Row>

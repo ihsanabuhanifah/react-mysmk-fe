@@ -2,7 +2,7 @@ import LayoutPage from "../../../module/layoutPage";
 import useClientPagination from "../../../hook/useClientPagination";
 import PaginationTable from "../../../components/PaginationTable";
 import { useEffect, useState } from "react";
-import { Form, Tab, Table, Input, Icon, Button } from "semantic-ui-react";
+import { Tab, Table } from "semantic-ui-react";
 import { useKehadiran, useSubmitDatang } from "../../../api/guru/absensi";
 import { TableLoading } from "../../../components";
 import { checkRole, showFormattedDate } from "../../../utils";
@@ -10,6 +10,14 @@ import dayjs from "dayjs";
 import { useAuthMe } from "../../../api/auth";
 import { toast } from "react-toastify";
 import ModalIzin from "./Modal";
+import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  KolomToolbar,
+  TombolToolbar,
+  kelasInputToolbar,
+} from "../../../components/ToolbarHalaman";
 import useList from "../../../hook/useList";
 import ModalKepulangan from "./ModalKepulangan";
 import { LabelStatus } from "../../../components/Label";
@@ -128,11 +136,11 @@ export default function Kehadiran() {
           </div>
         )}
         
-        <Form>
-          <section className="grid sm:grid-cols-1 lg:grid-cols-4 gap-5">
-            <div className="col-span-1 ">
-              <Form.Field
-                control={Input}
+        <Toolbar>
+          <ToolbarKiri>
+            <KolomToolbar>
+              <input
+                className={kelasInputToolbar}
                 name="tanggal"
                 onChange={(e) => {
                   setTanggalActive(e.target.value);
@@ -140,7 +148,9 @@ export default function Kehadiran() {
                 value={tanggalActive}
                 type="date"
               />
-            </div>
+            </KolomToolbar>
+          </ToolbarKiri>
+          <ToolbarKanan>
 
             {console.log(
               "dd",
@@ -159,14 +169,10 @@ export default function Kehadiran() {
               )?.[0]?.tanggal
             ).format("YYYY-MM-DD") === dayjs().format("YYYY-MM-DD") && (
               <>
-                <div>
-                  <Button
-                    content={"Absensi Kedatangan"}
+                  <TombolToolbar
                     type="button"
-                    fluid
-                    icon={() => <Icon name="sign-in" />}
-                    size="medium"
-                    color="teal"
+                    varian="utama"
+                    ikon="sign-in"
                     loading={datang.isLoading}
                     disabled={
                       datang.isLoading ||
@@ -180,17 +186,14 @@ export default function Kehadiran() {
                     onClick={() => {
                       datang.mutate();
                     }}
-                  />
-                </div>
+                  >
+                    Absensi Kedatangan
+                  </TombolToolbar>
 
-                <div>
-                  <Button
-                    content={"Absensi Kepulangan"}
+                  <TombolToolbar
                     type="button"
-                    fluid
-                    icon={() => <Icon name="sign-out" />}
-                    size="medium"
-                    color="blue"
+                    varian="info"
+                    ikon="sign-out"
                     disabled={
                       jarak > 50 ||
                       !!data?.data?.filter(
@@ -220,27 +223,25 @@ export default function Kehadiran() {
                       }
                       return setOpenPulang(true);
                     }}
-                  />
-                </div>
+                  >
+                    Absensi Kepulangan
+                  </TombolToolbar>
                 {checkRole(roles, "Admin") && (
-                  <div>
-                    <Button
-                      content={"Izin Ketidakhadiran"}
+                    <TombolToolbar
                       type="button"
-                      fluid
-                      icon={() => <Icon name="edit outline" />}
-                      size="medium"
-                      color="red"
+                      varian="peringatan"
+                      ikon="edit outline"
                       onClick={() => {
                         setOpen(true);
                       }}
-                    />
-                  </div>
+                    >
+                      Izin Ketidakhadiran
+                    </TombolToolbar>
                 )}
               </>
             )}
-          </section>
-        </Form>
+          </ToolbarKanan>
+        </Toolbar>
         {/* <p className="font-bold text-red-500">{jarak}</p>
       {JSON.stringify(userLocation)}
       <button

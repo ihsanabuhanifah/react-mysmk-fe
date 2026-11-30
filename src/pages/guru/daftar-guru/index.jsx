@@ -1,7 +1,6 @@
 import React from "react";
 import {
   Table,
-  Input,
   Label,
   Button,
   Checkbox,
@@ -18,6 +17,7 @@ import usePage from "../../../hook/usePage";
 import useDebounce from "../../../hook/useDebounce";
 import useList from "../../../hook/useList";
 import { checkRole } from "../../../utils";
+import { Toolbar, ToolbarKiri, CariToolbar } from "../../../components/ToolbarHalaman";
 import {
   listDaftarGuru,
   ubahStatusGuru,
@@ -147,16 +147,16 @@ export default function DaftarGuru() {
         ))}
       </div>
 
-      <div className="max-w-md">
-        <Input
-          fluid
-          icon="search"
-          iconPosition="left"
-          placeholder="Cari nama, email, atau no HP..."
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-        />
-      </div>
+      <Toolbar>
+        <ToolbarKiri>
+          <CariToolbar
+            className="max-w-md"
+            placeholder="Cari nama, email, atau no HP..."
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+          />
+        </ToolbarKiri>
+      </Toolbar>
 
       {isAdmin && selected.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-orange-200 bg-orange-50 px-4 py-3">

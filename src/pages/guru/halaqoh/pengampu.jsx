@@ -4,10 +4,8 @@ import { useNavigate } from "react-router-dom";
 import LayoutPage from "../../../module/layoutPage";
 import {
   Table,
-  Button,
   Form,
   Select,
-  Icon,
   Dropdown,
   TextArea,
   Sidebar,
@@ -34,6 +32,7 @@ import {
 } from "../../../api/guru/halaqoh";
 import usePage from "../../../hook/usePage";
 import useList from "../../../hook/useList";
+import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
 
 let personalSchema = Yup.object().shape({
   keterangan: Yup.string()
@@ -170,12 +169,11 @@ export default function PengampuHalaqoh() {
           <div className="space-y-5">
             <Form onSubmit={handleSubmit}>
               <section className="" style={{ maxWidth: "100%" }} padded>
-                <section className="grid grid-cols-1 gap-5 lg:grid-cols-5 2xl:grid-cols-6">
-                  <div className="col-span-6 lg:col-span-1 2xl:col-span-1">
+                <Toolbar>
+                  <ToolbarKiri>
                     <Dropdown
                       selection
                       search
-                      fluid
                       placeholder="Semua"
                       options={waktuOptions}
                       id="waktu"
@@ -185,62 +183,52 @@ export default function PengampuHalaqoh() {
                         setWaktu(data.value);
                       }}
                       value={waktu}
+                      className="!min-w-[160px]"
                     />
-                  </div>
-                  <div className="col-span-6 lg:col-span-1 2xl:col-span-1">
-                    <Button
-                      content={"Filter"}
-                      type="button"
-                      fluid
-                      icon={() => <Icon name="filter" />}
-                      size="medium"
-                      color="teal"
+                    <TombolToolbar
+                      varian="lembut"
+                      ikon="filter"
                       onClick={() => {
                         setVisible(!visible);
                       }}
-                    />
-                  </div>
+                    >
+                      Filter
+                    </TombolToolbar>
+                  </ToolbarKiri>
 
                   {checkRole(roles, "Kesantrian") && (
-                    <div className="col-span-6 lg:col-span-1 2xl:col-span-1">
+                    <ToolbarKanan>
                       {!absen ? (
-                        <Button
-                          content={"Absen"}
-                          type="button"
-                          fluid
-                          icon={() => <Icon name="edit" />}
-                          size="medium"
-                          color="teal"
+                        <TombolToolbar
+                          ikon="edit"
                           onClick={() => {
                             setAbsen(true);
                           }}
-                        />
+                        >
+                          Absen
+                        </TombolToolbar>
                       ) : (
-                        <div className="grid grid-cols-2 gap-5">
-                          <Button
-                            content="Simpan"
-                            color="teal"
-                            basic
-                            fluid
+                        <>
+                          <TombolToolbar
                             type="submit"
                             loading={isSubmitting}
                             //   disabled={isSubmitting || !updated}
-                          />
-                          <Button
-                            content="Batal"
-                            color="red"
-                            basic
-                            fluid
-                            type="button"
+                          >
+                            Simpan
+                          </TombolToolbar>
+                          <TombolToolbar
+                            varian="bahaya"
                             onClick={() => {
                               setAbsen(false);
                             }}
-                          />
-                        </div>
+                          >
+                            Batal
+                          </TombolToolbar>
+                        </>
                       )}
-                    </div>
+                    </ToolbarKanan>
                   )}
-                </section>
+                </Toolbar>
                 <Table celled selectable>
                   <Table.Header>
                     <Table.Row>

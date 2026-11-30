@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Table, Button, Form, Select, Icon } from "semantic-ui-react";
+import { Table, Button, Select, Icon } from "semantic-ui-react";
+import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
 import LayoutPage from "../../../module/layoutPage";
 import { useQuery } from "react-query";
 import { listJadwalAll } from "../../../api/guru/absensi";
@@ -38,16 +39,10 @@ export default function ListJadwal() {
   );
   return (
     <LayoutPage title={"List Jadwal Aktif"}>
-      <section className="grid grid-cols-6 gap-5 mb-5">
-        <Form>
-          <Form.Field
-            control={Select}
+      <Toolbar>
+        <ToolbarKiri>
+          <Select
             options={dayOptions}
-            // label={{
-            //   children: "Hari",
-            //   htmlFor: "hari",
-            //   name: "hari",
-            // }}
             name="hari"
             id="hari"
             onChange={(event, data) => {
@@ -57,24 +52,22 @@ export default function ListJadwal() {
             placeholder="Pilih Hari"
             search
             searchInput={{ id: "hari", name: "hari" }}
+            className="!min-w-[160px]"
           />
-        </Form>
-        <div className=" col-start-6">
-          {checkRole(roles, "Admin") && (
-            <Button
-              content={"Buat Jadwal"}
-              type="submit"
-              fluid
-              icon={() => <Icon name="add" />}
-              size="medium"
-              color="linkedin"
+        </ToolbarKiri>
+        {checkRole(roles, "Admin") && (
+          <ToolbarKanan>
+            <TombolToolbar
+              ikon="add"
               onClick={() => {
                 return navigate("tambah");
               }}
-            />
-          )}
-        </div>
-      </section>
+            >
+              Buat Jadwal
+            </TombolToolbar>
+          </ToolbarKanan>
+        )}
+      </Toolbar>
       <section className="" style={{ maxWidth: "100%" }} padded>
         <Table>
           <Table.Header>

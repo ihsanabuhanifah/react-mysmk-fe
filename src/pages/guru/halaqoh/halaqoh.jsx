@@ -284,78 +284,57 @@ export default function AbsensiHalaqoh() {
           Belum Di Simpen ke Database
         </p>
       ) : null}
-      <div className="space-x-5">
-        <section className="grid grid-cols-1 gap-5 lg:grid-cols-5 2xl:grid-cols-6">
-          <div className="col-span-1 lg:col-span-2">
-            <Form.Field
-              control={Input}
-              label="Tanggal"
-              name="email"
-              fluid
-              onChange={(e) => {
-                setTanggalActive(e.target.value);
-              }}
-              value={tanggalActive}
+      {/* Toolbar: filter tanggal & waktu (kiri), aksi (kanan) — tombol selebar isinya */}
+      <section className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="block">
+            <span className="mb-1 block text-sm font-semibold text-gray-700">Tanggal</span>
+            <input
               type="date"
+              value={tanggalActive}
+              onChange={(e) => setTanggalActive(e.target.value)}
+              className="h-10 rounded-xl border border-gray-200 px-3 text-sm text-gray-800 outline-none focus:border-[#18a558]"
             />
-          </div>
-          <div className="col-span-1 block items-center justify-center pt-0 lg:flex lg:pt-4">
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm font-semibold text-gray-700">Waktu</span>
             <Dropdown
               selection
-              search
-              fluid
               placeholder="Semua"
               options={waktuOptions}
               id="waktu"
               name="waktu"
-              onChange={(e, data) => {
-                setWaktu(data.value);
-              }}
+              onChange={(e, data) => setWaktu(data.value)}
               value={waktu}
+              className="!min-w-[140px] !rounded-xl"
             />
-          </div>
-
-          <div className="col-span-1 block items-center justify-center pt-0 lg:flex lg:pt-4">
-            <Button
-              content={"Filter"}
-              type="button"
-              fluid
-              icon={() => <Icon name="filter" />}
-              size="medium"
-              color="teal"
-              onClick={() => {
-                return navigate(`/guru/halaqoh/absensi/${tanggalActive}`);
-              }}
-            />
-          </div>
-          <div className="col-span-1 block items-center justify-center pt-0 lg:flex lg:pt-4">
-            <Button
-              content={"Buat Absensi"}
-              type="submit"
-              fluid
-              icon={() => <Icon name="add" />}
-              loading={loading}
-              size="medium"
-              color="linkedin"
-              disabled={loading}
-              onClick={creeteJadwal}
-            />
-          </div>
-          <div className="col-span-1 block items-center justify-center pt-0 lg:flex lg:pt-4">
-            <Button
-              content={"Rekap Halaqoh"}
-              type="button"
-              fluid
-              icon={() => <Icon name="newspaper outline" />}
-              size="medium"
-              color="teal"
-              onClick={() => {
-                return navigate("/guru/halaqoh/absensi/rekap");
-              }}
-            />
-          </div>
-        </section>
-      </div>
+          </label>
+          <button
+            type="button"
+            onClick={() => navigate(`/guru/halaqoh/absensi/${tanggalActive}`)}
+            className="flex h-10 items-center gap-1.5 rounded-xl border border-[#a3dbb9] bg-[#e8f6ee] px-4 text-sm font-semibold text-[#128043] hover:bg-[#d1eedd]"
+          >
+            <Icon name="filter" className="!m-0" /> Tampilkan
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => navigate("/guru/halaqoh/absensi/rekap")}
+            className="flex h-10 items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+          >
+            <Icon name="newspaper outline" className="!m-0" /> Rekap Halaqoh
+          </button>
+          <button
+            type="button"
+            onClick={creeteJadwal}
+            disabled={loading}
+            className="flex h-10 items-center gap-1.5 rounded-xl bg-[#18a558] px-4 text-sm font-semibold text-white hover:bg-[#128043] disabled:opacity-60"
+          >
+            <Icon name={loading ? "spinner" : "add"} loading={loading} className="!m-0" /> Buat Absensi
+          </button>
+        </div>
+      </section>
       <div className="mt-5">
         <TabSwitch
           active={tab}
@@ -745,7 +724,7 @@ export default function AbsensiHalaqoh() {
                 </Table>
               </div>
               <div className="mb-10 mt-5 w-full">
-                {values?.absensi_kehadiran.length > 0 && (
+                {values?.absensi_kehadiran?.length > 0 && (
                   <Button
                     content={isSubmitting ? "Menyimpan" : "Simpan"}
                     type="submit"

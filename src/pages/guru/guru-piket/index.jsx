@@ -1,7 +1,12 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import LayoutPage from "../../../module/layoutPage";
-import { Table, Button, Form, Select, Icon } from "semantic-ui-react";
+import { Table, Button, Select, Icon } from "semantic-ui-react";
+import {
+  Toolbar,
+  ToolbarKiri,
+  KolomToolbar,
+} from "../../../components/ToolbarHalaman";
 import { useQuery } from "react-query";
 import { TableLoading } from "../../../components";
 
@@ -80,28 +85,25 @@ let {page, pageSize, setPage, setPageSize} = usePage()
   return (
     <LayoutPage title="Jadwal Guru Piket">
      <div className="space-y-5">
-     <div>
-        <Form>
-          <Form.Field
-            control={Select}
-            options={dayOptions}
-            label={{
-              children: "Hari",
-              htmlFor: "hari",
-              name: "hari",
-            }}
-            me="hari"
-            id="hari"
-            onChange={(event, data) => {
-              setHari(data.value);
-            }}
-            value={hari}
-            placeholder="Pilih Hari"
-            search
-            searchInput={{ id: "hari", name: "hari" }}
-          />
-        </Form>
-      </div>
+      <Toolbar className="!mb-0">
+        <ToolbarKiri>
+          <KolomToolbar label="Hari">
+            <Select
+              options={dayOptions}
+              me="hari"
+              id="hari"
+              onChange={(event, data) => {
+                setHari(data.value);
+              }}
+              value={hari}
+              placeholder="Pilih Hari"
+              search
+              searchInput={{ id: "hari", name: "hari" }}
+              className="!min-w-[160px]"
+            />
+          </KolomToolbar>
+        </ToolbarKiri>
+      </Toolbar>
       <section style={{ overflow: "auto", maxWidth: "100%" }} padded>
         <Table celled selectable>
           <Table.Header>

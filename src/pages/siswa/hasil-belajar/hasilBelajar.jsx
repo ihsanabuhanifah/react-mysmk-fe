@@ -2,7 +2,8 @@ import React from 'react'
 import useClientPagination from "../../../hook/useClientPagination";
 import PaginationTable from "../../../components/PaginationTable";
 import LayoutSiswa from '../../../module/layoutSiswa'
-import { Button, Icon, Input, Menu, Sidebar, Table } from 'semantic-ui-react'
+import { Toolbar, ToolbarKiri, CariToolbar, TombolToolbar } from '../../../components/Toolbar'
+import { Button, Menu, Sidebar, Table } from 'semantic-ui-react'
 import { TableLoading } from '../../../components'
 import { useGetHasilBelajar } from '../../../api/siswa/hasil_belajar'
 import { useNavigate } from 'react-router-dom'
@@ -39,12 +40,9 @@ export default function HasilBelajar() {
 				/>
 			</Sidebar>
 			<div className="h-full pl-2 pr-5 w-full">
-				<section className="grid grid-cols-4 gap-4">
-					<div className="col-span-4 md:col-span-3">
-						<Input
-							fluid
-							loading={false}
-							icon="search"
+				<Toolbar>
+					<ToolbarKiri>
+						<CariToolbar
 							onChange={(e) => {
 								setParams((prev) => {
 									return {
@@ -53,24 +51,19 @@ export default function HasilBelajar() {
 									}
 								})
 							}}
-							iconPosition="left"
 							placeholder="Search..."
 						/>
-					</div>
-					<div className="col-span-4 md:col-span-1">
-						<Button
-							content={'Filter'}
-							type="button"
-							fluid
-							icon={() => <Icon name="filter" />}
-							size="medium"
-							color="teal"
+						<TombolToolbar
+							varian="lembut"
+							ikon="filter"
 							onClick={() => {
 								setVisible(!visible);
 							}}
-						/>
-					</div>
-				</section>
+						>
+							Filter
+						</TombolToolbar>
+					</ToolbarKiri>
+				</Toolbar>
 				<Table called basic>
 					<Table.Header>
 						<Table.HeaderCell>No</Table.HeaderCell>

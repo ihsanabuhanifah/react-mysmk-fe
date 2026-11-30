@@ -2,7 +2,8 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import LayoutPage from "../../../module/layoutPage";
 
-import { Table, Button, Icon } from "semantic-ui-react";
+import { Table } from "semantic-ui-react";
+import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
 import { handleViewNull, checkRole } from "../../../utils";
 import { listHalaqohGroup } from "../../../api/guru/halaqoh";
 // import AddSiswa from "./tambahSiswa";
@@ -46,33 +47,33 @@ export default function HalaqohSiswa() {
       {/* <ModalFilter open={open} setOpen={setOpen}>
         <AddSiswa />
       </ModalFilter> */}
-      <section className="grid grid-cols-6 gap-5 mb-5">
-        {/* <Input
-          onChange={(e) => {
-            setKeyword(e.target.value);
-          }}
-          fluid
-          value={keyword}
-          icon="search"
-          placeholder="Nama Guru..."
-        /> */}
-        <div className=" col-span-3 lg:col-span-1">
-          {checkRole(roles, "Admin") && (
-            <Button
-              content={"Buat Jadwal"}
+      {/* <Input
+        onChange={(e) => {
+          setKeyword(e.target.value);
+        }}
+        fluid
+        value={keyword}
+        icon="search"
+        placeholder="Nama Guru..."
+      /> */}
+      {checkRole(roles, "Admin") && (
+        <Toolbar>
+          <ToolbarKiri />
+          <ToolbarKanan>
+            <TombolToolbar
+              varian="utama"
+              ikon="add"
               type="submit"
-              fluid
-              icon={() => <Icon name="add" />}
-              size="medium"
-              color="linkedin"
               onClick={() => {
                 // return setOpen(true);
                 return navigate("tambah");
               }}
-            />
-          )}
-        </div>
-      </section>
+            >
+              Buat Jadwal
+            </TombolToolbar>
+          </ToolbarKanan>
+        </Toolbar>
+      )}
       <section className="w-full">
         <Table celled selectable>
           <Table.Header>

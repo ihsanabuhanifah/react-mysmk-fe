@@ -1,4 +1,5 @@
-import { Button, Icon, Menu, Sidebar, Table } from "semantic-ui-react";
+import { Button, Menu, Sidebar, Table } from "semantic-ui-react";
+import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
 import LayoutPage from "../../../module/layoutPage";
 import { useNavigate, useParams } from "react-router-dom";
 import usePage from "../../../hook/usePage";
@@ -105,21 +106,18 @@ export default function TugasLaporanPkl() {
 
                 <FilterLaporanPkl filter={filter} setFilter={setFilter} setVisible={setVisible} ></FilterLaporanPkl>
             </Sidebar>
-            <section className="grid grid-cols-6 gap-5 mt-5 px-4">
-                <div className="col-span-6 lg:col-span-1 xl:col-span-1 mb-5">
-                    <Button
-                        type="button"
-                        color="teal"
-                        icon={<Icon name="add" />}
+            <Toolbar className="mx-4 mt-5">
+                <ToolbarKiri />
+                <ToolbarKanan>
+                    <TombolToolbar
+                        varian="utama"
+                        ikon="add"
                         onClick={() => navigate("tambah", { replace: true })}
-                        content="Tambah"
-                        size='medium'
-                        fluid
-                    />
-
-                </div>
-                
-            </section>
+                    >
+                        Tambah
+                    </TombolToolbar>
+                </ToolbarKanan>
+            </Toolbar>
             <section className="px-4">
                 <Table celled selectable >
                     <Table.Header>

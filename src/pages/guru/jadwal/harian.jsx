@@ -1,7 +1,8 @@
-import { Tab, Table, Label, Form, Button, Icon } from "semantic-ui-react";
+import { Tab, Table, Label } from "semantic-ui-react";
 import { useAbsensiHarian } from "../../../api/guru/absensi";
 import LayoutPage from "../../../module/layoutPage";
-import { Input, TableLoading } from "../../../components";
+import { TableLoading } from "../../../components";
+import { Toolbar, ToolbarKiri, KolomToolbar, TombolToolbar, kelasInputToolbar } from "../../../components/ToolbarHalaman";
 import { izinOptions } from "../../../utils/options";
 import { enIE } from "date-fns/locale";
 import clsx from "clsx";
@@ -13,14 +14,13 @@ export default function Harian() {
   console.log("data", data);
   return (
     <LayoutPage title={"Rekap Harian"}>
-      <div className="grid grid-cols-5 gap-5">
-        <div className="col-span-2">
-          {" "}
-          <Form>
-            <Form.Field
-              control={Input}
-              label="Tanggal"
+      <Toolbar>
+        <ToolbarKiri>
+          <KolomToolbar label="Tanggal">
+            <input
+              type="date"
               name="email"
+              className={kelasInputToolbar}
               onChange={(e) => {
                 setParams((v) => {
                   return {
@@ -30,24 +30,19 @@ export default function Harian() {
                 });
               }}
               value={params.tanggal}
-              type="date"
             />
-          </Form>
-        </div>
-        <div className="flex items-end">
-          <Button
-            content={"Refresh Data"}
-            type="button"
-            fluid
-            icon={() => <Icon name="refresh" />}
-            size="medium"
-            color="blue"
+          </KolomToolbar>
+          <TombolToolbar
+            varian="lembut"
+            ikon="refresh"
             onClick={() => {
               return refetch();
             }}
-          />
-        </div>
-      </div>
+          >
+            Refresh Data
+          </TombolToolbar>
+        </ToolbarKiri>
+      </Toolbar>
       <Table>
         <Table.Header>
           <Table.Row>

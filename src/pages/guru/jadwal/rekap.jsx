@@ -1,5 +1,6 @@
 import React from "react";
-import { Table, Button, Input, Sidebar, Menu, Icon } from "semantic-ui-react";
+import { Table, Sidebar, Menu } from "semantic-ui-react";
+import { Toolbar, ToolbarKiri, ToolbarKanan, CariToolbar, TombolToolbar } from "../../../components/ToolbarHalaman";
 import { rekapAbsensi } from "../../../api/guru/absensi";
 import { useQuery } from "react-query";
 
@@ -84,44 +85,32 @@ export default function RekapAbsensi() {
         />
       </Sidebar>
       <section onKeyPress={handleEvent}  className="mt-5 pb-10 ">
-        <section className="grid grid-cols-6 gap-5 ">
-          <div className="col-span-6 lg:col-span-3 xl:col-span-3">
-            <Input
-              fluid
-              loading={false}
-              icon="search"
-              iconPosition="left"
-              placeholder="Search..."
-            />
-          </div>
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
-            <Button
-              content={"Filter"}
-              type="button"
-              fluid
-              icon={() => <Icon name="filter" />}
-              size="medium"
-              color="teal"
+        <Toolbar>
+          <ToolbarKiri>
+            <CariToolbar placeholder="Search..." />
+            <TombolToolbar
+              varian="lembut"
+              ikon="filter"
               onClick={() => {
                 setVisible(!visible);
               }}
-            />
-          </div>
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
-            <Button
-              content={"Download"}
-              type="button"
-              fluid
-              icon={() => <Icon name="download" />}
+            >
+              Filter
+            </TombolToolbar>
+          </ToolbarKiri>
+          <ToolbarKanan>
+            <TombolToolbar
+              varian="sekunder"
+              ikon="download"
               loading={isLoadingDownload}
-              size="medium"
-              color="linkedin"
               onClick={() => {
                 handleDownload(params);
               }}
-            />
-          </div>
-        </section>
+            >
+              Download
+            </TombolToolbar>
+          </ToolbarKanan>
+        </Toolbar>
         <Table celled selectable>
           <Table.Header>
             <Table.Row>

@@ -9,6 +9,12 @@ import {
 } from "../../../api/guru/ujian";
 import { TableLoading } from "../../../components";
 import LayoutPage from "../../../module/layoutPage";
+import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
 import { useParams } from "react-router-dom";
 import { LabelKeterangan, LabelStatus } from "../../../components/Label";
 
@@ -143,76 +149,66 @@ function PenilaianPage() {
           namaSiswa={namaSiswa}
         />
       )}
-      <section
-        style={{
-          zoom: "80%",
-        }}
-        className="mb-5 grid grid-cols-6 gap-5"
-      >
-        <Button
-          content={"Remidial"}
-          type="button"
-          fluid
-          loading={mutate.isLoading}
-          disabled={mutate.isLoading || payload.length === 0}
-          icon={() => <Icon name="filter" />}
-          size="medium"
-          color="teal"
-          onClick={() => {
-            mutate.mutate(payload, {
-              onSuccess: () => {
-                setPayload([]);
-              },
-            });
-          }}
-        />
+      <Toolbar>
+        <ToolbarKiri>
+          <TombolToolbar
+            varian="lembut"
+            ikon="refresh"
+            loading={isFetching}
+            disabled={isFetching}
+            onClick={() => {
+              return refetch();
+            }}
+          >
+            Refresh
+          </TombolToolbar>
+        </ToolbarKiri>
+        <ToolbarKanan>
+          <TombolToolbar
+            varian="peringatan"
+            ikon="filter"
+            loading={mutate.isLoading}
+            disabled={mutate.isLoading || payload.length === 0}
+            onClick={() => {
+              mutate.mutate(payload, {
+                onSuccess: () => {
+                  setPayload([]);
+                },
+              });
+            }}
+          >
+            Remidial
+          </TombolToolbar>
 
-        <Button
-          content={"Izinkan Ujian Kembali"}
-          type="button"
-          fluid
-          loading={refresh.isLoading}
-          disabled={refresh.isLoading || payload.length === 0}
-          icon={() => <Icon name="filter" />}
-          size="medium"
-          color="teal"
-          onClick={() => {
-            refresh.mutate(payload, {
-              onSuccess: () => {
-                setPayload([]);
-              },
-            });
-          }}
-        />
+          <TombolToolbar
+            varian="peringatan"
+            ikon="filter"
+            loading={refresh.isLoading}
+            disabled={refresh.isLoading || payload.length === 0}
+            onClick={() => {
+              refresh.mutate(payload, {
+                onSuccess: () => {
+                  setPayload([]);
+                },
+              });
+            }}
+          >
+            Izinkan Ujian Kembali
+          </TombolToolbar>
 
-        {values?.data?.[0]?.teacher_id === roles?.teacher_id && (
-          <Button
-            content={payload.length ? `Ambil Nilai Ujian (${payload.length})` : "Ambil Nilai Ujian"}
-            type="button"
-            fluid
-            disabled={isFetching || !values?.data?.length}
-            icon={() => <Icon name="download" />}
-            size="medium"
-            color="violet"
-            title="Isi Nilai Akhir yang masih kosong dari skor ujian (remedial maks. KKM). Belum tersimpan sampai klik Perbaharui Nilai."
-            onClick={ambilNilaiAkhir}
-          />
-        )}
-
-        <Button
-          content={"Refresh"}
-          type="button"
-          fluid
-          loading={isFetching}
-          disabled={isFetching}
-          icon={() => <Icon name="refresh" />}
-          size="medium"
-          color="blue"
-          onClick={() => {
-            return refetch();
-          }}
-        />
-      </section>
+          {values?.data?.[0]?.teacher_id === roles?.teacher_id && (
+            <TombolToolbar
+              varian="info"
+              ikon="download"
+              disabled={isFetching || !values?.data?.length}
+              title="Isi Nilai Akhir yang masih kosong dari skor ujian (remedial maks. KKM). Belum tersimpan sampai klik Perbaharui Nilai."
+              onClick={ambilNilaiAkhir}
+            >
+              {payload.length ? `Ambil Nilai Ujian (${payload.length})` : "Ambil Nilai Ujian"}
+            </TombolToolbar>
+          )}
+        </ToolbarKanan>
+      </Toolbar>
       <section
         style={{
           zoom: "80%",

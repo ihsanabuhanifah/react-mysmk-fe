@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import LayoutPage from "../../../module/layoutPage";
 import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
+import {
   DeleteButton,
   EditButton,
   ModalAlert,
@@ -9,7 +15,7 @@ import {
 } from "../../../components";
 import useDelete from "../../../hook/useDelete";
 import { useQuery, useQueryClient } from "react-query";
-import { Button, Icon, Input, Menu, Sidebar, Table } from "semantic-ui-react";
+import { Menu, Sidebar, Table } from "semantic-ui-react";
 import { useNavigate } from "react-router-dom";
 import usePage from "../../../hook/usePage";
 import {
@@ -162,7 +168,8 @@ export default function FiturPkl() {
       </Sidebar>
 
       <div className="mt-5 space-y-5 px-4" onKeyPress={handleEvent}>
-        <section className="grid grid-cols-6 gap-5">
+        <Toolbar>
+          <ToolbarKiri>
           {/* <div className="col-span-5   lg:col-span-3 xl:col-span-3">
                         <Input
                             fluid
@@ -175,17 +182,16 @@ export default function FiturPkl() {
                             placeholder="Search..."
                         />
                     </div> */}
-          <div className="col-span-6 lg:col-span-1 xl:col-span-1">
-            <Button
-              type="button"
-              color="teal"
-              icon={<Icon name="add" />}
+          </ToolbarKiri>
+          <ToolbarKanan>
+            <TombolToolbar
+              varian="utama"
+              ikon="add"
               onClick={() => navigate("tambah", { replace: true })}
-              content="Tambah"
-              size="medium"
-              fluid
-            />
-          </div>
+            >
+              Tambah
+            </TombolToolbar>
+          </ToolbarKanan>
 
           {/* <div className="col-span-6 lg:col-span-1 xl:col-span-1 transform transition-all duration-300">
                         <UploadExcel />
@@ -203,7 +209,7 @@ export default function FiturPkl() {
                             }}
                         />
                     </div> */}
-        </section>
+        </Toolbar>
         <section>
           <Table celled selectable>
             <Table.Header>

@@ -4,12 +4,17 @@ import LayoutPage from "../../../module/layoutPage";
 import {
   Table,
   Dropdown,
-  Button,
-  Input,
   Form,
   TextArea,
 } from "semantic-ui-react";
 import { useQuery, useQueryClient } from "react-query";
+import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  CariToolbar,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
 import {
   listKunjungan,
   responseKunjungan,
@@ -102,62 +107,54 @@ export default function Kunjungan() {
           <Form onSubmit={handleSubmit}>
             <section className="mt-5">
               <div className="overflow-auto h-full">
-                <div className="grid grid-cols-8 gap-5">
-                  <div className=" col-span-8 lg:col-span-4">
-                    <Input
+                <Toolbar>
+                  <ToolbarKiri>
+                    <CariToolbar
                       onChange={(e) => {
                         setNama(e.target.value);
                       }}
                       value={nama}
-                      fluid
-                      icon="search"
                       placeholder="Nama Siswa..."
                     />
-                  </div>
+                  </ToolbarKiri>
 
-                  {approve ? (
-                    <>
-                      <div className="col-span-4 lg:col-span-1">
-                        <Button
+                  <ToolbarKanan>
+                    {approve ? (
+                      <>
+                        <TombolToolbar
                           type="button"
-                          color="red"
-                          basic
-                          fluid
+                          varian="bahaya"
                           onClick={() => {
                             setApprove(false);
                             setLaporan(false);
                             setUpdated(false);
                             return setValues(data?.data?.rows);
                           }}
-                          content="Batal"
-                        />
-                      </div>
-                      <div className="col-span-4 lg:col-span-1">
-                        <Button
-                          content="Simpan"
-                          color="teal"
-                          basic
-                          fluid
+                        >
+                          Batal
+                        </TombolToolbar>
+                        <TombolToolbar
+                          varian="utama"
                           type="submit"
                           loading={isSubmitting}
                           disabled={isSubmitting || !updated}
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <div className="col-span-8 lg:col-span-2">
-                      <Button
+                        >
+                          Simpan
+                        </TombolToolbar>
+                      </>
+                    ) : (
+                      <TombolToolbar
                         type="button"
-                        color="teal"
-                        fluid
+                        varian="utama"
                         onClick={() => {
                           setApprove(true);
                         }}
-                        content="Respon Pengajuan"
-                      />
-                    </div>
-                  )}
-                </div>
+                      >
+                        Respon Pengajuan
+                      </TombolToolbar>
+                    )}
+                  </ToolbarKanan>
+                </Toolbar>
 
                 <section
                 className="mt-5"

@@ -4,12 +4,18 @@ import LayoutPage from "../../../module/layoutPage";
 import {
   Table,
   Dropdown,
-  Button,
   Input,
   Form,
   TextArea,
 } from "semantic-ui-react";
 import { useQuery, useQueryClient } from "react-query";
+import {
+  Toolbar,
+  ToolbarKiri,
+  ToolbarKanan,
+  CariToolbar,
+  TombolToolbar,
+} from "../../../components/ToolbarHalaman";
 import {
   listPulang,
   responsePulang,
@@ -111,79 +117,68 @@ export default function Pulang() {
           <Form onSubmit={handleSubmit}>
             <section >
               <div className=" h-full">
-                <div className=" grid grid-cols-8 gap-5">
-                  <div className="col-span-8 lg:col-span-4">
-                    <Input
+                <Toolbar>
+                  <ToolbarKiri>
+                    <CariToolbar
                       onChange={(e) => {
                         setNama(e.target.value);
                       }}
-                      fluid
                       value={nama}
-                      icon="search"
                       placeholder="Nama Siswa..."
                     />
-                  </div>
+                  </ToolbarKiri>
                   {/* <ModalFilter header={'Filter'} open={open} setOpen={setOpen}>
             <FilterPerizinanPulang/>
         </ModalFilter> */}
-                  {approve || laporan ? (
-                    <>
-                      <div className="col-span-4 lg:col-span-1">
-                        <Button
+                  <ToolbarKanan>
+                    {approve || laporan ? (
+                      <>
+                        <TombolToolbar
                           type="button"
-                          basic
-                          fluid
-                          color="red"
+                          varian="bahaya"
                           onClick={() => {
                             setApprove(false);
                             setLaporan(false);
                             setUpdated(false);
                             return setValues(data?.data?.rows);
                           }}
-                          content="Batal"
-                        />
-                      </div>
-
-                      <div className="col-span-4 lg:col-span-1">
-                        <Button
-                          content="Simpan"
-                          color="teal"
-                          basic
-                          fluid
+                        >
+                          Batal
+                        </TombolToolbar>
+                        <TombolToolbar
+                          varian="utama"
                           type="submit"
                           loading={isSubmitting}
                           disabled={isSubmitting || !updated}
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <div className="col-span-8 lg:col-span-2">
-                      <Button
+                        >
+                          Simpan
+                        </TombolToolbar>
+                      </>
+                    ) : (
+                      <TombolToolbar
                         type="button"
-                        color="teal"
-                        fluid
+                        varian="utama"
                         onClick={() => {
                           setApprove(true);
                         }}
-                        content="Respon Pengajuan"
-                      />
-                    </div>
-                  )}
+                      >
+                        Respon Pengajuan
+                      </TombolToolbar>
+                    )}
 
-                  {!approve && !laporan && (
-                    <div className="col-span-8 lg:col-span-2">
-                      <Button
+                    {!approve && !laporan && (
+                      <TombolToolbar
                         type="button"
-                        color="linkedin"
-                        fluid
+                        varian="sekunder"
                         onClick={() => {
                           setLaporan(!laporan);
                         }}
-                        content="Laporan Kedatangan"
-                      />
-                    </div>
-                  )}
-                </div>
+                      >
+                        Laporan Kedatangan
+                      </TombolToolbar>
+                    )}
+                  </ToolbarKanan>
+                </Toolbar>
 
                 <section className="mt-5" style={{
                   zoom: '80%'

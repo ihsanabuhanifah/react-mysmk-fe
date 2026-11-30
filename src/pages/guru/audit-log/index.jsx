@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Input, Label, Button, Modal, Message, Dropdown } from "semantic-ui-react";
+import { Table, Label, Button, Modal, Message, Dropdown } from "semantic-ui-react";
 import { useQuery } from "react-query";
 import dayjs from "dayjs";
 import LayoutPage from "../../../module/layoutPage";
@@ -10,6 +10,14 @@ import useDebounce from "../../../hook/useDebounce";
 import useList from "../../../hook/useList";
 import { checkRole } from "../../../utils";
 import { listAuditLog } from "../../../api/guru/auditLog";
+import {
+  Toolbar,
+  ToolbarKiri,
+  KolomToolbar,
+  CariToolbar,
+  TombolToolbar,
+  kelasInputToolbar,
+} from "../../../components/ToolbarHalaman";
 
 const AKSI = {
   CREATE: { label: "Tambah", color: "green" },
@@ -97,47 +105,48 @@ function AuditLogTable() {
     <LayoutPage title="Audit Log">
       <DetailModal row={detail} onClose={() => setDetail(null)} />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
-        <div className="xl:col-span-2">
-          <Input
-            fluid
-            icon="search"
-            iconPosition="left"
+      <Toolbar>
+        <ToolbarKiri>
+          <CariToolbar
             placeholder="Cari nama atau email user..."
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
           />
-        </div>
-        <Dropdown
-          selection
-          fluid
-          options={aksiOptions}
-          value={action}
-          onChange={(e, { value }) => setAction(value)}
-          placeholder="Aksi"
-        />
-        <Input
-          fluid
-          type="date"
-          label="Dari"
-          value={dari}
-          max={sampai || undefined}
-          onChange={(e) => setDari(e.target.value)}
-        />
-        <Input
-          fluid
-          type="date"
-          label="Sampai"
-          value={sampai}
-          min={dari || undefined}
-          onChange={(e) => setSampai(e.target.value)}
-        />
-      </div>
-      {adaFilter && (
-        <div className="mb-3">
-          <Button size="mini" basic icon="close" content="Reset filter" onClick={resetFilter} />
-        </div>
-      )}
+          <KolomToolbar>
+            <Dropdown
+              selection
+              options={aksiOptions}
+              value={action}
+              onChange={(e, { value }) => setAction(value)}
+              placeholder="Aksi"
+              className="!min-w-[160px]"
+            />
+          </KolomToolbar>
+          <KolomToolbar label="Dari">
+            <input
+              type="date"
+              className={kelasInputToolbar}
+              value={dari}
+              max={sampai || undefined}
+              onChange={(e) => setDari(e.target.value)}
+            />
+          </KolomToolbar>
+          <KolomToolbar label="Sampai">
+            <input
+              type="date"
+              className={kelasInputToolbar}
+              value={sampai}
+              min={dari || undefined}
+              onChange={(e) => setSampai(e.target.value)}
+            />
+          </KolomToolbar>
+          {adaFilter && (
+            <TombolToolbar varian="sekunder" ikon="close" onClick={resetFilter}>
+              Reset filter
+            </TombolToolbar>
+          )}
+        </ToolbarKiri>
+      </Toolbar>
 
       <div className="overflow-x-auto">
         <Table celled selectable unstackable compact>
