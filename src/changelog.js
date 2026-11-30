@@ -10,6 +10,21 @@
 
 const changelog = [
   {
+    versi: "1.1.0",
+    tanggal: "2026-11-30",
+    judul: "Menu Kepala Sekolah, nilai akhir otomatis, dan edit rumus",
+    perubahan: [
+      { jenis: "baru", teks: "Menu Kepala Sekolah: ringkasan asesmen, kesiapan ujian per kelas, pelaksanaan ujian, hasil asesmen, nilai siswa (peringkat tertinggi & perlu perhatian), dan kinerja guru." },
+      { jenis: "baru", teks: "Penilaian: tombol \"Ambil Nilai Ujian\" untuk mengisi Nilai Akhir yang masih kosong dari skor ujian (nilai remedial maksimal KKM). Nilai baru tersimpan setelah klik \"Perbaharui Nilai\"." },
+      { jenis: "baru", teks: "Bank soal: rumus (LaTeX) yang sudah dibuat bisa diklik untuk diedit, lengkap dengan pratinjau. Tombol rumus (fx) membuka jendela yang sama." },
+      { jenis: "perbaikan", teks: "Form edit & salin ujian: pengaturan ujian bertingkat sekarang bisa diubah, dan salinan ujian tidak lagi membawa urutan yang sama dengan aslinya." },
+      { jenis: "perbaikan", teks: "Penilaian: Nilai Akhir 0 yang disimpan guru tampil 0 (tidak lagi terlihat kosong), dan nilai desimal seperti 87,5 bisa diketik." },
+      { jenis: "perbaikan", teks: "Dashboard guru: jumlah \"ujian berjalan\" tidak lagi meleset 7 jam." },
+      { jenis: "peningkatan", teks: "Unggah dan hapus file (gambar soal, lampiran jawaban, foto profil) kini wajib login dan lebih aman." },
+      { jenis: "peningkatan", teks: "Menu Absensi Guru disembunyikan karena absensi guru sudah memakai mesin fingerprint." },
+    ],
+  },
+  {
     versi: "1.0.1",
     tanggal: "2026-11-30",
     judul: "Awal riwayat versi",
