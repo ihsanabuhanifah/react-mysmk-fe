@@ -136,11 +136,18 @@ export function parseSoal(text, tipe = "PG") {
   return { pertanyaan, pilihan, jawaban: huruf[0] || "" };
 }
 
-// OCR dikerjakan di SERVER (POST /soal/ocr). Sempat dipindah ke browser (tesseract.js),
-// tetapi di laptop guru proses itu bisa membuat halaman "Page Unresponsive".
-// Server hanya mengembalikan teks mentah; pemilahan per tipe soal tetap di parseSoal() di atas.
-export async function ocrGambar(file, onProgress) {
-  const lapor = (status, progress) => onProgress && onProgress({ status, progress });
+// ===== OCR =====
+// Mode diatur lewat .env: REACT_APP_OCR_MODE=browser (bawaan) | server
+//  - browser: tesseract.js di browser guru (worker + WASM + data bahasa dari CDN, di-cache browser).
+//             Jika gagal (CDN diblokir, WASM tidak didukung, dll.) otomatis pakai server.
+//  - server : POST /soal/ocr (backend).
+// Catatan: "Page Unresponsive" dulu BUKAN karena OCR, melainkan loop render editor Quill saat
+// hasil OCR diisikan (sudah diperbaiki di components/Editor.js: hanya perubahan dari user diteruskan).
+const MODE_OCR = (process.env.REACT_APP_OCR_MODE || "browser").toLowerCase();
+const MAKS_SISI = 1800; // px; gambar besar dikecilkan agar OCR cepat & hemat memori
+const LEPAS_WORKER_MS = 3 * 60 * 1000; // worker dilepas setelah 3 menit tidak dipakai
+
+async function ocrServer(file, lapor) {
   syncToken();
   const form = new FormData();
   form.append("file", file);
@@ -151,4 +158,87 @@ export async function ocrGambar(file, onProgress) {
   });
   lapor("recognizing text", 1);
   return res.data?.text || "";
+}
+
+// Kecilkan & jadikan abu-abu (grayscale) -> OCR lebih cepat, teks biasanya lebih terbaca
+async function siapkanGambar(file) {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const skala = Math.min(1, MAKS_SISI / Math.max(bitmap.width, bitmap.height));
+    const w = Math.round(bitmap.width * skala), h = Math.round(bitmap.height * skala);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.filter = "grayscale(1)";
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    bitmap.close && bitmap.close();
+    return await new Promise((ok) => canvas.toBlob((b) => ok(b || file), "image/png"));
+  } catch (e) {
+    return file; // browser lama: pakai gambar asli
+  }
+}
+
+let workerPromise = null;
+let laporAktif = null;
+let timerLepas = null;
+let persenTerakhir = -1;
+
+function jadwalkanLepas() {
+  clearTimeout(timerLepas);
+  timerLepas = setTimeout(async () => {
+    const p = workerPromise;
+    workerPromise = null;
+    try {
+      (await p)?.terminate();
+    } catch (e) {
+      /* abaikan */
+    }
+  }, LEPAS_WORKER_MS);
+}
+
+async function ocrBrowser(file, lapor) {
+  laporAktif = lapor;
+  persenTerakhir = -1;
+  clearTimeout(timerLepas);
+  if (!workerPromise) {
+    workerPromise = import("tesseract.js")
+      .then(({ createWorker }) =>
+        createWorker("eng", 1, {
+          // progres dibatasi: hanya diteruskan saat persentase bulat berubah
+          logger: (m) => {
+            if (!laporAktif) return;
+            const persen = Math.round((m.progress || 0) * 100);
+            if (m.status === "recognizing text" && persen === persenTerakhir) return;
+            persenTerakhir = persen;
+            laporAktif(m.status, m.progress);
+          },
+        }),
+      )
+      .catch((err) => {
+        workerPromise = null;
+        throw err;
+      });
+  }
+  try {
+    const worker = await workerPromise;
+    const gambar = await siapkanGambar(file);
+    const { data } = await worker.recognize(gambar);
+    return data.text || "";
+  } finally {
+    laporAktif = null;
+    jadwalkanLepas();
+  }
+}
+
+export async function ocrGambar(file, onProgress) {
+  const lapor = (status, progress) => onProgress && onProgress({ status, progress });
+  if (MODE_OCR === "server") return ocrServer(file, lapor);
+  try {
+    return await ocrBrowser(file, lapor);
+  } catch (err) {
+    console.warn("OCR di browser gagal, beralih ke server:", err?.message || err);
+    lapor("memakai OCR server", 0);
+    return ocrServer(file, lapor);
+  }
 }
