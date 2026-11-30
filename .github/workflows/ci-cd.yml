@@ -30,6 +30,10 @@ jobs:
       - name: Cek build
         env:
           CI: false
+          # build CRA ini melebihi batas heap bawaan Node (~2 GB) -> "JavaScript heap out of memory"
+          NODE_OPTIONS: --max-old-space-size=6144
+          # source map adalah pemakan memori terbesar saat build (dan tidak perlu dipublikasikan)
+          GENERATE_SOURCEMAP: false
         run: npm run build
 
   deploy:
@@ -71,6 +75,8 @@ jobs:
       - name: Build produksi
         env:
           CI: false
+          NODE_OPTIONS: --max-old-space-size=6144
+          GENERATE_SOURCEMAP: false
           # ditampilkan di aplikasi sebagai kode build (mis. "Versi 1.0.0 (abc1234)")
           GITHUB_SHA: ${{ github.sha }}
         run: |
