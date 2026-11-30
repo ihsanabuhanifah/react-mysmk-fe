@@ -1,4 +1,5 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
+import LoadingKonten from "./components/LoadingKonten";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/auth/login";
 import Home from "./pages/landing";
@@ -9,39 +10,6 @@ import Siswa from "./layout/siswa";
 import "react-quill/dist/quill.snow.css";
 import "katex/dist/katex.min.css";
 
-import {
-  Jadwal,
-  Absensi,
-  Kunjungan,
-  Pulang,
-  Pelanggaran,
-  Prestasi,
-  Sholat,
-  AbsensiHalaqoh,
-  LaporanGuruPiket,
-  ListGuruPiketToday,
-  LihatLaporanGuruPiket,
-  RekapAbsensi,
-  DaftarSiswa,
-  Agenda,
-  DetailSiswa,
-  PengampuHalaqoh,
-  RekapHalaqoh,
-  ListJadwal,
-  CreateJadwal,
-  HalaqohSiswa,
-  AddSiswaHalaqoh,
-  ListBankSoal,
-  FormSoal,
-  ListExam,
-  FormExam,
-  CreateSiswa,
-  EditSiswa,
-  FiturPkl,
-  CreatePkl,
-  LaporanPklGuru,
-  TugasLaporanPkl,
-} from "./pages/guru";
 
 import NotFound from "./pages/NotFound";
 
@@ -49,60 +17,95 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ProtectRoute from "./routers/ProtectRoute";
 import LayoutWali from "./layout/wali";
-import DashboardWali from "./pages/wali/dashboard";
-import KehadiranWali from "./pages/wali/kehadiran";
-import HalaqohWali from "./pages/wali/halaqoh";
-import NilaiWali, { NilaiDetailWali } from "./pages/wali/nilai";
-import CatatanWali from "./pages/wali/catatan";
-import IzinWali from "./pages/wali/izin";
-import PengumumanWali from "./pages/wali/pengumuman";
-import ProfilWali from "./pages/wali/profil";
-import AuditLog from "./pages/guru/audit-log";
-import DaftarWali from "./pages/guru/daftar-wali";
 import ProtectLogin from "./routers/ProtectLogin";
-import Kehadiran from "./pages/guru/kehadiran";
-import PenilaianPage from "./pages/guru/exam/PenilaianPage";
-import DashboardGuru from "./pages/guru/dashboard/dashboardguru";
-import KepsekRingkasan from "./pages/guru/kepsek/Ringkasan";
-import JadwalAsesmen from "./pages/guru/exam/JadwalAsesmen";
-import KepsekKesiapan from "./pages/guru/kepsek/Kesiapan";
-import KepsekPelaksanaan from "./pages/guru/kepsek/Pelaksanaan";
-import KepsekHasil from "./pages/guru/kepsek/Hasil";
-import KepsekSiswa from "./pages/guru/kepsek/Siswa";
-import KepsekKinerjaGuru from "./pages/guru/kepsek/KinerjaGuru";
-import DashboardSiswa from "./pages/siswa/dashboard/dashboardsiswa";
-import Profile from "./pages/siswa/profile";
-import ProfileEdit from "./pages/siswa/profile-edit/profile-edit";
-import SecuritySiswa from "./pages/siswa/security/SecuritySiswa";
-import UjianSiswa from "./pages/siswa/ujian";
-import Rapor from "./pages/siswa/rapor/rapor";
-import RaporDetail from "./pages/siswa/rapor/raporDetail";
-import ExamPage from "./pages/siswa/ujian/ExamPage";
-import HasilBelajarGuru from "./pages/guru/hasil-belajar";
-import LaporanPkl from "./pages/siswa/laporan-pkl/laporanpkl";
-import HasilUjian from "./pages/siswa/hasil-ujian";
-import AnalisisPage from "./pages/guru/exam/AnalisisPage";
-import { UpdateJadwal } from "./pages/guru/jadwal/updateJadwal";
-import Materi from "./pages/materi/page";
-import Harian from "./pages/guru/jadwal/harian";
-import ScanKehadiran from "./pages/guru/scan-kehadiran";
-import HasilBelajar from "./pages/guru/hasil-belajar";
-import LiveCoding from "./pages/guru/Live-Coding";
-import LiveMySQL from "./pages/guru/Live-MySQL";
-import TugasPklPage from "./pages/siswa/tugas-pkl/page";
-import JurnalSantri from "./pages/guru/fitur-siswa-pkl/jurnal";
-import UpdatePkl from "./pages/guru/fitur-siswa-pkl/update-pkl";
-import CreateTugasPkl from "./pages/guru/tugas-laporan-pkl/createTugas";
-import UpdateTugasPkl from "./pages/guru/tugas-laporan-pkl/updateTugasPkl";
-import TugasPklNilai from "./pages/guru/tugas-laporan-pkl/nilai";
 import { SocketProvider } from "./SocketProvider";
-import UjianBerjalan from "./pages/guru/exam/UjianBerjalan";
-import UjianHariIni from "./pages/guru/exam/UjianHariIni";
-import ImportData from "./pages/guru/import-data";
-import PindahKelas from "./pages/guru/daftar-siswa/pindah-kelas";
-import DaftarAlumni from "./pages/guru/daftar-alumni";
-import DaftarGuru from "./pages/guru/daftar-guru";
-import DataMaster from "./pages/guru/data-master";
+
+// Halaman dimuat saat dibuka (code splitting): siswa tidak perlu mengunduh halaman guru,
+// pustaka berat (PDF, Excel, grafik, editor) hanya diunduh di halaman yang memakainya.
+const Jadwal = lazy(() => import("./pages/guru").then((m) => ({ default: m.Jadwal })));
+const Absensi = lazy(() => import("./pages/guru").then((m) => ({ default: m.Absensi })));
+const Kunjungan = lazy(() => import("./pages/guru").then((m) => ({ default: m.Kunjungan })));
+const Pulang = lazy(() => import("./pages/guru").then((m) => ({ default: m.Pulang })));
+const Pelanggaran = lazy(() => import("./pages/guru").then((m) => ({ default: m.Pelanggaran })));
+const Prestasi = lazy(() => import("./pages/guru").then((m) => ({ default: m.Prestasi })));
+const Sholat = lazy(() => import("./pages/guru").then((m) => ({ default: m.Sholat })));
+const AbsensiHalaqoh = lazy(() => import("./pages/guru").then((m) => ({ default: m.AbsensiHalaqoh })));
+const LaporanGuruPiket = lazy(() => import("./pages/guru").then((m) => ({ default: m.LaporanGuruPiket })));
+const ListGuruPiketToday = lazy(() => import("./pages/guru").then((m) => ({ default: m.ListGuruPiketToday })));
+const LihatLaporanGuruPiket = lazy(() => import("./pages/guru").then((m) => ({ default: m.LihatLaporanGuruPiket })));
+const RekapAbsensi = lazy(() => import("./pages/guru").then((m) => ({ default: m.RekapAbsensi })));
+const DaftarSiswa = lazy(() => import("./pages/guru").then((m) => ({ default: m.DaftarSiswa })));
+const Agenda = lazy(() => import("./pages/guru").then((m) => ({ default: m.Agenda })));
+const DetailSiswa = lazy(() => import("./pages/guru").then((m) => ({ default: m.DetailSiswa })));
+const PengampuHalaqoh = lazy(() => import("./pages/guru").then((m) => ({ default: m.PengampuHalaqoh })));
+const RekapHalaqoh = lazy(() => import("./pages/guru").then((m) => ({ default: m.RekapHalaqoh })));
+const ListJadwal = lazy(() => import("./pages/guru").then((m) => ({ default: m.ListJadwal })));
+const CreateJadwal = lazy(() => import("./pages/guru").then((m) => ({ default: m.CreateJadwal })));
+const HalaqohSiswa = lazy(() => import("./pages/guru").then((m) => ({ default: m.HalaqohSiswa })));
+const AddSiswaHalaqoh = lazy(() => import("./pages/guru").then((m) => ({ default: m.AddSiswaHalaqoh })));
+const ListBankSoal = lazy(() => import("./pages/guru").then((m) => ({ default: m.ListBankSoal })));
+const FormSoal = lazy(() => import("./pages/guru").then((m) => ({ default: m.FormSoal })));
+const ListExam = lazy(() => import("./pages/guru").then((m) => ({ default: m.ListExam })));
+const FormExam = lazy(() => import("./pages/guru").then((m) => ({ default: m.FormExam })));
+const CreateSiswa = lazy(() => import("./pages/guru").then((m) => ({ default: m.CreateSiswa })));
+const EditSiswa = lazy(() => import("./pages/guru").then((m) => ({ default: m.EditSiswa })));
+const FiturPkl = lazy(() => import("./pages/guru").then((m) => ({ default: m.FiturPkl })));
+const CreatePkl = lazy(() => import("./pages/guru").then((m) => ({ default: m.CreatePkl })));
+const LaporanPklGuru = lazy(() => import("./pages/guru").then((m) => ({ default: m.LaporanPklGuru })));
+const TugasLaporanPkl = lazy(() => import("./pages/guru").then((m) => ({ default: m.TugasLaporanPkl })));
+const DashboardWali = lazy(() => import("./pages/wali/dashboard"));
+const KehadiranWali = lazy(() => import("./pages/wali/kehadiran"));
+const HalaqohWali = lazy(() => import("./pages/wali/halaqoh"));
+const NilaiWali = lazy(() => import("./pages/wali/nilai"));
+const NilaiDetailWali = lazy(() => import("./pages/wali/nilai").then((m) => ({ default: m.NilaiDetailWali })));
+const CatatanWali = lazy(() => import("./pages/wali/catatan"));
+const IzinWali = lazy(() => import("./pages/wali/izin"));
+const PengumumanWali = lazy(() => import("./pages/wali/pengumuman"));
+const ProfilWali = lazy(() => import("./pages/wali/profil"));
+const AuditLog = lazy(() => import("./pages/guru/audit-log"));
+const DaftarWali = lazy(() => import("./pages/guru/daftar-wali"));
+const Kehadiran = lazy(() => import("./pages/guru/kehadiran"));
+const PenilaianPage = lazy(() => import("./pages/guru/exam/PenilaianPage"));
+const DashboardGuru = lazy(() => import("./pages/guru/dashboard/dashboardguru"));
+const KepsekRingkasan = lazy(() => import("./pages/guru/kepsek/Ringkasan"));
+const JadwalAsesmen = lazy(() => import("./pages/guru/exam/JadwalAsesmen"));
+const KepsekKesiapan = lazy(() => import("./pages/guru/kepsek/Kesiapan"));
+const KepsekPelaksanaan = lazy(() => import("./pages/guru/kepsek/Pelaksanaan"));
+const KepsekHasil = lazy(() => import("./pages/guru/kepsek/Hasil"));
+const KepsekSiswa = lazy(() => import("./pages/guru/kepsek/Siswa"));
+const KepsekKinerjaGuru = lazy(() => import("./pages/guru/kepsek/KinerjaGuru"));
+const DashboardSiswa = lazy(() => import("./pages/siswa/dashboard/dashboardsiswa"));
+const Profile = lazy(() => import("./pages/siswa/profile"));
+const ProfileEdit = lazy(() => import("./pages/siswa/profile-edit/profile-edit"));
+const SecuritySiswa = lazy(() => import("./pages/siswa/security/SecuritySiswa"));
+const UjianSiswa = lazy(() => import("./pages/siswa/ujian"));
+const Rapor = lazy(() => import("./pages/siswa/rapor/rapor"));
+const RaporDetail = lazy(() => import("./pages/siswa/rapor/raporDetail"));
+const ExamPage = lazy(() => import("./pages/siswa/ujian/ExamPage"));
+const HasilBelajarGuru = lazy(() => import("./pages/guru/hasil-belajar"));
+const LaporanPkl = lazy(() => import("./pages/siswa/laporan-pkl/laporanpkl"));
+const HasilUjian = lazy(() => import("./pages/siswa/hasil-ujian"));
+const AnalisisPage = lazy(() => import("./pages/guru/exam/AnalisisPage"));
+const Materi = lazy(() => import("./pages/materi/page"));
+const Harian = lazy(() => import("./pages/guru/jadwal/harian"));
+const ScanKehadiran = lazy(() => import("./pages/guru/scan-kehadiran"));
+const HasilBelajar = lazy(() => import("./pages/guru/hasil-belajar"));
+const LiveCoding = lazy(() => import("./pages/guru/Live-Coding"));
+const LiveMySQL = lazy(() => import("./pages/guru/Live-MySQL"));
+const TugasPklPage = lazy(() => import("./pages/siswa/tugas-pkl/page"));
+const JurnalSantri = lazy(() => import("./pages/guru/fitur-siswa-pkl/jurnal"));
+const UpdatePkl = lazy(() => import("./pages/guru/fitur-siswa-pkl/update-pkl"));
+const CreateTugasPkl = lazy(() => import("./pages/guru/tugas-laporan-pkl/createTugas"));
+const UpdateTugasPkl = lazy(() => import("./pages/guru/tugas-laporan-pkl/updateTugasPkl"));
+const TugasPklNilai = lazy(() => import("./pages/guru/tugas-laporan-pkl/nilai"));
+const UjianBerjalan = lazy(() => import("./pages/guru/exam/UjianBerjalan"));
+const UjianHariIni = lazy(() => import("./pages/guru/exam/UjianHariIni"));
+const ImportData = lazy(() => import("./pages/guru/import-data"));
+const PindahKelas = lazy(() => import("./pages/guru/daftar-siswa/pindah-kelas"));
+const DaftarAlumni = lazy(() => import("./pages/guru/daftar-alumni"));
+const DaftarGuru = lazy(() => import("./pages/guru/daftar-guru"));
+const DataMaster = lazy(() => import("./pages/guru/data-master"));
+const UpdateJadwal = lazy(() => import("./pages/guru/jadwal/updateJadwal").then((m) => ({ default: m.UpdateJadwal })));
 
 function App() {
   return (
@@ -118,6 +121,7 @@ function App() {
         draggable
         pauseOnHover
       />
+      <Suspense fallback={<LoadingKonten teks="Memuat halaman..." className="min-h-screen" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/live-coding" element={<LiveCoding />} />
@@ -314,7 +318,8 @@ function App() {
           <Route path="profil" element={<ProfilWali />} />
         </Route>
         <Route path="*" element={<NotFound />} />
-      </Routes></SocketProvider>
+      </Routes>
+      </Suspense></SocketProvider>
     </div>
   );
 }

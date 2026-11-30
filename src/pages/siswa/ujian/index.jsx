@@ -2,7 +2,6 @@ import LayoutSiswa from "../../../module/layoutSiswa";
 import { useExam } from "../../../api/siswa/exam";
 import Card from "./Card";
 import React, { useState } from "react";
-import ExamPage from "./ExamPage";
 import {
   Icon,
   Menu,
@@ -14,6 +13,9 @@ import useToast from "../../../hook/useToast";
 import FilterUjian from "./filterUjian";
 import LoadingKonten from "../../../components/LoadingKonten";
 import { MdSearch, MdFilterList, MdRefresh, MdEventAvailable } from "react-icons/md";
+
+// Halaman pengerjaan ujian (editor, live coding) baru diunduh saat siswa mulai mengerjakan
+const ExamPage = React.lazy(() => import("./ExamPage"));
 
 export default function UjianSiswa() {
   const [examActive, setExamActive] = useState(null);
@@ -99,7 +101,9 @@ export default function UjianSiswa() {
 
         {/* Main Content */}
         {examActive ? (
-          <ExamPage examActive={examActive} setExamActive={setExamActive} />
+          <React.Suspense fallback={<LoadingKonten teks="Menyiapkan ujian..." />}>
+            <ExamPage examActive={examActive} setExamActive={setExamActive} />
+          </React.Suspense>
         ) : (
           <>
             {/* Exam Cards Grid */}

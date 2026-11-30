@@ -4,9 +4,11 @@ import { syncToken } from "../axiosClient";
 import useToast from "../../hook/useToast";
 import usePage from "../../hook/usePage";
 import { usePagination } from "../../hook/usePagination";
-import html2pdf from "html2pdf.js";
 import dayjs from "dayjs";
 import "dayjs/locale/id";
+
+// html2pdf (±1 MB) baru diunduh saat siswa benar-benar membuat PDF, bukan saat membuka Jurnal
+const muatHtml2pdf = () => import("html2pdf.js").then((m) => m.default);
 
 const imageKop = "";
 export function getLaporanPkl(params) {
@@ -345,10 +347,8 @@ export const useDownloadPdf = () => {
           jsPDF: { unit: "in", format: "a4", orientation: "landscape" },
         };
 
-        html2pdf()
-          .from(content)
-          .set(opt)
-          .save()
+        muatHtml2pdf()
+          .then((html2pdf) => html2pdf().from(content).set(opt).save())
           .then(() => {
             successToast("PDF berhasil didownload!");
           })
@@ -444,8 +444,10 @@ export const useDownloadPdfBulanan = () => {
           jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
         };
 
-        html2pdf().from(content).set(opt).save();
-        successToast("PDF berhasil didownload!");
+        muatHtml2pdf()
+          .then((html2pdf) => html2pdf().from(content).set(opt).save())
+          .then(() => successToast("PDF berhasil didownload!"))
+          .catch(() => warningToast("Gagal mendownload PDF."));
       },
       onError: (err) => {
         console.error("Error saat mendownload PDF:", err);

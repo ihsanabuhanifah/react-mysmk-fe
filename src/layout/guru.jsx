@@ -69,7 +69,7 @@ export default function Guru() {
 
     console.log('sic', socket)
     console.log("ata", data)
-    if (!socket && !data) return;
+    if (!socket || !data) return;
     handleJoinRoom();
   }, [socket, data]);
 

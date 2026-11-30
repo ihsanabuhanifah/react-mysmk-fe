@@ -48,7 +48,7 @@ export default function Siswa() {
   };
 
   useEffect(() => {
-    if (!socket && !data) return;
+    if (!socket || !data) return;
     handleJoinRoom();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [socket, data]);

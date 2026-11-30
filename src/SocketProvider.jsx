@@ -1,11 +1,16 @@
 // SocketProvider.js (updated)
 import { createContext, useEffect, useState, useMemo } from "react";
 import { io } from "socket.io-client";
+import { useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 
 export const SocketContext = createContext();
 
 export const SocketProvider = ({ children }) => {
+  // Socket hanya untuk area setelah login (guru & siswa). Dulu tersambung di SEMUA halaman,
+  // termasuk landing & login -> setiap pengunjung memegang koneksi long-polling di Apache.
+  const { pathname } = useLocation();
+  const butuhSocket = /^\/(guru|siswa)(\/|$)/.test(pathname);
   const [socket, setSocket] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
   const [joinedRooms, setJoinedRooms] = useState([]);
@@ -123,18 +128,21 @@ export const SocketProvider = ({ children }) => {
   };
 
   useEffect(() => {
+    if (!butuhSocket) {
+      setSocket(null);
+      setIsConnected(false);
+      return undefined;
+    }
     let newSocket;
     try {
       newSocket = io(process.env.REACT_APP_API_URL, socketOptions);
       setSocket(newSocket);
 
       newSocket.on("connect", () => {
-        console.log("Socket connected");
         setIsConnected(true);
       });
 
       newSocket.on("disconnect", () => {
-        console.log("Socket disconnected");
         setIsConnected(false);
         
         // Hentikan semua interval aktivitas
@@ -149,26 +157,6 @@ export const SocketProvider = ({ children }) => {
         console.error("Connection error:", err);
       });
 
-      // Listen untuk event room update
-      newSocket.on("room-update", (data) => {
-        console.log("Room update:", data);
-        if (data.type === "user-left" || data.type === "user-timeout") {
-          // Update UI jika ada user yang keluar
-        }
-      });
-
-      // Listen untuk pesan baru
-      newSocket.on("kirim-pesan.reply", (data) => {
-        console.log("New message:", data);
-        // Handle new message
-      });
-
-      // Listen untuk catatan baru
-      newSocket.on("catatan.reply", (data) => {
-        console.log("New note:", data);
-        // Handle new note
-      });
-
     } catch (error) {
       console.error("Failed to initialize socket:", error);
     }
@@ -178,9 +166,6 @@ export const SocketProvider = ({ children }) => {
         newSocket.off("connect");
         newSocket.off("disconnect");
         newSocket.off("connect_error");
-        newSocket.off("room-update");
-        newSocket.off("kirim-pesan.reply");
-        newSocket.off("catatan.reply");
         newSocket.close();
       }
       
@@ -189,7 +174,8 @@ export const SocketProvider = ({ children }) => {
         clearInterval(interval);
       });
     };
-  }, [socketOptions]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [socketOptions, butuhSocket]);
 
   const contextValue = useMemo(
     () => ({
