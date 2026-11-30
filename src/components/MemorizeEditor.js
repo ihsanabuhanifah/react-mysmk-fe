@@ -45,7 +45,7 @@ const Editor = memo(({ value, handleChange, error, editRumus = false, ...props }
         
         if (isMounted.current && reactQuillRef.current) {
           const range = reactQuillRef.current.getEditorSelection();
-          range && reactQuillRef.current.getEditor().insertEmbed(range.index, 'image', res.data.url);
+          range && reactQuillRef.current.getEditor().insertEmbed(range.index, 'image', res.data.url, 'user');
         }
       } catch {
         alert('Upload gagal');
@@ -71,7 +71,7 @@ const Editor = memo(({ value, handleChange, error, editRumus = false, ...props }
           
           if (isMounted.current && reactQuillRef.current) {
             const range = reactQuillRef.current.getEditorSelection();
-            range && reactQuillRef.current.getEditor().insertEmbed(range.index, 'image', res.data.url);
+            range && reactQuillRef.current.getEditor().insertEmbed(range.index, 'image', res.data.url, 'user');
           }
         } catch {
           alert('Upload gagal');
@@ -183,7 +183,12 @@ const Editor = memo(({ value, handleChange, error, editRumus = false, ...props }
           'formula', 'color', 'background', 'align', 'code-block', 'script'
         ]}
         value={value}
-        onChange={handleChange}
+        // Teruskan ke form HANYA perubahan dari pengguna (ketik/tempel/toolbar). Perubahan dari kode
+        // (isi hasil OCR, nilai awal, normalisasi Quill) dulu ikut ditulis balik di tengah render ->
+        // loop render tanpa henti antar-editor -> "Page Unresponsive" saat membaca OCR di bank soal.
+        onChange={(content, delta, source) => {
+          if (source === 'user') handleChange(content);
+        }}
         {...props}
       />
 

@@ -1,3 +1,5 @@
+import axios, { syncToken } from "../api/axiosClient";
+
 // Parser teks hasil OCR menjadi soal, sesuai tipe soal yang dipilih guru.
 // Dulu dikerjakan backend (POST /soal/image); sekarang seluruhnya di browser.
 //
@@ -45,6 +47,9 @@ function pecahBaris(text, { nomor = false } = {}) {
 
   for (const original of lines) {
     const line = original.trim();
+
+    // baris setelah kunci jawaban biasanya sisa/derau OCR -> abaikan
+    if (jawabanMentah) continue;
 
     const j = line.match(BARIS_JAWABAN);
     if (j) {
@@ -131,26 +136,19 @@ export function parseSoal(text, tipe = "PG") {
   return { pertanyaan, pilihan, jawaban: huruf[0] || "" };
 }
 
-// OCR di browser. Worker, core WASM dan data bahasa diunduh dari CDN
-// (jsDelivr) saat pertama dipakai, lalu di-cache oleh browser.
-let workerPromise = null;
-let progressCb = null;
-
+// OCR dikerjakan di SERVER (POST /soal/ocr). Sempat dipindah ke browser (tesseract.js),
+// tetapi di laptop guru proses itu bisa membuat halaman "Page Unresponsive".
+// Server hanya mengembalikan teks mentah; pemilahan per tipe soal tetap di parseSoal() di atas.
 export async function ocrGambar(file, onProgress) {
-  progressCb = onProgress || null;
-  if (!workerPromise) {
-    workerPromise = import("tesseract.js")
-      .then(({ createWorker }) =>
-        createWorker("eng", 1, {
-          logger: (m) => progressCb && progressCb(m),
-        }),
-      )
-      .catch((err) => {
-        workerPromise = null;
-        throw err;
-      });
-  }
-  const worker = await workerPromise;
-  const { data } = await worker.recognize(file);
-  return data.text;
+  const lapor = (status, progress) => onProgress && onProgress({ status, progress });
+  syncToken();
+  const form = new FormData();
+  form.append("file", file);
+  lapor("mengunggah gambar", 0);
+  const res = await axios.post("/soal/ocr", form, {
+    timeout: 1000 * 90,
+    onUploadProgress: (e) => e.total && lapor("recognizing text", Math.min(0.6, (e.loaded / e.total) * 0.6)),
+  });
+  lapor("recognizing text", 1);
+  return res.data?.text || "";
 }
