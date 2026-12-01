@@ -10,6 +10,25 @@
 
 const changelog = [
   {
+    versi: "1.2.0",
+    tanggal: "2026-12-01",
+    judul: "Tampilan baru bertema hijau, ramah HP, dan menu siswa diperbarui",
+    perubahan: [
+      { jenis: "baru", teks: "Tampilan baru bertema hijau sesuai logo, dengan logo MySMK baru di halaman login, beranda, serta menu guru, wali, dan siswa." },
+      { jenis: "baru", teks: "Menu siswa: Dashboard berisi ringkasan ujian, nilai, dan jurnal. Halaman Ujian, Hasil Ujian, Rapor (detail kini terbuka dalam jendela), Jurnal PKL, dan Profil juga diperbarui." },
+      { jenis: "baru", teks: "Di HP, ketuk salah satu baris tabel untuk melihat seluruh isinya beserta tombol aksi (Edit, Hapus, Penilaian, dan lainnya), tanpa perlu menggeser tabel ke samping." },
+      { jenis: "baru", teks: "Daftar Siswa: tombol \"Pindah Sekolah\" untuk mencatat siswa yang pindah ke sekolah lain langsung dari daftar." },
+      { jenis: "peningkatan", teks: "Analisis Ujian: tampilan rapi di HP, grafik diganti batang yang mudah dibaca, dan kunci jawaban ditandai pada sebaran pilihan. Soal PG Kompleks dan Benar/Salah Majemuk kini juga punya analisis." },
+      { jenis: "peningkatan", teks: "Penilaian di HP: tombol tersusun rapi di atas, dan Log Aktivitas Ujian dibuka lewat tombol." },
+      { jenis: "peningkatan", teks: "Tombol dan filter di semua halaman kini seragam dan tidak lagi memanjang. Tiap tombol aksi punya ikon dan warna sendiri." },
+      { jenis: "peningkatan", teks: "Halaman ujian siswa lebih nyaman dikerjakan di HP." },
+      { jenis: "peningkatan", teks: "Aplikasi lebih cepat dibuka, dan koneksi langsung saat ujian lebih stabil." },
+      { jenis: "perbaikan", teks: "Penilaian: jawaban siswa yang baru masuk (termasuk essay) langsung tampil, tidak tertahan berjam-jam." },
+      { jenis: "perbaikan", teks: "Bank soal: halaman tidak lagi macet (\"Page Unresponsive\") saat membaca teks dari gambar soal." },
+      { jenis: "perbaikan", teks: "Menu siswa: profil tidak lagi kosong bila tanggal lahir belum diisi, dan status Ujian Dibuka/Ditutup di Hasil Ujian tampil benar." },
+    ],
+  },
+  {
     versi: "1.1.0",
     tanggal: "2026-11-30",
     judul: "Menu Kepala Sekolah, nilai akhir otomatis, dan edit rumus",
