@@ -39,6 +39,7 @@ import {
   MdHistory,
   MdSupervisorAccount,
   MdCalendarMonth,
+  MdExitToApp,
 } from "react-icons/md";
 import { checkRole } from "../../utils";
 import { bolehLihatDashboardKepsek } from "../../utils/aksesKepsek";
@@ -138,6 +139,7 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
       items: [
         { to: "daftar-siswa", path: "daftar-siswa", title: "Daftar Siswa", icon: <MdClass className={ic} />, roles: GURU },
         { to: "daftar-alumni", path: "daftar-alumni", title: "Daftar Alumni", icon: <MdSchool className={ic} />, roles: GURU },
+        { to: "daftar-pindah-sekolah", path: "daftar-pindah-sekolah", title: "Siswa Pindah Sekolah", icon: <MdExitToApp className={ic} />, roles: GURU },
         { to: "daftar-guru", path: "daftar-guru", title: "Daftar Guru", icon: <MdBadge className={ic} />, roles: GURU },
         { to: "data-master", path: "data-master", title: "Data Master", icon: <MdTune className={ic} />, roles: ADMIN },
         { to: "import-data", path: "import-data", title: "Import Data", icon: <MdUploadFile className={ic} />, roles: ADMIN },

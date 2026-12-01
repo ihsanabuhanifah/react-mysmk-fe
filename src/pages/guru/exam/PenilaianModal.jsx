@@ -24,8 +24,11 @@ import Monitoing from "./Monitoring";
 import { roomId } from "../../../layout/guru";
 import * as XLSX from 'xlsx'; // Import library xlsx
 import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
+import { createPortal } from "react-dom";
 
 function PenilaianModal({ view }) {
+  const layarLebar = useLayarLebar();
+  const [logTerbuka, setLogTerbuka] = React.useState(false);
   let { id, mapel } = useParams();
   if (view) {
     id = view.id;
@@ -181,9 +184,22 @@ function PenilaianModal({ view }) {
 
       <Toolbar>
         <ToolbarKiri>
-          <TombolToolbar varian="lembut" ikon="refresh" loading={isFetching} onClick={() => refetch()}>
-            Refresh
-          </TombolToolbar>
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+            <TombolToolbar
+              varian="lembut"
+              ikon="refresh"
+              loading={isFetching}
+              onClick={() => refetch()}
+            >
+              Refresh
+            </TombolToolbar>
+            {/* HP: log aktivitas dibuka lewat tombol (lembar layar penuh); di laptop tampil di samping tabel */}
+            {!layarLebar ? (
+              <TombolToolbar varian="info" ikon="history" onClick={() => setLogTerbuka(true)}>
+                Log Aktivitas
+              </TombolToolbar>
+            ) : null}
+          </div>
         </ToolbarKiri>
         <ToolbarKanan>
           <TombolToolbar
@@ -378,13 +394,47 @@ function PenilaianModal({ view }) {
           </FormikProvider>
         </div>
 
-        <div className="grid max-h-[480px] overflow-auto rounded-2xl border border-gray-100 pb-4 lg:col-span-2 lg:h-[1200px] lg:max-h-none lg:border-0 lg:pb-20">
-          {" "}
-          <Monitoing id={id} roomId={roomId} />
-        </div>
+        {layarLebar && (
+          <div className="grid h-[1200px] overflow-auto pb-20 lg:col-span-2">
+            <Monitoing id={id} roomId={roomId} />
+          </div>
+        )}
       </section>
+      {/* portal ke body: modal Semantic memakai transform sehingga "fixed" di dalamnya tidak layar penuh */}
+      {!layarLebar && logTerbuka && createPortal(
+        <div className="fixed inset-0 z-[2000] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label="Log Aktivitas Ujian">
+          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+            <p className="m-0 text-base font-bold text-gray-900">Log Aktivitas Ujian</p>
+            <button
+              type="button"
+              onClick={() => setLogTerbuka(false)}
+              className="rounded-full p-1.5 text-gray-500 hover:bg-gray-100"
+              title="Tutup"
+            >
+              <Icon name="close" className="!m-0" />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto p-3">
+            <Monitoing id={id} roomId={roomId} />
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
+}
+
+// true di laptop (>= 1024px); mengikuti perubahan ukuran layar
+function useLayarLebar() {
+  const query = "(min-width: 1024px)";
+  const [lebar, setLebar] = React.useState(() => (typeof window !== "undefined" ? window.matchMedia(query).matches : true));
+  React.useEffect(() => {
+    const mq = window.matchMedia(query);
+    const ubah = () => setLebar(mq.matches);
+    mq.addEventListener ? mq.addEventListener("change", ubah) : mq.addListener(ubah);
+    return () => (mq.removeEventListener ? mq.removeEventListener("change", ubah) : mq.removeListener(ubah));
+  }, []);
+  return lebar;
 }
 
 export default PenilaianModal;

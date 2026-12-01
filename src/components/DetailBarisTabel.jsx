@@ -22,7 +22,7 @@ import {
  * Aturan:
  * - hanya di HP (< 768px) dan hanya bila tabelnya memang terpotong (ada kolom di luar layar);
  * - ketukan pada tombol/link/checkbox/isian di dalam baris tetap berjalan normal (tidak dicegat);
- * - baris yang sudah punya onClick sendiri tidak dicegat;
+ * - baris yang sudah punya onClick sendiri tidak dicegat; berlaku juga untuk tabel di dalam modal;
  * - tombol aksi di lembar memicu klik pada tombol aslinya, jadi perilakunya sama persis;
  * - tabel bisa dikecualikan dengan atribut data-tanpa-detail.
  */
@@ -134,7 +134,7 @@ export default function DetailBarisTabel() {
       const tr = td.parentElement;
       const table = tr.closest("table");
       if (!table || table.hasAttribute("data-tanpa-detail")) return;
-      if (table.closest(".ui.modal, [role=dialog], .ql-editor")) return; // sudah di dalam modal/editor
+      if (table.closest(".ql-editor, [data-detail-baris]")) return; // tabel di editor teks / di lembar ini sendiri
       if (e.target.closest(ELEMEN_INTERAKTIF)) return; // biarkan tombol/link/checkbox bekerja normal
       if (punyaOnClick(tr) || punyaOnClick(td)) return; // baris punya aksi sendiri
       if (!terpotong(table)) return; // tabel muat di layar -> tidak perlu
@@ -155,7 +155,10 @@ export default function DetailBarisTabel() {
           const dariKolom = label && !/^aksi$/i.test(label.trim()) ? judulKapital(label) : "";
           aksi.push({ nama: namaTombol(b) || (tombol.length === 1 && dariKolom) || dariKolom || "Aksi", el: b });
         });
-        const nilai = (sel.innerText || "").replace(/\n{2,}/g, "\n").trim();
+        const isian = Array.from(sel.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea, select"))
+          .map((x) => String(x.value || "").trim())
+          .filter(Boolean);
+        const nilai = [(sel.innerText || "").replace(/\n{2,}/g, "\n").trim(), ...isian].filter(Boolean).join("\n");
         if (nilai && !(tombol.length && tombol.every((b) => (b.innerText || "").trim() && nilai.includes((b.innerText || "").trim())) && nilai.length < 40)) {
           isi.push({ label, nilai });
         } else if (!tombol.length) {
@@ -179,7 +182,7 @@ export default function DetailBarisTabel() {
   if (!detail) return null;
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-end md:hidden" role="dialog" aria-modal="true" aria-label={detail.judul}>
+    <div data-detail-baris className="fixed inset-0 z-[2000] flex items-end md:hidden" role="dialog" aria-modal="true" aria-label={detail.judul}>
       <div className="absolute inset-0 bg-black bg-opacity-40" onClick={() => setDetail(null)} />
       <div className="relative flex max-h-[85vh] w-full flex-col rounded-t-2xl bg-white shadow-2xl">
         <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-gray-300" />

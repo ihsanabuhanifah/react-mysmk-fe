@@ -37,6 +37,11 @@ export function listAlumni(params) {
   return axios.get("/guru/siswa/alumni", { params });
 }
 
+export function listPindahSekolah(params) {
+  syncToken();
+  return axios.get("/guru/siswa/pindah-sekolah", { params });
+}
+
 // Pindah / naik kelas & riwayat kelas
 export function getRingkasanKelas() {
   syncToken();

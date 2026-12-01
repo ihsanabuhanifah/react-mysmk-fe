@@ -104,6 +104,7 @@ const UjianHariIni = lazy(() => import("./pages/guru/exam/UjianHariIni"));
 const ImportData = lazy(() => import("./pages/guru/import-data"));
 const PindahKelas = lazy(() => import("./pages/guru/daftar-siswa/pindah-kelas"));
 const DaftarAlumni = lazy(() => import("./pages/guru/daftar-alumni"));
+const DaftarPindahSekolah = lazy(() => import("./pages/guru/daftar-pindah-sekolah"));
 const DaftarGuru = lazy(() => import("./pages/guru/daftar-guru"));
 const DataMaster = lazy(() => import("./pages/guru/data-master"));
 const UpdateJadwal = lazy(() => import("./pages/guru/jadwal/updateJadwal").then((m) => ({ default: m.UpdateJadwal })));
@@ -181,6 +182,7 @@ function App() {
             <Route path="daftar-siswa/tambah-kelas" element={<CreateSiswa />} />
             <Route path="daftar-siswa/pindah-kelas" element={<PindahKelas />} />
             <Route path="daftar-alumni" element={<DaftarAlumni />} />
+            <Route path="daftar-pindah-sekolah" element={<DaftarPindahSekolah />} />
             <Route path="daftar-guru" element={<DaftarGuru />} />
             <Route path="data-master" element={<DataMaster />} />
             <Route path="audit-log" element={<AuditLog />} />
