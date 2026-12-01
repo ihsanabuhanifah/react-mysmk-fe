@@ -1,5 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { MdClose } from "react-icons/md";
+import {
+  MdClose,
+  MdEdit,
+  MdDelete,
+  MdContentCopy,
+  MdBarChart,
+  MdPublish,
+  MdVisibility,
+  MdDownload,
+  MdHistory,
+  MdPrint,
+  MdGrading,
+  MdTouchApp,
+} from "react-icons/md";
 
 /**
  * Detail baris tabel di HP (berlaku untuk SEMUA tabel: Semantic UI maupun HTML/Tailwind; dipasang sekali di App.js).
@@ -82,6 +95,7 @@ const namaTombol = (el) => {
   if (/eye|info|detail/.test(kelas)) return "Detail";
   if (/history|clock/.test(kelas)) return "Riwayat";
   if (/download/.test(kelas)) return "Unduh";
+  if (/laptop/.test(kelas)) return "Penilaian";
   if (/chart|bar|analis/.test(kelas)) return "Analisis";
   if (/copy|clone/.test(kelas)) return "Salin";
   if (/print/.test(kelas)) return "Cetak";
@@ -90,6 +104,24 @@ const namaTombol = (el) => {
 
 // "ANALISIS" -> "Analisis"
 const judulKapital = (t) => String(t || "").toLowerCase().replace(/(^|\s)\S/g, (h) => h.toUpperCase());
+
+// Ikon & warna tombol aksi berdasarkan namanya (urutan = prioritas)
+const GAYA_AKSI = [
+  [/hapus|delete|batal/i, MdDelete, "border border-red-200 bg-red-50 text-red-700"],
+  [/edit|ubah|update/i, MdEdit, "border border-blue-200 bg-blue-50 text-blue-700"],
+  [/salin|copy|duplikat/i, MdContentCopy, "border border-purple-200 bg-purple-50 text-purple-700"],
+  [/analisis|statistik|grafik/i, MdBarChart, "border border-orange-200 bg-orange-50 text-orange-700"],
+  [/publish|terbit|kirim/i, MdPublish, "border border-[#18a558] bg-[#18a558] text-white"],
+  [/penilaian|nilai/i, MdGrading, "border border-[#a3dbb9] bg-[#e8f6ee] text-[#128043]"],
+  [/detail|lihat|buka/i, MdVisibility, "border border-[#a3dbb9] bg-[#e8f6ee] text-[#128043]"],
+  [/unduh|download/i, MdDownload, "border border-gray-200 bg-gray-50 text-gray-700"],
+  [/riwayat|history/i, MdHistory, "border border-gray-200 bg-gray-50 text-gray-700"],
+  [/cetak|print/i, MdPrint, "border border-gray-200 bg-gray-50 text-gray-700"],
+];
+const gayaAksi = (nama) => {
+  const g = GAYA_AKSI.find(([pola]) => pola.test(nama));
+  return g ? { Ikon: g[1], kelas: g[2] } : { Ikon: MdTouchApp, kelas: "border border-[#18a558] bg-[#18a558] text-white" };
+};
 
 export default function DetailBarisTabel() {
   const [detail, setDetail] = useState(null); // { judul, isi: [{label, nilai}], aksi: [{nama, el}] }
@@ -172,24 +204,26 @@ export default function DetailBarisTabel() {
         </dl>
         {detail.aksi.length > 0 && (
           <div className="grid grid-cols-2 gap-2 border-t border-gray-100 p-3">
-            {detail.aksi.map((a, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => {
-                  setDetail(null);
-                  // jalankan aksi tombol asli di baris tabel (handler React-nya tetap sama)
-                  setTimeout(() => a.el.click(), 0);
-                }}
-                className={`flex h-11 items-center justify-center rounded-xl px-3 text-sm font-semibold ${
-                  /hapus|delete/i.test(a.nama)
-                    ? "border border-red-200 bg-red-50 text-red-700"
-                    : "bg-[#18a558] text-white"
-                } ${detail.aksi.length % 2 === 1 && i === detail.aksi.length - 1 ? "col-span-2" : ""}`}
-              >
-                {a.nama}
-              </button>
-            ))}
+            {detail.aksi.map((a, i) => {
+              const { Ikon, kelas } = gayaAksi(a.nama);
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => {
+                    setDetail(null);
+                    // jalankan aksi tombol asli di baris tabel (handler React-nya tetap sama)
+                    setTimeout(() => a.el.click(), 0);
+                  }}
+                  className={`flex h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold ${kelas} ${
+                    detail.aksi.length % 2 === 1 && i === detail.aksi.length - 1 ? "col-span-2" : ""
+                  }`}
+                >
+                  <Ikon size={18} className="shrink-0" />
+                  {a.nama}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

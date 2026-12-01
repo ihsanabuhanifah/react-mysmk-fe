@@ -23,6 +23,7 @@ import { KKM, nilaiAkhirTerisi, hitungNilaiAkhir } from "../../../utils/nilaiAkh
 import Monitoing from "./Monitoring";
 import { roomId } from "../../../layout/guru";
 import * as XLSX from 'xlsx'; // Import library xlsx
+import { Toolbar, ToolbarKiri, ToolbarKanan, TombolToolbar } from "../../../components/ToolbarHalaman";
 
 function PenilaianModal({ view }) {
   let { id, mapel } = useParams();
@@ -178,96 +179,69 @@ function PenilaianModal({ view }) {
         />
       )}
 
-      <section
-        style={{
-          zoom: "80%",
-        }}
-        className="mb-5 grid grid-cols-6 gap-5"
-      >
-        <Button
-          content={"Remidial"}
-          type="button"
-          fluid
-          loading={mutate.isLoading}
-          disabled={mutate.isLoading || payload.length === 0}
-          icon={() => <Icon name="filter" />}
-          size="medium"
-          color="teal"
-          onClick={() => {
-            mutate.mutate(payload, {
-              onSuccess: () => {
-                setPayload([]);
-              },
-            });
-          }}
-        />
-
-        <Button
-          content={"Izinkan Ujian Kembali"}
-          type="button"
-          fluid
-          loading={refresh.isLoading}
-          disabled={refresh.isLoading || payload.length === 0}
-          icon={() => <Icon name="filter" />}
-          size="medium"
-          color="teal"
-          onClick={() => {
-            refresh.mutate(payload, {
-              onSuccess: () => {
-                setPayload([]);
-              },
-            });
-          }}
-        />
-
-        <Button
-          content={"Download Excel"}
-          type="button"
-          fluid
-          disabled={isFetching || !data?.data}
-          icon={() => <Icon name="download" />}
-          size="medium"
-          color="green"
-          onClick={exportToExcel}
-        />
-
-        {values?.data?.[0]?.teacher_id === roles?.teacher_id && (
-          <Button
-            content={payload.length ? `Ambil Nilai Ujian (${payload.length})` : "Ambil Nilai Ujian"}
-            type="button"
-            fluid
-            disabled={isFetching || !values?.data?.length}
-            icon={() => <Icon name="download" />}
-            size="medium"
-            color="violet"
-            title="Isi Nilai Akhir yang masih kosong dari skor ujian (remedial maks. KKM). Belum tersimpan sampai klik Perbaharui Nilai."
-            onClick={ambilNilaiAkhir}
-          />
-        )}
-
-        <Button
-          content={"Refresh"}
-          type="button"
-          fluid
-          loading={isFetching}
-          disabled={isFetching}
-          icon={() => <Icon name="refresh" />}
-          size="medium"
-          color="blue"
-          onClick={() => {
-            return refetch();
-          }}
-        />
-      </section>
+      <Toolbar>
+        <ToolbarKiri>
+          <TombolToolbar varian="lembut" ikon="refresh" loading={isFetching} onClick={() => refetch()}>
+            Refresh
+          </TombolToolbar>
+        </ToolbarKiri>
+        <ToolbarKanan>
+          <TombolToolbar
+            varian="peringatan"
+            ikon="redo"
+            loading={mutate.isLoading}
+            disabled={mutate.isLoading || payload.length === 0}
+            onClick={() => {
+              mutate.mutate(payload, {
+                onSuccess: () => {
+                  setPayload([]);
+                },
+              });
+            }}
+          >
+            Remidial
+          </TombolToolbar>
+          <TombolToolbar
+            varian="peringatan"
+            ikon="unlock"
+            loading={refresh.isLoading}
+            disabled={refresh.isLoading || payload.length === 0}
+            onClick={() => {
+              refresh.mutate(payload, {
+                onSuccess: () => {
+                  setPayload([]);
+                },
+              });
+            }}
+          >
+            Izinkan Ujian Kembali
+          </TombolToolbar>
+          <TombolToolbar
+            varian="sekunder"
+            ikon="file excel outline"
+            disabled={isFetching || !data?.data}
+            onClick={exportToExcel}
+          >
+            Download Excel
+          </TombolToolbar>
+          {values?.data?.[0]?.teacher_id === roles?.teacher_id && (
+            <TombolToolbar
+              varian="info"
+              ikon="download"
+              disabled={isFetching || !values?.data?.length}
+              title="Isi Nilai Akhir yang masih kosong dari skor ujian (remedial maks. KKM). Belum tersimpan sampai klik Perbaharui Nilai."
+              onClick={ambilNilaiAkhir}
+            >
+              {payload.length ? `Ambil Nilai Ujian (${payload.length})` : "Ambil Nilai Ujian"}
+            </TombolToolbar>
+          )}
+        </ToolbarKanan>
+      </Toolbar>
       {/* ... (kode sisanya tetap sama) ... */}
 
-      <section
-        className="grid grid-cols-12 gap-5 overflow-hidden"
-        style={{
-          zoom: "80%",
-        }}
-      >
-        <div className="col-span-10">
+      {/* HP: tabel lalu log aktivitas di bawahnya; laptop: tabel + log di samping (zoom 80% hanya di laptop) */}
+      <section className="zoom-laptop-80 grid grid-cols-1 gap-5 overflow-hidden lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-10">
           {" "}
           <FormikProvider value={formik}>
             <Form onSubmit={handleSubmit}>
@@ -404,7 +378,7 @@ function PenilaianModal({ view }) {
           </FormikProvider>
         </div>
 
-        <div className="col-span-2 grid h-[1200px] overflow-auto pb-20">
+        <div className="grid max-h-[480px] overflow-auto rounded-2xl border border-gray-100 pb-4 lg:col-span-2 lg:h-[1200px] lg:max-h-none lg:border-0 lg:pb-20">
           {" "}
           <Monitoing id={id} roomId={roomId} />
         </div>

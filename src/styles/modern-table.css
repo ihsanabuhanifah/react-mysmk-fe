@@ -365,3 +365,10 @@ body .cari-toolbar input {
   background: transparent !important;
   height: auto !important;
 }
+
+/* Perkecil (zoom 80%) hanya di laptop; di HP zoom membuat teks terlalu kecil */
+@media only screen and (min-width: 1024px) {
+  .zoom-laptop-80 {
+    zoom: 80%;
+  }
+}
