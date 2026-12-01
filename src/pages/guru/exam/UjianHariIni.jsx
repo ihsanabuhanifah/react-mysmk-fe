@@ -22,6 +22,7 @@ import {
   LabelTipeUjian,
 } from "../../../components/Label";
 import useList from "../../../hook/useList";
+import { bolehKelolaUjian } from "../../../utils/roles";
 import Filter from "./filter";
 import AnalisisPage from "./AnalisisPage";
 import PenilaianModal from "./PenilaianModal";
@@ -266,7 +267,7 @@ export default function UjianHariIni() {
                         <Button
                           disabled={
                             value?.status !== "draft" ||
-                            value.teacher_id !== roles?.teacher_id
+                            !bolehKelolaUjian(roles, value?.teacher_id)
                           }
                           type="button"
                           color="teal"

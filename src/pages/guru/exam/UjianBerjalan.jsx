@@ -44,6 +44,7 @@ import {
   LabelTipeUjian,
 } from "../../../components/Label";
 import useList from "../../../hook/useList";
+import { bolehKelolaUjian } from "../../../utils/roles";
 import { CopyButton } from "../../../components/buttonAksi/editButton";
 import Filter from "./filter";
 import AnalisisPage from "./AnalisisPage";
@@ -279,7 +280,7 @@ export default function UjianBerjalan() {
                         <Button
                           disabled={
                             value?.status !== "draft" ||
-                            value.teacher_id !== roles?.teacher_id
+                            !bolehKelolaUjian(roles, value?.teacher_id)
                           }
                           type="button"
                           color="teal"

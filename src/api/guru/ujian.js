@@ -122,6 +122,8 @@ export const useCreatePenilaian = () => {
     {
       onSuccess: (response) => {
         queryClient.invalidateQueries("/ujian/list");
+        queryClient.invalidateQueries("/ujian/list/hari-ini");
+        queryClient.invalidateQueries("/ujian/list/berjalan");
         successToast(response);
       },
       onError: (error) => {
