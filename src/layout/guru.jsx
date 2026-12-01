@@ -97,7 +97,7 @@ export default function Guru() {
               </div>
             )}
           </button>
-          <VersionBadge />
+          <span className="hidden sm:inline-flex"><VersionBadge /></span>
           <UserMenu compact />
           <div className="block h-10 w-10 xl:hidden xl:h-12 xl:w-12">
             <button

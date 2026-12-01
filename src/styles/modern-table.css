@@ -302,3 +302,66 @@ body .ui.toggle.checkbox input:checked ~ label:before {
   padding-top: 0.9em;
   padding-bottom: 0.9em;
 }
+
+/* ---------- HP: tabel TIDAK ditumpuk (bawaan Semantic UI), tetap tabel & bisa digeser ke samping ----------
+   Semantic UI mengubah setiap sel menjadi baris tersendiri di layar < 768px sehingga judul kolom
+   berbaris ke bawah dan data kehilangan labelnya. Di sini tabel dipertahankan sebagai tabel
+   (kecuali yang memang diberi class "stackable") dan dibungkus scroll horizontal. */
+@media only screen and (max-width: 767px) {
+  body .ui.table:not(.stackable) {
+    display: block;
+    width: 100% !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body .ui.table:not(.stackable) thead {
+    display: table-header-group !important;
+  }
+  body .ui.table:not(.stackable) tbody {
+    display: table-row-group !important;
+  }
+  body .ui.table:not(.stackable) tfoot {
+    display: table-footer-group !important;
+  }
+  body .ui.table:not(.stackable) tr {
+    display: table-row !important;
+    width: auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  body .ui.table:not(.stackable) tr > th,
+  body .ui.table:not(.stackable) tr > td {
+    display: table-cell !important;
+    width: auto !important;
+    padding: 10px 12px !important;
+    white-space: nowrap;
+    background: inherit;
+    border-top: 1px solid var(--tbl-row-border) !important;
+  }
+  body .ui.table:not(.stackable) thead tr > th {
+    border-top: 0 !important;
+  }
+}
+
+/* ---------- HP: toolbar (components/ToolbarHalaman.jsx) ----------
+   Tombol aksi tersusun grid 2 kolom; tombol ganjil terakhir (atau satu-satunya) dibuat selebar penuh,
+   dropdown filter juga selebar layar. */
+@media only screen and (max-width: 639px) {
+  .toolbar-kanan > :last-child:nth-child(odd) {
+    grid-column: span 2 / span 2;
+  }
+  .toolbar-kiri > .ui.dropdown,
+  .toolbar-kiri > label {
+    width: 100% !important;
+  }
+}
+
+/* Kotak cari toolbar di dalam <Form> Semantic UI: jangan beri bingkai/padding ganda pada input */
+body .ui.form .cari-toolbar input,
+body .cari-toolbar input {
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  height: auto !important;
+}

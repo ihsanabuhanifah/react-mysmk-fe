@@ -4,6 +4,11 @@ import { C, sumbu, TooltipIsi, Penanda } from "./ui";
 
 const tinggiUntuk = (n) => Math.max(140, n * 38 + 40);
 
+// Lebar label sumbu kiri menyesuaikan layar: di HP label terlalu lebar membuat batang terjepit
+const diHP = () => typeof window !== "undefined" && window.innerWidth < 640;
+const lebarLabel = (asal) => (diHP() ? Math.min(asal, 120) : asal);
+const panjangLabel = (lebar) => (lebar >= 260 ? 38 : Math.floor(lebar / 7.5));
+
 // Nama panjang dipotong agar sumbu tidak memakan grafik; nama lengkap tetap di tooltip
 const pendek = (s, maks = 38) => (String(s).length > maks ? `${String(s).slice(0, maks - 1)}…` : s);
 
@@ -26,14 +31,14 @@ export function GrafikKelas({ kelas }) {
           <YAxis
             type="category"
             dataKey="nama"
-            width={260}
+            width={lebarLabel(260)}
             axisLine={false}
             tickLine={false}
             tick={({ x, y, payload }) => {
               const kosong = data.find((d) => d.nama === payload.value)?.kosong;
               return (
                 <text x={x - 4} y={y} dy={4} textAnchor="end" fontSize={12} fill={kosong ? C.kritis : C.teks} fontWeight={kosong ? 700 : 400}>
-                  {pendek(payload.value)}
+                  {pendek(payload.value, panjangLabel(lebarLabel(260)))}
                 </text>
               );
             }}
@@ -64,12 +69,12 @@ export function GrafikMapel({ rows, kkm, lebarNama = 260 }) {
           <YAxis
             type="category"
             dataKey="nama"
-            width={lebarNama}
+            width={lebarLabel(lebarNama)}
             axisLine={false}
             tickLine={false}
             tick={({ x, y, payload }) => (
               <text x={x - 4} y={y} dy={4} textAnchor="end" fontSize={12} fill={C.teks}>
-                {pendek(payload.value, lebarNama >= 260 ? 38 : Math.floor(lebarNama / 8))}
+                {pendek(payload.value, panjangLabel(lebarLabel(lebarNama)))}
               </text>
             )}
           />

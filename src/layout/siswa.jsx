@@ -77,7 +77,7 @@ export default function Siswa() {
               </div>
             )}
           </button>
-          <VersionBadge riwayat={false} />
+          <span className="hidden sm:inline-flex"><VersionBadge riwayat={false} /></span>
           <UserMenu compact tema="hijau" />
           <div className="block h-10 w-10 xl:hidden xl:h-12 xl:w-12">
             <button className="mb-5" onClick={() => setSidebar(!sidebar)}>

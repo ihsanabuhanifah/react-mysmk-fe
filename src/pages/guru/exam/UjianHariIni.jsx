@@ -26,6 +26,7 @@ import Filter from "./filter";
 import AnalisisPage from "./AnalisisPage";
 import PenilaianModal from "./PenilaianModal";
 import ModalUpdateUjian from "./ModalUpdateUjian";
+import { Toolbar, ToolbarKiri, ToolbarKanan, CariToolbar, TombolToolbar } from "../../../components/ToolbarHalaman";
 
 export default function UjianHariIni() {
   const navigate = useNavigate();
@@ -124,36 +125,18 @@ export default function UjianHariIni() {
       )}
 
       <div className="space-y-5">
-        <section className="flex items-center justify-between">
-          <div>
-            <Button
-              type="button"
-              color="teal"
-              icon={() => <Icon name="add" />}
-              onClick={() => {
-                navigate("tambah", {
-                  replace: true,
-                });
-              }}
-              content="Tambah "
-            />
-          </div>
-          <div>
-            {" "}
-            <Button
-              content={"Refresh"}
-              type="button"
-              icon={() => <Icon name="refresh" />}
-              size="medium"
-              color="facebook"
-              loading={isFetching}
-              disabled={isFetching}
-              onClick={() => {
-                refetch();
-              }}
-            />
-          </div>
-        </section>
+        <Toolbar className="!mb-0">
+          <ToolbarKiri>
+            <TombolToolbar ikon="add" onClick={() => navigate("tambah", { replace: true })}>
+              Tambah
+            </TombolToolbar>
+          </ToolbarKiri>
+          <ToolbarKanan>
+            <TombolToolbar varian="lembut" ikon="refresh" loading={isFetching} onClick={() => refetch()}>
+              Refresh
+            </TombolToolbar>
+          </ToolbarKanan>
+        </Toolbar>
         <section>
           <Table celled selectable>
             <Table.Header>

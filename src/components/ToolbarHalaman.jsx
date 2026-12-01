@@ -32,11 +32,16 @@ export function Toolbar({ children, className }) {
 }
 
 export function ToolbarKiri({ children, className }) {
-  return <div className={clsx("flex min-w-0 flex-1 flex-wrap items-end gap-3", className)}>{children}</div>;
+  return <div className={clsx("toolbar-kiri flex min-w-0 flex-1 flex-wrap items-end gap-3", className)}>{children}</div>;
 }
 
 export function ToolbarKanan({ children, className }) {
-  return <div className={clsx("flex flex-wrap items-end gap-2 lg:justify-end", className)}>{children}</div>;
+  // HP: grid 2 kolom berlebar sama (tidak lagi turun baris dengan lebar acak); laptop: berjajar di kanan
+  return (
+    <div className={clsx("toolbar-kanan grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-end lg:justify-end", className)}>
+      {children}
+    </div>
+  );
 }
 
 /** Label kecil di atas sebuah isian toolbar (tanggal, dropdown, dll.) */
@@ -58,7 +63,7 @@ export function CariToolbar({ value, onChange, placeholder = "Cari...", classNam
   return (
     <label
       className={clsx(
-        "flex h-10 min-w-[200px] flex-1 items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 focus-within:border-[#18a558] focus-within:bg-white",
+        "cari-toolbar flex h-10 w-full min-w-[200px] flex-1 items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 focus-within:border-[#18a558] focus-within:bg-white sm:w-auto",
         className,
       )}
     >
@@ -103,7 +108,7 @@ export function TombolToolbar({
       type={type}
       disabled={disabled || loading}
       className={clsx(
-        "inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex h-10 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-4",
         VARIAN[varian] || VARIAN.utama,
         className,
       )}

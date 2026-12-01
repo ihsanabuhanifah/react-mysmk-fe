@@ -32,6 +32,7 @@ import Filter from "./filter";
 import AnalisisPage from "./AnalisisPage";
 import PenilaianModal from "./PenilaianModal";
 import ModalUpdateUjian from "./ModalUpdateUjian";
+import { Toolbar, ToolbarKiri, ToolbarKanan, CariToolbar, TombolToolbar } from "../../../components/ToolbarHalaman";
 
 export default function ListExam() {
   let [visible, setVisible] = React.useState(false);
@@ -141,48 +142,27 @@ export default function ListExam() {
       )}
 
       <div className="space-y-5">
-        <section className="flex items-center justify-between">
-          <div>
-            <Button
-              type="button"
-              color="teal"
-              icon={() => <Icon name="add" />}
+        <Toolbar className="!mb-0">
+          <ToolbarKiri>
+            <TombolToolbar
+              ikon="add"
               onClick={() => {
                 setUpdateOpen(true);
                 setIdUpdate(undefined);
-                // navigate("tambah", {
-                //   replace: true,
-                // });
               }}
-              content="Tambah "
-            />
-          </div>
-         
-          <div>
-             <Button
-              content={"Refresh"}
-              type="button"
-              icon={() => <Icon name="refresh" />}
-              size="medium"
-              color="facebook"
-              loading={isFetching}
-              disabled={isFetching}
-              onClick={() => {
-                refetch();
-              }}
-            />
-            <Button
-              content={"Filter"}
-              type="button"
-              icon={() => <Icon name="filter" />}
-              size="medium"
-              color="teal"
-              onClick={() => {
-                setVisible(true);
-              }}
-            />
-          </div>
-        </section>
+            >
+              Tambah
+            </TombolToolbar>
+          </ToolbarKiri>
+          <ToolbarKanan>
+            <TombolToolbar varian="lembut" ikon="refresh" loading={isFetching} onClick={() => refetch()}>
+              Refresh
+            </TombolToolbar>
+            <TombolToolbar varian="sekunder" ikon="filter" onClick={() => setVisible(true)}>
+              Filter
+            </TombolToolbar>
+          </ToolbarKanan>
+        </Toolbar>
         <section>
           <Table celled selectable>
             <Table.Header>

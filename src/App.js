@@ -19,6 +19,7 @@ import ProtectRoute from "./routers/ProtectRoute";
 import LayoutWali from "./layout/wali";
 import ProtectLogin from "./routers/ProtectLogin";
 import { SocketProvider } from "./SocketProvider";
+import DetailBarisTabel from "./components/DetailBarisTabel";
 
 // Halaman dimuat saat dibuka (code splitting): siswa tidak perlu mengunduh halaman guru,
 // pustaka berat (PDF, Excel, grafik, editor) hanya diunduh di halaman yang memakainya.
@@ -121,6 +122,8 @@ function App() {
         draggable
         pauseOnHover
       />
+      {/* HP: ketuk baris tabel -> lembar detail (tidak perlu geser ke kanan) */}
+      <DetailBarisTabel />
       <Suspense fallback={<LoadingKonten teks="Memuat halaman..." className="min-h-screen" />}>
       <Routes>
         <Route path="/" element={<Home />} />

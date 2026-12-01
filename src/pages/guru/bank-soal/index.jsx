@@ -26,6 +26,7 @@ import { useQueryClient } from "react-query";
 import { LabelStatus } from "../../../components/Label";
 import { getOptions } from "../../../utils/format";
 import ModalUpdateUjian from "./ModalUpdate";
+import { Toolbar, ToolbarKiri, ToolbarKanan, CariToolbar, TombolToolbar } from "../../../components/ToolbarHalaman";
 export default function ListBankSoal() {
   const { dataMapel, dataKelas, dataTa } = useList();
   const navigate = useNavigate();
@@ -80,59 +81,33 @@ export default function ListBankSoal() {
         title={"Apakah yakin akan menghapus soal terpilih ?"}
       />
       <div className="space-y-5">
-        <section className="grid grid-cols-5 gap-5">
-          <div className="col-span-1 lg:col-span-1">
-            <Button
-              type="button"
-              color="teal"
-              icon={() => <Icon name="add" />}
-              onClick={() => {
-                setOpen(true);
-                setId(undefined);
-              }}
-              content="Tambah "
-            />
-          </div>
-          <div className="col-span-4 flex items-center justify-end space-x-2">
-            <Form.Field
-              control={Input}
-              placeholder="Cari ..."
-              onChange={handleSearch}
-              value={keyword}
-            />
-
-            <Form.Field
-              clear
-              control={Select}
+        <Toolbar className="!mb-0">
+          <ToolbarKiri>
+            <CariToolbar placeholder="Cari soal..." onChange={handleSearch} value={keyword} />
+            <Select
+              clearable
+              search
+              className="!min-w-[200px]"
               value={params?.mapel_id}
               options={getOptions(dataMapel?.data, "nama_mapel")}
               onChange={(event, data) => {
                 handleParamsHit("mapel_id", data?.value);
               }}
               placeholder="Filter Mata Pelajaran"
-              search
             />
-
-            {/* <Form.Field
-              clear
-              control={Select}
-              placeholder="Pilih"
-              value={params?.is_all}
-              options={[
-                {
-                  key: "1",
-                  value: 1,
-                  label: "Semua Guru",
-                },
-                { key: "2", value: 0 label: "Soal Saya" },
-              ]}
-              onChange={(event, data) => {
-                handleParamsHit("is_all", data?.value);
+          </ToolbarKiri>
+          <ToolbarKanan>
+            <TombolToolbar
+              ikon="add"
+              onClick={() => {
+                setOpen(true);
+                setId(undefined);
               }}
-              search
-            /> */}
-          </div>
-        </section>
+            >
+              Tambah Soal
+            </TombolToolbar>
+          </ToolbarKanan>
+        </Toolbar>
         <section>
           <Table celled selectable>
             <Table.Header>
