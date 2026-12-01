@@ -116,9 +116,24 @@ jobs:
             echo "  sudo chown -R $(whoami):$(whoami) $FE_APP_DIR/build"
             exit 1
           fi
+          # Halaman dimuat per bagian (lazy). Tab yang masih terbuka (mis. siswa yang sedang ujian)
+          # memakai file JS/CSS versi lama -> salin ke build baru agar tetap bisa dimuat.
+          # Nama file ber-hash sehingga tidak bentrok; file lebih dari 7 hari dibuang agar tidak menumpuk.
+          if [ -d build/static ]; then
+            cp -a -n build/static/. build_new/static/ 2>/dev/null || true  # -n: kode keluar != 0 saat melewati file yang sudah ada
+            find build_new/static -type f -mtime +7 -delete
+          fi
+
+          # Tukar folder tanpa jeda: "mv --exchange" menukar dua folder dalam satu operasi atomik
+          # (coreutils >= 9.5). Bila belum didukung, pakai dua kali mv (jeda hanya sepersekian milidetik).
           rm -rf build_prev
-          if [ -d build ]; then mv build build_prev; fi
-          mv build_new build
+          if [ -d build ] && mv --exchange build_new build 2>/dev/null; then
+            mv build_new build_prev
+            echo "Folder ditukar secara atomik"
+          else
+            if [ -d build ]; then mv build build_prev; fi
+            mv build_new build
+          fi
           echo "Build aktif:"; cat build/version.json 2>/dev/null || true
           SCRIPT
 
