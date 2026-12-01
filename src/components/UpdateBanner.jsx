@@ -6,7 +6,8 @@ import { MdSystemUpdate, MdClose } from "react-icons/md";
 import { BUILD_ID } from "../utils/appVersion";
 
 const CURRENT = BUILD_ID;
-const INTERVAL = 15 * 60 * 1000; // cek tiap 15 menit
+const INTERVAL = 15 * 60 * 1000; // cek berkala tiap 15 menit
+const MIN_CEK_JEDA = 5 * 60 * 1000; // jeda minimal 5 menit untuk event ganti tab / online
 
 async function cekVersiServer() {
   const res = await fetch(`/version.json?t=${Date.now()}`, { cache: "no-store" });
@@ -29,12 +30,21 @@ export default function UpdateBanner() {
   const [baru, setBaru] = React.useState(null);
   const [tutup, setTutup] = React.useState(false);
   const { pathname } = useLocation();
+  // Jangan ganggu santri (dan jangan fetch /version.json) saat sedang mengerjakan ujian
+  const sedangUjian = /^\/siswa\/ujian\/[^/]+/.test(pathname);
+  const sedangUjianRef = React.useRef(sedangUjian);
+  sedangUjianRef.current = sedangUjian;
+  const terakhirCekRef = React.useRef(0);
 
   React.useEffect(() => {
     // hanya di build produksi
     if (process.env.NODE_ENV !== "production" || !CURRENT) return;
     let aktif = true;
-    const cek = async () => {
+    const cek = async (paksa = false) => {
+      if (sedangUjianRef.current) return;
+      const sekarang = Date.now();
+      if (!paksa && sekarang - terakhirCekRef.current < MIN_CEK_JEDA) return;
+      terakhirCekRef.current = sekarang;
       try {
         const versi = await cekVersiServer();
         if (aktif && versi && versi.id !== CURRENT) setBaru(versi);
@@ -42,22 +52,21 @@ export default function UpdateBanner() {
         // offline / gagal: coba lagi nanti
       }
     };
-    const onVisible = () => document.visibilityState === "visible" && cek();
+    const onVisible = () => document.visibilityState === "visible" && cek(false);
+    const onOnline = () => cek(false);
 
-    cek();
-    const timer = setInterval(cek, INTERVAL);
+    cek(true);
+    const timer = setInterval(() => cek(true), INTERVAL);
     document.addEventListener("visibilitychange", onVisible);
-    window.addEventListener("online", cek);
+    window.addEventListener("online", onOnline);
     return () => {
       aktif = false;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
-      window.removeEventListener("online", cek);
+      window.removeEventListener("online", onOnline);
     };
   }, []);
 
-  // Jangan ganggu santri yang sedang mengerjakan ujian
-  const sedangUjian = /^\/siswa\/ujian\/[^/]+/.test(pathname);
   if (!baru || tutup || sedangUjian) return null;
 
   return (

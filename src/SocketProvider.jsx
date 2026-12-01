@@ -19,9 +19,16 @@ export const SocketProvider = ({ children }) => {
   const socketOptions = useMemo(
     () => ({
       autoConnect: true,
+      // Langsung pakai WebSocket agar tidak menambah request HTTP long-polling ke Apache;
+      // otomatis fallback ke polling jika jaringan memblokir WebSocket.
+      transports: ["websocket", "polling"],
       reconnection: true,
       reconnectionAttempts: Infinity,
-      reconnectionDelay: 1000,
+      // Backoff bertahap + jitter acak untuk mencegah ratusan browser reconnect serentak (thundering herd).
+      reconnectionDelay: 2000,
+      reconnectionDelayMax: 15000,
+      randomizationFactor: 0.5,
+      timeout: 20000,
     }),
     [],
   );
