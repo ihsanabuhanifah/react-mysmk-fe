@@ -372,3 +372,10 @@ body .cari-toolbar input {
     zoom: 80%;
   }
 }
+
+/* Analisis ujian: gambar/tabel di dalam soal tidak boleh melebar keluar kartu (HP) */
+.analisis-soal img { max-width: 100%; height: auto; }
+.analisis-soal .text-justify { text-align: left; }
+@media (max-width: 767px) {
+  .analisis-soal table { display: block; max-width: 100%; overflow-x: auto; }
+}
