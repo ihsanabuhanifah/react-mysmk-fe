@@ -31,6 +31,7 @@ import useDebounce from "../../../hook/useDebounce";
 import useList from "../../../hook/useList";
 import RiwayatKelasModal from "./RiwayatKelasModal";
 import EditSiswaModal from "./EditSiswaModal";
+import PindahSekolahModal from "./PindahSekolahModal";
 import {
   Toolbar,
   ToolbarKiri,
@@ -80,6 +81,8 @@ export default function DaftarSiswa() {
   // daftar baris yang akan dinonaktifkan (untuk konfirmasi)
   const [toDeactivate, setToDeactivate] = React.useState([]);
   const [deactivating, setDeactivating] = React.useState(false);
+  // daftar baris yang akan dicatat pindah sekolah
+  const [toPindahSekolah, setToPindahSekolah] = React.useState([]);
 
   const params = {
     page,
@@ -130,6 +133,8 @@ export default function DaftarSiswa() {
 
   const confirmDeactivate = (ids) =>
     setToDeactivate(rows.filter((r) => ids.includes(r.id)));
+  const confirmPindahSekolah = (ids) =>
+    setToPindahSekolah(rows.filter((r) => ids.includes(r.id)));
 
   const onConfirmDeactivate = async () => {
     setDeactivating(true);
@@ -164,6 +169,11 @@ export default function DaftarSiswa() {
       <RiwayatKelasModal studentId={riwayatId} onClose={() => setRiwayatId(null)} />
 
       <EditSiswaModal siswa={editSiswa} onClose={() => setEditSiswa(null)} />
+      <PindahSekolahModal
+        rows={toPindahSekolah}
+        onClose={() => setToPindahSekolah([])}
+        onDone={() => setSelected([])}
+      />
 
       <Modal
         size="tiny"
@@ -185,8 +195,24 @@ export default function DaftarSiswa() {
           </ul>
           <p className="mt-3 text-sm text-gray-500">
             Data tidak dihapus. Kelas ini akan tersimpan sebagai riwayat, dan siswa
-            tidak lagi muncul di absensi maupun ujian kelas tersebut.
+            tidak lagi muncul di absensi maupun ujian kelas tersebut. Akun login siswa
+            tetap aktif.
           </p>
+          <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-gray-700">
+            Siswa pindah ke sekolah lain? Gunakan{" "}
+            <button
+              type="button"
+              className="font-semibold text-red-700 underline"
+              disabled={deactivating}
+              onClick={() => {
+                setToPindahSekolah(toDeactivate);
+                setToDeactivate([]);
+              }}
+            >
+              Pindah Sekolah
+            </button>{" "}
+            agar tercatat di menu Siswa Pindah Sekolah dan akunnya dinonaktifkan.
+          </div>
         </Modal.Content>
         <Modal.Actions>
           <Button onClick={() => setToDeactivate([])} disabled={deactivating}>
@@ -297,6 +323,14 @@ export default function DaftarSiswa() {
               </Button>
               <Button
                 size="small"
+                color="red"
+                basic
+                icon="sign-out"
+                content={`Pindah Sekolah (${selected.length})`}
+                onClick={() => confirmPindahSekolah(selected)}
+              />
+              <Button
+                size="small"
                 color="orange"
                 icon="user cancel"
                 content={`Nonaktifkan (${selected.length})`}
@@ -379,6 +413,14 @@ export default function DaftarSiswa() {
                         title="Riwayat Kelas"
                         onClick={() => setRiwayatId(value?.siswa?.id)}
                       />
+                      {isAdmin && (
+                        <AksiButton
+                          color="red"
+                          icon="sign-out"
+                          title="Pindah Sekolah"
+                          onClick={() => confirmPindahSekolah([value?.id])}
+                        />
+                      )}
                       {isAdmin && (
                         <AksiButton
                           color="orange"

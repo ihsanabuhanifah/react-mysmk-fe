@@ -469,34 +469,31 @@ export default function PindahKelas() {
             {isAsalBaru ? "Masukkan" : "Pindahkan"} {selected.length} siswa dari{" "}
             <span className="text-[#00A0A0]">{asal?.nama_kelas}</span> ke kelas:
           </h3>
+          {/* Pindah sekolah ditaruh paling atas agar tidak terlewat di bawah daftar kelas */}
+          {!isAsalBaru && (
+            <button
+              type="button"
+              onClick={() => pilihTujuan(TUJUAN_PINDAH_SEKOLAH)}
+              className="mb-5 flex w-full items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-left transition hover:border-red-400 hover:shadow-md sm:w-auto"
+            >
+              <MdExitToApp className="mt-0.5 h-6 w-6 flex-shrink-0 text-red-500" />
+              <div>
+                <div className="font-semibold text-gray-800">Pindah Sekolah</div>
+                <div className="mt-1 text-sm text-gray-500">
+                  Siswa keluar karena pindah ke sekolah lain (akun dinonaktifkan)
+                </div>
+              </div>
+            </button>
+          )}
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
+            Pindah ke kelas
+          </p>
           <KelasGrid
             items={kelasList.filter(
               (k) => k.id !== asal?.id && !(isAsalBaru && isAlumniKelas(k))
             )}
             onPick={pilihTujuan}
           />
-          {!isAsalBaru && (
-          <>
-          <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Keluar dari sekolah
-          </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            <button
-              type="button"
-              onClick={() => pilihTujuan(TUJUAN_PINDAH_SEKOLAH)}
-              className="flex items-start gap-3 rounded-lg border border-red-200 bg-white p-4 text-left transition hover:border-red-400 hover:shadow-md"
-            >
-              <MdExitToApp className="mt-0.5 h-6 w-6 flex-shrink-0 text-red-500" />
-              <div>
-                <div className="font-semibold text-gray-800">Pindah Sekolah</div>
-                <div className="mt-1 text-sm text-gray-500">
-                  Siswa keluar karena pindah ke sekolah lain
-                </div>
-              </div>
-            </button>
-          </div>
-          </>
-          )}
           <div className="mt-4">
             <Button type="button" onClick={() => setStep(1)}>
               Kembali
