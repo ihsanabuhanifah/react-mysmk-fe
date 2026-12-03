@@ -11,6 +11,10 @@ export function listUjian(params) {
 export function listUjianBerjalan(params) {
   return axios.get("/guru/ujian/list/berjalan", { params });
 }
+export function getPemantauanUjian(params) {
+  syncToken();
+  return axios.get("/guru/ujian/pemantauan", { params });
+}
 
 
 export const useListUjian = () => {
@@ -124,6 +128,7 @@ export const useCreatePenilaian = () => {
         queryClient.invalidateQueries("/ujian/list");
         queryClient.invalidateQueries("/ujian/list/hari-ini");
         queryClient.invalidateQueries("/ujian/list/berjalan");
+        queryClient.invalidateQueries("/guru/ujian/pemantauan");
         successToast(response);
       },
       onError: (error) => {

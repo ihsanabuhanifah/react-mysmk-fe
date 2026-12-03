@@ -37,6 +37,7 @@ import {
   MdBadge,
   MdTune,
   MdHistory,
+  MdBugReport,
   MdSupervisorAccount,
   MdCalendarMonth,
   MdExitToApp,
@@ -106,6 +107,7 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
         { to: "exam", path: "exam", title: "Assesmen", icon: <MdAssignment className={ic} />, roles: GURU },
         { to: "ujian-hari-ini", path: "ujian-hari-ini", title: "Ujian Hari Ini", icon: <MdToday className={ic} />, roles: GURU },
         { to: "ujian-berjalan", path: "ujian-berjalan", title: "Ujian Berjalan", icon: <MdTimer className={ic} />, roles: GURU },
+        { to: "pemantauan-ujian", path: "pemantauan-ujian", title: "Pemantauan Ujian", icon: <MdMonitor className={ic} />, roles: GURU },
         // Disembunyikan sementara (halaman /guru/jadwal-asesmen tetap ada). Hapus komentar untuk menampilkan lagi.
         // { to: "jadwal-asesmen", path: "jadwal-asesmen", title: "Jadwal Asesmen", icon: <MdEventNote className={ic} />, roles: GURU },
         { to: "hasil-belajar", path: "hasil-belajar", title: "Hasil Belajar", icon: <MdInsights className={ic} />, roles: GURU },
@@ -145,6 +147,7 @@ export default function SidebarGuru({ setSidebar, collapsed = false, pinned = fa
         { to: "import-data", path: "import-data", title: "Import Data", icon: <MdUploadFile className={ic} />, roles: ADMIN },
         { to: "daftar-wali", path: "daftar-wali", title: "Daftar Wali", icon: <MdSupervisorAccount className={ic} />, roles: ADMIN },
         { to: "audit-log", path: "audit-log", title: "Audit Log", icon: <MdHistory className={ic} />, roles: ADMIN },
+        { to: "log-aplikasi", path: "log-aplikasi", title: "Log Aplikasi", icon: <MdBugReport className={ic} />, roles: ADMIN },
       ],
     },
   ];

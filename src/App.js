@@ -69,6 +69,7 @@ const IzinWali = lazyAman(() => import("./pages/wali/izin"));
 const PengumumanWali = lazyAman(() => import("./pages/wali/pengumuman"));
 const ProfilWali = lazyAman(() => import("./pages/wali/profil"));
 const AuditLog = lazyAman(() => import("./pages/guru/audit-log"));
+const LogAplikasi = lazyAman(() => import("./pages/guru/log-aplikasi"));
 const DaftarWali = lazyAman(() => import("./pages/guru/daftar-wali"));
 const Kehadiran = lazyAman(() => import("./pages/guru/kehadiran"));
 const PenilaianPage = lazyAman(() => import("./pages/guru/exam/PenilaianPage"));
@@ -106,6 +107,7 @@ const UpdateTugasPkl = lazyAman(() => import("./pages/guru/tugas-laporan-pkl/upd
 const TugasPklNilai = lazyAman(() => import("./pages/guru/tugas-laporan-pkl/nilai"));
 const UjianBerjalan = lazyAman(() => import("./pages/guru/exam/UjianBerjalan"));
 const UjianHariIni = lazyAman(() => import("./pages/guru/exam/UjianHariIni"));
+const PemantauanUjian = lazyAman(() => import("./pages/guru/exam/PemantauanUjian"));
 const ImportData = lazyAman(() => import("./pages/guru/import-data"));
 const PindahKelas = lazyAman(() => import("./pages/guru/daftar-siswa/pindah-kelas"));
 const DaftarAlumni = lazyAman(() => import("./pages/guru/daftar-alumni"));
@@ -192,6 +194,7 @@ function App() {
             <Route path="daftar-guru" element={<DaftarGuru />} />
             <Route path="data-master" element={<DataMaster />} />
             <Route path="audit-log" element={<AuditLog />} />
+            <Route path="log-aplikasi" element={<LogAplikasi />} />
             <Route path="daftar-wali" element={<DaftarWali />} />
             <Route path="daftar-siswa/detail/:id" element={<DetailSiswa />} />
             <Route
@@ -228,6 +231,7 @@ function App() {
             <Route path="exam" element={<ListExam />} />
               <Route path="ujian-berjalan" element={<UjianBerjalan />} />
                 <Route path="ujian-hari-ini" element={<UjianHariIni />} />
+                <Route path="pemantauan-ujian" element={<PemantauanUjian />} />
             <Route path="hasil-belajar" element={<HasilBelajarGuru />} />
             <Route path="exam/tambah" element={<FormExam />} />
             <Route
