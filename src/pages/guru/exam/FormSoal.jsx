@@ -40,6 +40,7 @@ import TableSoal from "./TableSoal";
 import useDebounce from "../../../hook/useDebounce";
 
 let personalSchema = Yup.object().shape({
+  judul_ujian: Yup.string().trim().nullable().required("wajib diisi"),
   jenis_ujian: Yup.string().nullable().required("wajib disii"),
   mapel_id: Yup.string().nullable().required("wajib disii"),
   kelas_id: Yup.string().nullable().required("wajib disii"),
@@ -82,7 +83,7 @@ export default function FormExam({ id, copy }) {
           payload: [
             {
               jenis_ujian: data.jenis_ujian,
-              judul_ujian: data.judul_ujian,
+              judul_ujian: data.judul_ujian || "",
               mapel_id: data.mapel_id,
               kelas_id: copy === true ? "" : data.kelas_id,
               waktu_mulai: addSevenHours(data.waktu_mulai),

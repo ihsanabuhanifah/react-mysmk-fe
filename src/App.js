@@ -20,7 +20,11 @@ import LayoutWali from "./layout/wali";
 import ProtectLogin from "./routers/ProtectLogin";
 import { SocketProvider } from "./SocketProvider";
 import DetailBarisTabel from "./components/DetailBarisTabel";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { pasangGlobalErrorListener } from "./utils/clientErrorReporter";
 import lazyAman from "./utils/lazyAman";
+
+pasangGlobalErrorListener();
 
 // Halaman dimuat saat dibuka (code splitting): siswa tidak perlu mengunduh halaman guru,
 // pustaka berat (PDF, Excel, grafik, editor) hanya diunduh di halaman yang memakainya.
@@ -112,6 +116,7 @@ const UpdateJadwal = lazyAman(() => import("./pages/guru/jadwal/updateJadwal").t
 
 function App() {
   return (
+    <ErrorBoundary>
     <div className="font-poppins">
      <SocketProvider> <ToastContainer
         position="top-right"
@@ -327,6 +332,7 @@ function App() {
       </Routes>
       </Suspense></SocketProvider>
     </div>
+    </ErrorBoundary>
   );
 }
 

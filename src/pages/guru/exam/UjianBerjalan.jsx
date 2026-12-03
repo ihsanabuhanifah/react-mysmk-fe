@@ -201,8 +201,8 @@ export default function UjianBerjalan() {
                     <Table.Cell>{value?.mapel?.nama_mapel}</Table.Cell>
                     <Table.Cell>{value?.kelas?.nama_kelas}</Table.Cell>
                     <Table.Cell>
-                      {value?.judul_ujian.slice(0, 20)}
-                      {value?.judul_ujian?.length > 20 ? "..." : ""}
+                      {(value?.judul_ujian || "-").slice(0, 20)}
+                      {(value?.judul_ujian?.length || 0) > 20 ? "..." : ""}
                     </Table.Cell>
                     <Table.Cell>
                       {<LabelStatus status={value?.jenis_ujian} />}
